@@ -3963,5 +3963,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "lJoirOJJBKo",
+    "company": "Saccharin",
+    "video_type": "short",
+    "uploaded_at": "2026-11-29T01:01:48.919781+00:00",
+    "title_variants": [
+      "One Accidental Sweetener Earned Billions for the Food Industry",
+      "You Consume This Sweetener Daily Without Knowing Its Origin",
+      "The Hidden History Behind the Sweetener That Almost Faced a Ban"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
