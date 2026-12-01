@@ -4023,5 +4023,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "T_t3kHqYpyQ",
+    "company": "Tea Bags",
+    "video_type": "short",
+    "uploaded_at": "2026-12-01T09:15:50.258552+00:00",
+    "title_variants": [
+      "This One Dollar Mistake Made Four Billion Dollars",
+      "You Use This Every Day and Never Knew This",
+      "The Real Reason Tea Bags Almost Got Banned"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]

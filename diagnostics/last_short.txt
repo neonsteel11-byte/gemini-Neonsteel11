@@ -1,112 +1,113 @@
-[1/4] Generating script for 'INVENTION:Teflon:Roy Plunkett' (short)...
-      Invention mode: Teflon by Roy Plunkett
+[1/4] Generating script for 'INVENTION:Tea Bags:Thomas Sullivan' (short)...
+      Invention mode: Tea Bags by Thomas Sullivan
+      [WARNING] Wikipedia lookup failed for 'Tea Bags' (404), no real image available.
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
       [OK] Script generated: 12 scenes
-      [!] No real photo of Roy Plunkett - will use cartoon portrait
-      Title: One Accidental Discovery Turned Into Six Billion Dollar Industry
-      Visual seed: 963500
+      [!] No real photo of Thomas Sullivan - will use cartoon portrait
+      Title: This One Dollar Mistake Made Four Billion Dollars
+      Visual seed: 395229
       Scenes: 12
 [2/4] Generating voiceover + images per scene...
       scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 1 audio duration: 11.69s
+      Voice: Edge TTS, 11 word timings captured
+      scene 1 audio duration: 5.35s
       scene 1: generating images...
       [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_0.png
+      [OK] Pollinations image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_0.png
       [OK] Generated cartoon portrait of inventor for Scene 1
       scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 33 word timings captured
-      scene 2 audio duration: 13.66s
+      Voice: Edge TTS, 28 word timings captured
+      scene 2 audio duration: 11.16s
       scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_1.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_1.png
       scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 29 word timings captured
-      scene 3 audio duration: 14.06s
+      Voice: Edge TTS, 21 word timings captured
+      scene 3 audio duration: 6.14s
       scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_2.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_2.png
       scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 31 word timings captured
-      scene 4 audio duration: 13.10s
+      Voice: Edge TTS, 19 word timings captured
+      scene 4 audio duration: 6.24s
       scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_3.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_3.png
       scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 29 word timings captured
-      scene 5 audio duration: 13.87s
+      Voice: Edge TTS, 24 word timings captured
+      scene 5 audio duration: 9.14s
       scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_4.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_4.png
       scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 28 word timings captured
-      scene 6 audio duration: 16.32s
+      Voice: Edge TTS, 17 word timings captured
+      scene 6 audio duration: 7.61s
       scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_5.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_5.png
       scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 33 word timings captured
-      scene 7 audio duration: 16.54s
+      Voice: Edge TTS, 18 word timings captured
+      scene 7 audio duration: 8.11s
       scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_6.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_6.png
       scene 8/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 33 word timings captured
-      scene 8 audio duration: 15.41s
+      Voice: Edge TTS, 16 word timings captured
+      scene 8 audio duration: 6.84s
       scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_7.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_7.png
       scene 9/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 30 word timings captured
-      scene 9 audio duration: 15.36s
+      Voice: Edge TTS, 22 word timings captured
+      scene 9 audio duration: 8.02s
       scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_8.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_8.png
       scene 10/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 31 word timings captured
-      scene 10 audio duration: 14.38s
+      Voice: Edge TTS, 17 word timings captured
+      scene 10 audio duration: 7.78s
       scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_9.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_9.png
       scene 11/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 28 word timings captured
-      scene 11 audio duration: 14.14s
+      Voice: Edge TTS, 16 word timings captured
+      scene 11 audio duration: 7.15s
       scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_10.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_10.png
       scene 12/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 12 audio duration: 10.08s
+      Voice: Edge TTS, 14 word timings captured
+      scene 12 audio duration: 6.94s
       scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/image_11.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_11.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -116,88 +117,88 @@
 [3/4] Assembling final video...
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpell7ljy6.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpvopvcut6.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmplx54n8a4.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpuw8szcf3.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp04ivnb40.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpvb31gf7t.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpgorcdqeo.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmphnj4szd1.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp2jnkq594.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp24a1_bbb.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpl3h9v8sy.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpwypbm3bh.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpuy6in084.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpsm0z_zv9.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp2o8efkq4.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpw3ukyj_b.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpvxgk256f.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmplqqj9a2v.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmprw_u4nxa.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp3agok_ai.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpaki9wp3w.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpjn4bp19k.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpzja1hzdm.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpqvj9_krk.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpun23ddwn.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp_x9cw4yi.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 173.30s
-      [CHECK] Actual rendered file duration (ffprobe): 173.333333s
-[4/4] Done. Final video: output/INVENTION_Teflon_Roy_Plunkett_short.mp4
-      Platform-specific captions saved: output/INVENTION_Teflon_Roy_Plunkett_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Teflon_Roy_Plunkett_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=1SrEHgCQa_Y
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=1SrEHgCQa_Y&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      Expected final duration before render: 95.86s
+      [CHECK] Actual rendered file duration (ffprobe): 95.875000s
+[4/4] Done. Final video: output/INVENTION_Tea_Bags_Thomas_Sullivan_short.mp4
+      Platform-specific captions saved: output/INVENTION_Tea_Bags_Thomas_Sullivan_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=T_t3kHqYpyQ
+      [OK] Thumbnail set for T_t3kHqYpyQ
       Logged to video_manifest.json for performance tracking.
