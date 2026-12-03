@@ -1,112 +1,120 @@
-[1/4] Generating script for 'INVENTION:Scotchgard:Patsy Sherman' (short)...
-      Invention mode: Scotchgard by Patsy Sherman
+[1/4] Generating script for 'INVENTION:Safety Glass:Edouard Benedictus' (short)...
+      Invention mode: Safety Glass by Edouard Benedictus
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
       [OK] Script generated: 12 scenes
-      ✓ Found real photo of Patsy Sherman
-      Title: One Accidental Spill Made $4 Billion in Scotchgard Sales
-      Visual seed: 789174
+      ✓ Found real photo of Edouard Benedictus
+      Title: One Accidental Drop Made Safety Glass Worth Hundreds Of Millions
+      Visual seed: 744489
       Scenes: 12
 [2/4] Generating voiceover + images per scene...
       scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 1 audio duration: 7.90s
+      Voice: Edge TTS, 16 word timings captured
+      scene 1 audio duration: 8.93s
       scene 1: generating images...
       [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_0.png
+      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
+      Pollinations attempt 2/3...
+      [!] Pollinations HTTP 402, 329 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per I'
+      Pollinations attempt 3/3...
+      [!] Pollinations HTTP 402, 329 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per I'
+      [!] All image sources failed - pausing 20s, then one more try...
+      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      Pollinations attempt 1/3...
+      [OK] Pollinations image saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_0.png
       [OK] Generated cartoon portrait of inventor for Scene 1
       scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 23 word timings captured
-      scene 2 audio duration: 11.42s
+      scene 2 audio duration: 9.19s
       scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_1.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_1.png
       scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 3 audio duration: 7.97s
+      Voice: Edge TTS, 20 word timings captured
+      scene 3 audio duration: 6.98s
       scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_2.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_2.png
       scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 4 audio duration: 7.63s
+      Voice: Edge TTS, 21 word timings captured
+      scene 4 audio duration: 8.45s
       scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_3.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_3.png
       scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 5 audio duration: 7.25s
+      Voice: Edge TTS, 26 word timings captured
+      scene 5 audio duration: 9.65s
       scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_4.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_4.png
       scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 6 audio duration: 7.30s
+      Voice: Edge TTS, 16 word timings captured
+      scene 6 audio duration: 9.22s
       scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_5.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_5.png
       scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 24 word timings captured
-      scene 7 audio duration: 10.20s
+      Voice: Edge TTS, 14 word timings captured
+      scene 7 audio duration: 8.09s
       scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_6.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_6.png
       scene 8/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 8 audio duration: 9.26s
+      Voice: Edge TTS, 21 word timings captured
+      scene 8 audio duration: 9.84s
       scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_7.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_7.png
       scene 9/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 19 word timings captured
-      scene 9 audio duration: 11.18s
+      scene 9 audio duration: 10.22s
       scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_8.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_8.png
       scene 10/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 10 audio duration: 10.82s
+      Voice: Edge TTS, 20 word timings captured
+      scene 10 audio duration: 9.34s
       scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_9.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_9.png
       scene 11/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 11 audio duration: 9.36s
+      Voice: Edge TTS, 17 word timings captured
+      scene 11 audio duration: 8.66s
       scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_10.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_10.png
       scene 12/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 12 audio duration: 7.20s
+      Voice: Edge TTS, 17 word timings captured
+      scene 12 audio duration: 6.60s
       scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/image_11.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/image_11.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -116,88 +124,88 @@
 [3/4] Assembling final video...
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpd7wbf5jk.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp57bsf67s.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpkclr8b0n.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp23mg8c8n.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp9y7_1yrf.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpa3x3q0qx.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpiu0btsri.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpnfbbe4zl.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpiofxg7t5.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpdswngfjg.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpm700cv4h.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpxs9ppihl.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp4ly8x39n.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpvruw8uhb.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpon809p0u.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpv_2d0h1p.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp96s2dmyx.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpf5hbc720.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpc3h2k82u.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpujzh_nay.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp_2yij_2r.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp6txbey27.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpr7vrh5wf.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpn3eazl87.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp51y_9gzp.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpjd817ir_.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 112.87s
-      [CHECK] Actual rendered file duration (ffprobe): 112.875000s
-[4/4] Done. Final video: output/INVENTION_Scotchgard_Patsy_Sherman_short.mp4
-      Platform-specific captions saved: output/INVENTION_Scotchgard_Patsy_Sherman_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Scotchgard_Patsy_Sherman_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=juW1tgSTPRg
-      [OK] Thumbnail set for juW1tgSTPRg
+      Expected final duration before render: 109.86s
+      [CHECK] Actual rendered file duration (ffprobe): 109.875000s
+[4/4] Done. Final video: output/INVENTION_Safety_Glass_Edouard_Benedictus_short.mp4
+      Platform-specific captions saved: output/INVENTION_Safety_Glass_Edouard_Benedictus_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Safety_Glass_Edouard_Benedictus_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=1l1xK6uEbyc
+      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=1l1xK6uEbyc&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       Logged to video_manifest.json for performance tracking.
