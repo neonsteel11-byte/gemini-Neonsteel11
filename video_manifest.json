@@ -4103,5 +4103,25 @@
     "privacy": "public",
     "auto_published": true,
     "content_format": "money_story"
+  },
+  {
+    "video_id": "FP4l6cr-cRk",
+    "company": "X-Rays",
+    "video_type": "short",
+    "uploaded_at": "2026-12-05T02:15:36.966957+00:00",
+    "title_variants": [
+      "One Accidental Spark Saved Millions of Lives",
+      "You See This Every Day Without Knowing Its Origin",
+      "The Hidden Story Behind the Rays That Changed Medicine"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
