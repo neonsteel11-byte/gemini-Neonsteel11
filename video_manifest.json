@@ -4143,5 +4143,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "cF074dM-elg",
+    "company": "The Whisky War Over Hans Island",
+    "video_type": "long",
+    "uploaded_at": "2026-12-06T20:50:49.705758+00:00",
+    "title_variants": [
+      "The 1984 Whisky War on Hans Island: A 32\u2011Year Standoff",
+      "How Two Nations Battled Over a Tiny Island With a Bottle of Scotch",
+      "Why the \u2018Whisky War\u2019 Was Not a War at All"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "unlisted",
+    "auto_published": false,
+    "content_format": "money_story"
   }
 ]
