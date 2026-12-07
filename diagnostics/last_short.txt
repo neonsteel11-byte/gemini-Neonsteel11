@@ -1,203 +1,203 @@
-[1/4] Generating script for 'INVENTION:Stainless Steel:Harry Brearley' (short)...
-      Invention mode: Stainless Steel by Harry Brearley
+[1/4] Generating script for 'INVENTION:Petroleum jelly:Robert Chesebrough' (short)...
+      Invention mode: Petroleum jelly by Robert Chesebrough
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
       [OK] Script generated: 12 scenes
-      ✓ Found real photo of Harry Brearley
-      Title: How One 1908 Mistake Created Over Two Billion Stainless Steel Utensils
-      Visual seed: 522445
+      ✓ Found real photo of Robert Chesebrough
+      Title: How One $1 Invention Became a $1.5 Billion Global Brand
+      Visual seed: 511044
       Scenes: 12
 [2/4] Generating voiceover + images per scene...
       scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 1 audio duration: 6.70s
+      Voice: Edge TTS, 16 word timings captured
+      scene 1 audio duration: 9.38s
       scene 1: generating images...
       [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_0.png
+      [OK] Pollinations image saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_0.png
       [OK] Generated cartoon portrait of inventor for Scene 1
       scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 28 word timings captured
-      scene 2 audio duration: 10.10s
+      Voice: Edge TTS, 24 word timings captured
+      scene 2 audio duration: 10.97s
       scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_1.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_1.png
       scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 3 audio duration: 6.34s
+      Voice: Edge TTS, 20 word timings captured
+      scene 3 audio duration: 9.86s
       scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_2.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_2.png
       scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 4 audio duration: 7.27s
+      Voice: Edge TTS, 15 word timings captured
+      scene 4 audio duration: 8.95s
       scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_3.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_3.png
       scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 16 word timings captured
-      scene 5 audio duration: 8.02s
+      scene 5 audio duration: 6.24s
       scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_4.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_4.png
       scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 15 word timings captured
-      scene 6 audio duration: 7.80s
+      scene 6 audio duration: 7.22s
       scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_5.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_5.png
       scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 19 word timings captured
-      scene 7 audio duration: 9.05s
+      scene 7 audio duration: 9.36s
       scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_6.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_6.png
       scene 8/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 23 word timings captured
-      scene 8 audio duration: 9.84s
+      Voice: Edge TTS, 20 word timings captured
+      scene 8 audio duration: 9.60s
       scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_7.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_7.png
       scene 9/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 9 audio duration: 8.30s
+      Voice: Edge TTS, 16 word timings captured
+      scene 9 audio duration: 7.66s
       scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_8.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_8.png
       scene 10/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 10 audio duration: 7.46s
+      Voice: Edge TTS, 24 word timings captured
+      scene 10 audio duration: 9.12s
       scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_9.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_9.png
       scene 11/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 26 word timings captured
-      scene 11 audio duration: 9.84s
+      Voice: Edge TTS, 20 word timings captured
+      scene 11 audio duration: 9.70s
       scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_10.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_10.png
       scene 12/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 12 audio duration: 6.53s
+      Voice: Edge TTS, 18 word timings captured
+      scene 12 audio duration: 7.54s
       scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/image_11.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/image_11.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 9 word timings captured
+      Voice: Edge TTS, 17 word timings captured
       Using lucky mascot for CTA scene.
 [3/4] Assembling final video...
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpyew1y9ux.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpn_9l7zl7.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpcvu6ksfp.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpqwa3nql3.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpozyk_r9j.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp8o_87uve.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp0rinkny9.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpj__fj0q3.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmph0ael2kk.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpbjgwwwec.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpp7f5rwlu.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmphbnl1nsm.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpjpy4hrm5.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmprwcgjf3i.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpdlxwtj79.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp4k1y7k62.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpm004fshq.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp5gwle3jk.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpf4v17kiv.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpa1g7x0fc.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpjn5goc6a.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp037qas5j.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpmavkkmde.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpc9jazgy5.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpyj35hc4u.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpc6v4z4yr.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 101.94s
-      [CHECK] Actual rendered file duration (ffprobe): 101.958333s
-[4/4] Done. Final video: output/INVENTION_Stainless_Steel_Harry_Brearley_short.mp4
-      Platform-specific captions saved: output/INVENTION_Stainless_Steel_Harry_Brearley_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Stainless_Steel_Harry_Brearley_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=pj5JV7kW07Y
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=pj5JV7kW07Y&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      Expected final duration before render: 112.93s
+      [CHECK] Actual rendered file duration (ffprobe): 112.958333s
+[4/4] Done. Final video: output/INVENTION_Petroleum_jelly_Robert_Chesebrough_short.mp4
+      Platform-specific captions saved: output/INVENTION_Petroleum_jelly_Robert_Chesebrough_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Petroleum_jelly_Robert_Chesebrough_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=vQimIHbhMlY
+      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=vQimIHbhMlY&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       Logged to video_manifest.json for performance tracking.

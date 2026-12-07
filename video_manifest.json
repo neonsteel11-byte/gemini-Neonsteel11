@@ -4163,5 +4163,25 @@
     "privacy": "public",
     "auto_published": true,
     "content_format": "money_story"
+  },
+  {
+    "video_id": "vQimIHbhMlY",
+    "company": "Petroleum jelly",
+    "video_type": "short",
+    "uploaded_at": "2026-12-07T01:42:41.008487+00:00",
+    "title_variants": [
+      "How One $1 Invention Became a $1.5 Billion Global Brand",
+      "You Use This Everyday and Never Knew Its History",
+      "The Secret Origin of Petroleum Jelly Almost Stayed Unknown"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
