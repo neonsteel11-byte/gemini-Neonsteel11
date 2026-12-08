@@ -4183,5 +4183,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "IM_hJkxoiyI",
+    "company": "Eraser",
+    "video_type": "short",
+    "uploaded_at": "2026-12-08T06:41:23.748755+00:00",
+    "title_variants": [
+      "One Hundred Years Later This Simple Eraser Generates Billions of Savings",
+      "You Use This Everyday In School And Office Without Knowing Its History",
+      "The Secret Mistake That Created The Modern Eraser"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
