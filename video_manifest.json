@@ -4243,5 +4243,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "sFIOe2yHSx0",
+    "company": "Frisbee",
+    "video_type": "short",
+    "uploaded_at": "2026-12-11T10:03:01.594105+00:00",
+    "title_variants": [
+      "One Accidental Toss Created Millions of Flying Discs",
+      "You Throw This Everyday Without Knowing Its Origin",
+      "The Hidden History Behind the Modern Frisbee"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
