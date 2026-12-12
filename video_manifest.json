@@ -4263,5 +4263,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "DmWWI_OB580",
+    "company": "Coffee filter",
+    "video_type": "short",
+    "uploaded_at": "2026-12-12T10:27:35.311098+00:00",
+    "title_variants": [
+      "One Paper Slip Turned Into Billions Of Cups",
+      "You Brew With This In Every Kitchen And Never Knew Its Origin",
+      "The Hidden History Behind The Coffee Filter That Almost Was Banned"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
