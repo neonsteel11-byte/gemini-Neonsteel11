@@ -4283,5 +4283,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "J2_NBcoiSac",
+    "company": "Scientists Who Changed Everything By Accident",
+    "video_type": "short",
+    "uploaded_at": "2026-12-13T08:26:38.387056+00:00",
+    "title_variants": [
+      "5 Accidental Discoveries That Changed Science",
+      "How a Mistake Made the World Better",
+      "When Mistakes Became Breakthroughs"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle"
   }
 ]
