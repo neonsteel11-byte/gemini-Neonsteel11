@@ -4303,5 +4303,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle"
+  },
+  {
+    "video_id": "nihW4vDCfJs",
+    "company": "The Chesapeake Bay Oyster Wars",
+    "video_type": "long",
+    "uploaded_at": "2026-12-14T04:05:46.897156+00:00",
+    "title_variants": [
+      "The 1884 Chesapeake Bay Oyster Wars: 3,000 Guns, 2 States",
+      "How 19th\u2011Century Lawmen and Poachers Battled Over 2 Million Oysters",
+      "Oyster Wars: Violent Conflict Over Shellfish That Changed Conservation"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "unlisted",
+    "auto_published": false,
+    "content_format": "money_story"
   }
 ]
