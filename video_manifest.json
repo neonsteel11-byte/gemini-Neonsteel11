@@ -4383,5 +4383,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "uMy21_y_5xk",
+    "company": "Styrofoam",
+    "video_type": "short",
+    "uploaded_at": "2026-12-17T01:18:51.883314+00:00",
+    "title_variants": [
+      "This One Dollar Mistake Made Four Billion Dollars",
+      "You Use This Every Day and Never Knew This",
+      "The Real Reason Styrofoam Almost Got Banned"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
