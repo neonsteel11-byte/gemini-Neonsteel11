@@ -4423,5 +4423,25 @@
     "privacy": "public",
     "auto_published": true,
     "content_format": "money_story"
+  },
+  {
+    "video_id": "wFySL7t0xrg",
+    "company": "Bandage",
+    "video_type": "short",
+    "uploaded_at": "2026-12-17T23:21:09.272246+00:00",
+    "title_variants": [
+      "Five Hundred Million Bandages Sold After One Simple Idea",
+      "You Use This Every Day and Never Knew Its Origin",
+      "The Hidden History of the Bandage That Almost Wasn't"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
