@@ -1,203 +1,203 @@
-[1/4] Generating script for 'INVENTION:Bandage:Earle Dickson' (short)...
-      Invention mode: Bandage by Earle Dickson
+[1/4] Generating script for 'INVENTION:Carbonated water:Joseph Priestley' (short)...
+      Invention mode: Carbonated water by Joseph Priestley
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
       [OK] Script generated: 12 scenes
-      ✓ Found real photo of Earle Dickson
-      Title: Five Hundred Million Bandages Sold After One Simple Idea
-      Visual seed: 670061
+      ✓ Found real photo of Joseph Priestley
+      Title: Three Hundred Million Bottles Sold After One Accidental Spark
+      Visual seed: 68429
       Scenes: 12
 [2/4] Generating voiceover + images per scene...
       scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 14 word timings captured
-      scene 1 audio duration: 6.02s
+      Voice: Edge TTS, 13 word timings captured
+      scene 1 audio duration: 6.43s
       scene 1: generating images...
       [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_0.png
+      [OK] Pollinations image saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_0.png
       [OK] Generated cartoon portrait of inventor for Scene 1
       scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 2 audio duration: 9.67s
+      Voice: Edge TTS, 17 word timings captured
+      scene 2 audio duration: 6.72s
       scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_1.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_1.png
       scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 27 word timings captured
-      scene 3 audio duration: 8.04s
+      Voice: Edge TTS, 20 word timings captured
+      scene 3 audio duration: 7.27s
       scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_2.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_2.png
       scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 21 word timings captured
-      scene 4 audio duration: 8.06s
+      scene 4 audio duration: 8.64s
       scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_3.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_3.png
       scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 5 audio duration: 9.43s
+      Voice: Edge TTS, 20 word timings captured
+      scene 5 audio duration: 8.11s
       scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_4.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_4.png
       scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 6 audio duration: 8.47s
+      Voice: Edge TTS, 14 word timings captured
+      scene 6 audio duration: 6.53s
       scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_5.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_5.png
       scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 7 audio duration: 8.06s
+      Voice: Edge TTS, 20 word timings captured
+      scene 7 audio duration: 7.63s
       scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_6.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_6.png
       scene 8/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 19 word timings captured
-      scene 8 audio duration: 9.36s
+      scene 8 audio duration: 8.30s
       scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_7.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_7.png
       scene 9/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 9 audio duration: 7.15s
+      Voice: Edge TTS, 18 word timings captured
+      scene 9 audio duration: 7.27s
       scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_8.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_8.png
       scene 10/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 10 audio duration: 8.88s
+      Voice: Edge TTS, 22 word timings captured
+      scene 10 audio duration: 9.34s
       scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_9.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_9.png
       scene 11/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 19 word timings captured
-      scene 11 audio duration: 7.80s
+      Voice: Edge TTS, 22 word timings captured
+      scene 11 audio duration: 9.43s
       scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_10.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_10.png
       scene 12/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 16 word timings captured
-      scene 12 audio duration: 7.25s
+      scene 12 audio duration: 8.11s
       scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/image_11.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/image_11.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
+      Voice: Edge TTS, 9 word timings captured
       Using lucky mascot for CTA scene.
 [3/4] Assembling final video...
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpr74wtnl7.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpzk7m34mw.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpidclgyog.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpdltsr4_a.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpaiw15bhq.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpna3ov9qk.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp64vom9fn.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp_9o5zh66.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpkiefltd2.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpdfbw19ml.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpa7w578kk.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp3l9ucp_s.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpk3l2v2ak.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp6d4uw3i6.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpzaecxgf3.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpz0ai5bmm.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmph489nynr.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpljszx6ag.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpt35pgcsh.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpkbe9h19_.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmppi5_j8ni.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmptf0pvc66.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpjrmktyqg.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp5lfqslwg.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpbezn9g23.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmplg4apiux.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 105.47s
-      [CHECK] Actual rendered file duration (ffprobe): 105.500000s
-[4/4] Done. Final video: output/INVENTION_Bandage_Earle_Dickson_short.mp4
-      Platform-specific captions saved: output/INVENTION_Bandage_Earle_Dickson_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Bandage_Earle_Dickson_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Bandage_Earle_Dickson_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=wFySL7t0xrg
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=wFySL7t0xrg&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      Expected final duration before render: 99.16s
+      [CHECK] Actual rendered file duration (ffprobe): 99.166667s
+[4/4] Done. Final video: output/INVENTION_Carbonated_water_Joseph_Priestley_short.mp4
+      Platform-specific captions saved: output/INVENTION_Carbonated_water_Joseph_Priestley_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Carbonated_water_Joseph_Priestley_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=AZLeAzVhpk8
+      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=AZLeAzVhpk8&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       Logged to video_manifest.json for performance tracking.
