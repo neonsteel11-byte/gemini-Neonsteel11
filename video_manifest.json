@@ -4463,5 +4463,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "PcrNVxM7b2s",
+    "company": "Plastic bag",
+    "video_type": "short",
+    "uploaded_at": "2026-12-19T22:45:40.636133+00:00",
+    "title_variants": [
+      "One Accidental Invention Made Over One Trillion Plastic Bags",
+      "You Carry This Every Day and It Started in a Toronto Lab",
+      "The Hidden History Behind the Plastic Bag You Use"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
