@@ -4483,5 +4483,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "Sj-cRW8d46c",
+    "company": "The Aroostook War Between Maine and New Brunswick",
+    "video_type": "long",
+    "uploaded_at": "2026-12-20T17:43:51.238690+00:00",
+    "title_variants": [
+      "The Aroostook War: 1838\u20111839 Border Clash Over 1.5 Million Acres",
+      "How a Forgotten 19th\u2011Century War Shaped the US\u2011Canada Border",
+      "Why the \u2018Bloodless\u2019 Aroostook War Was Not a War at All"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "unlisted",
+    "auto_published": false,
+    "content_format": "money_story"
   }
 ]
