@@ -1,120 +1,113 @@
-[1/4] Generating script for 'INVENTION:Plastic bag:Eric Fawcett' (short)...
-      Invention mode: Plastic bag by Eric Fawcett
+[1/4] Generating script for 'INVENTION:Sucralose:Leslie Hough' (short)...
+      Invention mode: Sucralose by Leslie Hough
+      [WARNING] Wikipedia lookup failed for 'Leslie Hough' (404), no real image available.
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
-      [OK] Script generated: 13 scenes
-      ✓ Found real photo of Eric Fawcett
-      Title: One Accidental Invention Made Over One Trillion Plastic Bags
-      Visual seed: 419062
-      Scenes: 13
+      [OK] Script generated: 12 scenes
+      [!] No real photo of Leslie Hough - will use cartoon portrait
+      Title: How a 1991 Lab Mistake Created a $10 Billion Sweetener
+      Visual seed: 271149
+      Scenes: 12
 [2/4] Generating voiceover + images per scene...
-      scene 1/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 14 word timings captured
-      scene 1 audio duration: 7.15s
-      scene 1: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_0.png
-      [OK] Generated cartoon portrait of inventor for Scene 1
-      scene 2/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 28 word timings captured
-      scene 2 audio duration: 10.34s
-      scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_1.png
-      scene 3/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 25 word timings captured
-      scene 3 audio duration: 8.62s
-      scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_2.png
-      scene 4/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 4 audio duration: 7.90s
-      scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_3.png
-      scene 5/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 19 word timings captured
-      scene 5 audio duration: 7.22s
-      scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_4.png
-      scene 6/13: generating voiceover...
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 6 audio duration: 9.24s
-      scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_5.png
-      scene 7/13: generating voiceover...
+      scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 21 word timings captured
-      scene 7 audio duration: 9.48s
-      scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_6.png
-      scene 8/13: generating voiceover...
+      scene 1 audio duration: 9.29s
+      scene 1: generating images...
+      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      Pollinations attempt 1/3...
+      [OK] Pollinations image saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_0.png
+      [OK] Generated cartoon portrait of inventor for Scene 1
+      scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 26 word timings captured
-      scene 8 audio duration: 9.86s
-      scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_7.png
-      scene 9/13: generating voiceover...
+      scene 2 audio duration: 12.10s
+      scene 2: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_1.png
+      scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 9 audio duration: 8.40s
-      scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_8.png
-      scene 10/13: generating voiceover...
+      Voice: Edge TTS, 19 word timings captured
+      scene 3 audio duration: 7.18s
+      scene 3: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_2.png
+      scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 10 audio duration: 10.13s
-      scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_9.png
-      scene 11/13: generating voiceover...
+      Voice: Edge TTS, 25 word timings captured
+      scene 4 audio duration: 10.27s
+      scene 4: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_3.png
+      scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 23 word timings captured
-      scene 11 audio duration: 9.60s
-      scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_10.png
-      scene 12/13: generating voiceover...
+      Voice: Edge TTS, 22 word timings captured
+      scene 5 audio duration: 8.83s
+      scene 5: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_4.png
+      scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 12 audio duration: 7.92s
-      scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_11.png
-      scene 13/13: generating voiceover...
+      Voice: Edge TTS, 25 word timings captured
+      scene 6 audio duration: 12.07s
+      scene 6: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_5.png
+      scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 17 word timings captured
-      scene 13 audio duration: 6.86s
-      scene 13: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/image_12.png
+      scene 7 audio duration: 9.24s
+      scene 7: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_6.png
+      scene 8/12: generating voiceover...
+      Processing audio file generation...
+      Attempting Edge TTS (free fallback, try 1/3)...
+      [OK] Edge TTS generation successful
+      Voice: Edge TTS, 20 word timings captured
+      scene 8 audio duration: 7.34s
+      scene 8: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_7.png
+      scene 9/12: generating voiceover...
+      Processing audio file generation...
+      Attempting Edge TTS (free fallback, try 1/3)...
+      [OK] Edge TTS generation successful
+      Voice: Edge TTS, 16 word timings captured
+      scene 9 audio duration: 8.23s
+      scene 9: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_8.png
+      scene 10/12: generating voiceover...
+      Processing audio file generation...
+      Attempting Edge TTS (free fallback, try 1/3)...
+      [OK] Edge TTS generation successful
+      Voice: Edge TTS, 18 word timings captured
+      scene 10 audio duration: 8.74s
+      scene 10: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_9.png
+      scene 11/12: generating voiceover...
+      Processing audio file generation...
+      Attempting Edge TTS (free fallback, try 1/3)...
+      [OK] Edge TTS generation successful
+      Voice: Edge TTS, 19 word timings captured
+      scene 11 audio duration: 8.90s
+      scene 11: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_10.png
+      scene 12/12: generating voiceover...
+      Processing audio file generation...
+      Attempting Edge TTS (free fallback, try 1/3)...
+      [OK] Edge TTS generation successful
+      Voice: Edge TTS, 21 word timings captured
+      scene 12 audio duration: 8.66s
+      scene 12: generating images...
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/image_11.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -124,94 +117,88 @@
 [3/4] Assembling final video...
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpfupjth8l.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpd_ww0ro6.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpygvedafa.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmppu92yxme.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpd9e7ped5.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpj338polr.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpochbredq.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpuarny487.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp__5mm1lw.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmptbpn96lw.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmphf92bdoy.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp3maqgd9f.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmporhm5b2_.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp_z72z1be.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp58gw5q04.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpej8osgnr.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp96dluht5.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpu3_hwtzu.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpzwlq7y8f.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp88zus8q0.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpz6ztvnt6.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp1_c7845g.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpp_nhngtk.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp68don2g9.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
       [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
 
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpgn4bwqti.txt' @ error/string.c/FileToString/989.
+convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp2iwzusk7.txt' @ error/string.c/FileToString/989.
 .
 
 .This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp5urfnmx_.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 117.48s
-      [CHECK] Actual rendered file duration (ffprobe): 117.500000s
-[4/4] Done. Final video: output/INVENTION_Plastic_bag_Eric_Fawcett_short.mp4
-      Platform-specific captions saved: output/INVENTION_Plastic_bag_Eric_Fawcett_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Plastic_bag_Eric_Fawcett_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=PcrNVxM7b2s
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=PcrNVxM7b2s&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      Expected final duration before render: 116.23s
+      [CHECK] Actual rendered file duration (ffprobe): 116.250000s
+[4/4] Done. Final video: output/INVENTION_Sucralose_Leslie_Hough_short.mp4
+      Platform-specific captions saved: output/INVENTION_Sucralose_Leslie_Hough_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Sucralose_Leslie_Hough_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=wB5gvXaY06E
+      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=wB5gvXaY06E&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       Logged to video_manifest.json for performance tracking.
