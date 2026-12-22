@@ -4523,5 +4523,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "cM7ydEXaitw",
+    "company": "Play\u2011Doh",
+    "video_type": "short",
+    "uploaded_at": "2026-12-22T02:01:15.909472+00:00",
+    "title_variants": [
+      "This One Dollar Mistake Made Four Billion Dollars",
+      "You Use This Every Day and Never Knew This",
+      "The Real Reason Play\u2011Doh Almost Got Banned"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
