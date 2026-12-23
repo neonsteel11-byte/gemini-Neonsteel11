@@ -73,7 +73,9 @@ def to_digit_title(title):
     'Four Thousand Five Hundred Shots' -> '4,500 Shots'.
     A phrase with no scale word ('One Dollar') is left alone."""
     s = str(title or "")
-    matches = list(_WORD_RE.finditer(s))
+    # Skip number words that are already attached to digits ('$4 Billion').
+    matches = [m for m in _WORD_RE.finditer(s)
+               if not (m.group(0).lower() in _SCALES and re.search(r"\d[\d,\.]*\s*$", s[:m.start()]))]
     parts, pos, i = [], 0, 0
     while i < len(matches):
         j = i

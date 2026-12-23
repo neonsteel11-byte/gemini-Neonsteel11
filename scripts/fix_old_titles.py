@@ -188,11 +188,7 @@ def _fetch_live(youtube, ids):
 
 def _is_digit_fallback(entry):
     """True when the live title is only the digit fix of the old title."""
-    tv = entry.get("title_variants") or []
-    i = entry.get("variant_index", 0)
-    old = entry.get("title_fixed_from") or ""
-    return bool(entry.get("title_fixed") and old and 0 <= i < len(tv)
-                and tv[i] == to_digit_title(old))
+    return bool(entry.get("title_fixed") and entry.get("title_fixed_fallback"))
 
 
 def main():
