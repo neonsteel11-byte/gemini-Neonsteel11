@@ -85,7 +85,13 @@ def to_digit_title(title):
         if any(w in _SCALES for w in words):
             value = _words_value(words)
             if value > 0:
-                parts.append(s[pos:group[0].start()])
+                start = group[0].start()
+                # 'A Hundred Days' -> '100 Days' (drop the leading article)
+                if words[0] in _SCALES:
+                    m = re.search(r"\b[Aa]\s+$", s[pos:start])
+                    if m:
+                        start = pos + m.start()
+                parts.append(s[pos:start])
                 parts.append(_format_number(value))
                 pos = group[-1].end()
         i = j + 1

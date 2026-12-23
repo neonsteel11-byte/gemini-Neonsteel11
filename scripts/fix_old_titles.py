@@ -115,7 +115,9 @@ def _groq_title(old_title, topic, video_type, avoid):
                 "model": model,
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.8,
-                "max_tokens": 80,
+                # gpt-oss spends tokens on hidden reasoning first; a small limit
+                # leaves the reply text empty.
+                "max_tokens": 500,
             }
             if "gpt-oss" in model:
                 body["reasoning_effort"] = "low"
@@ -141,8 +143,8 @@ def _groq_title(old_title, topic, video_type, avoid):
     return None
 
 
-def _title_ok(title, avoid):
-    if not title or len(title) < 15 or len(title) > NEW_TITLE_MAX_LEN:
+def _title_ok(title, avoid, max_len=NEW_TITLE_MAX_LEN):
+    if not title or len(title) < 15 or len(title) > max_len:
         return False
     if "#" in title or has_spelled_number(title):
         return False
@@ -184,6 +186,15 @@ def _fetch_live(youtube, ids):
     return out
 
 
+def _is_digit_fallback(entry):
+    """True when the live title is only the digit fix of the old title."""
+    tv = entry.get("title_variants") or []
+    i = entry.get("variant_index", 0)
+    old = entry.get("title_fixed_from") or ""
+    return bool(entry.get("title_fixed") and old and 0 <= i < len(tv)
+                and tv[i] == to_digit_title(old))
+
+
 def main():
     clean_only = "--clean-only" in sys.argv
     manifest = _load_manifest()
@@ -211,7 +222,9 @@ def main():
         if not item:
             continue
         live_title = item["snippet"].get("title", "")
-        if not has_spelled_number(live_title):
+        needs_fix = has_spelled_number(live_title)
+        retry_digit = (not needs_fix) and _is_digit_fallback(entry)
+        if not (needs_fix or retry_digit):
             continue
         views = int(item["statistics"].get("viewCount", 0) or 0)
         try:
@@ -222,17 +235,23 @@ def main():
             print(f"      {vid}: too young ({age_h:.1f}h) -- wait for the next run.")
             continue
         if views >= WINNER_VIEWS:
-            print(f"      {vid}: winner with {views} views -- leave its title alone.")
+            if retry_digit:
+                entry["title_fixed_fallback"] = False  # digit title is good enough, stop retrying
+                changed = True
+            else:
+                print(f"      {vid}: winner with {views} views -- leave its title alone.")
             continue
         if updated >= MAX_UPDATES:
             print(f"      Cap of {MAX_UPDATES} updates reached -- the rest wait for the next run.")
             break
         topic = entry.get("company") or live_title
         new_title = _groq_title(live_title, topic, entry.get("video_type", "short"), avoid)
-        if not new_title:
+        used_fallback = False
+        if not new_title and not retry_digit:
             fallback = to_digit_title(live_title)
-            if _title_ok(fallback, avoid):
+            if _title_ok(fallback, avoid, max_len=100):
                 new_title = fallback
+                used_fallback = True
         if not new_title:
             print(f"      {vid}: no good new title found -- skipped.")
             continue
@@ -253,6 +272,7 @@ def main():
         entry["title_fixed"] = True
         entry["title_fixed_from"] = live_title
         entry["title_fixed_at"] = now.isoformat()
+        entry["title_fixed_fallback"] = used_fallback
         avoid.add(norm_title(new_title))
         updated += 1
         changed = True
