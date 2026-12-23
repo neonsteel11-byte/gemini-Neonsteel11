@@ -48,7 +48,7 @@ def _generate_image_cloudflare(full_prompt: str, output_path: str, size: tuple, 
         resp = requests.post(
             url,
             headers={'Authorization': f'Bearer {CLOUDFLARE_API_TOKEN}', 'Content-Type': 'application/json'},
-            json={'prompt': full_prompt[:2048], 'steps': 4, 'seed': int(seed) % 1000000},
+            json={'prompt': full_prompt[:2048], 'steps': 4},
             timeout=90,
         )
         if resp.status_code != 200:
