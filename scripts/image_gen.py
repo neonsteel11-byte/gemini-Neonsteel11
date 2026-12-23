@@ -323,7 +323,12 @@ _GENERIC_WORDS = {"realistic","detailed","illustration","cartoon","photo","photo
 
 def _pexels_query(prompt, specific_object=None):
     """Search terms from the concrete subject of the prompt, skipping generic
-    style words that return unrelated stock art."""
+    style words that return unrelated stock art. Stock search only works well
+    on short plain queries, so use the object name alone when we have it (long
+    scene queries returned unrelated clips, e.g. a jet for Vaseline)."""
+    obj = (specific_object or "").strip()
+    if obj and len(obj.split()) <= 5:
+        return obj
     words = []
     for seg in (prompt or "").split(","):
         ws = [w.strip(".:;!?()\"'") for w in seg.split()]
@@ -331,13 +336,7 @@ def _pexels_query(prompt, specific_object=None):
         if len(ws) >= 2:
             words = ws[:5]
             break
-    if not words and specific_object:
-        words = specific_object.split()[:5]
-    q = " ".join(words)
-    obj = (specific_object or "").strip()
-    if obj and obj.lower() not in q.lower():
-        q = f"{obj} {q}"
-    return " ".join(q.split()[:6])
+    return " ".join(words)
 
 
 _STATE = {"last_good": None, "fails": 0}
@@ -402,13 +401,73 @@ def generate_narrator(path, size=(500, 800)):
     generate_image("cartoon mascot, green background", path, size)
 
 
-def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False):
+def _draw_thumbnail_text(path, text):
+    """Draw big bold yellow text with a black stroke on the thumbnail."""
+    if not text:
+        return
+    try:
+        from PIL import ImageDraw, ImageFont
+        words = str(text).replace("\n", " ").strip().upper().split()[:4]
+        if not words:
+            return
+        img = Image.open(path).convert("RGB")
+        W, H = img.size
+        font_path = "assets/fonts/arialbd.ttf"
+        max_w = int(W * 0.92)
+        chosen = None
+        for fsize in (150, 128, 108, 90, 74, 60):
+            try:
+                font = ImageFont.truetype(font_path, fsize)
+            except Exception:
+                font = ImageFont.load_default()
+            lines = [" ".join(words)]
+            if len(words) > 2:
+                split = (len(words) + 1) // 2
+                lines = [" ".join(words[:split]), " ".join(words[split:])]
+            widest = 0
+            for ln in lines:
+                try:
+                    b = font.getbbox(ln)
+                    widest = max(widest, b[2] - b[0])
+                except Exception:
+                    widest = max(widest, len(ln) * fsize // 2)
+            if widest <= max_w:
+                chosen = (font, lines, fsize)
+                break
+        if chosen is None:
+            chosen = (ImageFont.truetype(font_path, 60), [" ".join(words)], 60)
+        font, lines, fsize = chosen
+        line_h = int(fsize * 1.12)
+        top = int(H * 0.05)
+        band_top = max(0, top - int(fsize * 0.18))
+        band_bottom = min(H, top + line_h * len(lines) + int(fsize * 0.18))
+        overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        od.rectangle([0, band_top, W, band_bottom], fill=(0, 0, 0, 150))
+        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        y = top
+        stroke = max(4, fsize // 12)
+        for ln in lines:
+            try:
+                b = draw.textbbox((0, 0), ln, font=font, stroke_width=stroke)
+                w = b[2] - b[0]
+            except Exception:
+                w = len(ln) * fsize // 2
+            x = (W - w) // 2
+            draw.text((x, y), ln, font=font, fill=(255, 224, 0), stroke_width=stroke, stroke_fill=(0, 0, 0))
+            y += line_h
+        img.save(path, "PNG")
+        print(f"      [OK] Thumbnail text added: {' '.join(words)}")
+    except Exception as e:
+        print(f"      [!] Thumbnail text failed (non-fatal): {e}")
+
+
+def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False, text=None):
     subject = specific_object or title
-    if allow_pexels:
-        prompt = f"YouTube thumbnail style, clear detailed realistic photo of {subject} itself, prominently centered, bold dramatic lighting, high contrast, sharp focus, eye-catching, no text overlays"
-    else:
-        prompt = f"YouTube thumbnail style, realistic detailed illustration of {subject}, prominently centered, bold dramatic lighting, high contrast, eye-catching, no text overlays"
+    prompt = f"YouTube thumbnail style, realistic detailed illustration of {subject}, prominently centered, bold dramatic lighting, high contrast, eye-catching, no text overlays"
     generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
+    _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
 
 
 def download_real_image(url, path, size):

@@ -1,7 +1,53 @@
-import json, sys, time, requests
+import json, os, re, sys, time, requests
 from config import GROQ_API_KEY, GROQ_MODEL
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MANIFEST_PATH = "video_manifest.json"
+_SPELLED_SCALE = re.compile(r"\b(hundred|hundreds|thousand|thousands|million|millions|billion|billions)\b", re.I)
+
+
+def _norm_title(t):
+    return re.sub(r"[^a-z0-9]+", " ", str(t or "").lower()).strip()
+
+
+def _existing_titles():
+    """Normalized titles already used in the channel, newest first."""
+    try:
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    except Exception:
+        return []
+    seen = []
+    for entry in reversed(manifest):
+        for t in entry.get("title_variants") or []:
+            n = _norm_title(t)
+            if n and n not in seen:
+                seen.append(n)
+    return seen
+
+
+def _clean_title_variants(data, fallbacks):
+    """Pick the upload title (variant 0) from the model titles that are unique,
+    readable and not spelled-out numbers ('One Hundred Fifty Years of ...')."""
+    existing = set(_existing_titles())
+    candidates = []
+    for t in list(data.get("title_variants") or []) + list(fallbacks):
+        t = re.sub(r"\s+", " ", str(t or "")).strip().strip('"').strip("'")
+        if t:
+            candidates.append(t)
+    chosen, seen = [], set()
+    for t in candidates:
+        n = _norm_title(t)
+        if not n or n in seen or n in existing:
+            continue
+        if _SPELLED_SCALE.search(t) or len(t) > 85:
+            continue
+        seen.add(n)
+        chosen.append(t)
+        if len(chosen) == 3:
+            break
+    data["title_variants"] = chosen or [fallbacks[0]]
+    return data
 
 
 def _extract_json(text):
@@ -90,17 +136,20 @@ def generate_invention_script(invention, inventor, facts, info, video_type="shor
         length = "380-450 words, 12 scenes"
         min_scenes = 12
 
+    avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Write an educational short-video script about {invention}, invented by {inventor}.
 Length: {length}.
 Structure: 1) In the very first sentence, name {invention} and say plainly what it is and who invented it 2) How it was invented by accident: who, when, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) What it could be used for in the future. End with one plain factual closing sentence.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
 Facts to include: {facts}
+Recent titles already used (never repeat or closely copy these): {avoid}
+Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["title built on a specific surprising number from THIS story, written in words. Do not copy or adapt any example title", "title that speaks directly to the viewer about THEIR own daily use of this object. Do not reuse wording from other videos", "title built on a hidden, banned, or surprising fact from THIS story. Do not copy or adapt any example title"],
+  "title_variants": ["curiosity title that talks straight to the viewer about their own daily use of {invention}, max 60 characters. Example shape: 'You Use {invention} Every Day and Never Knew It Was a Mistake' -- write new wording, never copy this example verbatim", "short catchy title about the surprising mistake that created {invention}, max 60 characters", "title built on the most surprising hidden fact from THIS story, max 60 characters"],
   "description": "short video description",
-  "thumbnail_text": "short punchy thumbnail text",
+  "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
@@ -148,6 +197,11 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("company", invention)
             data.setdefault("hashtags", ["#shorts", "#facts"])
             data.setdefault("seo_tags", [invention, "history"])
+            _clean_title_variants(data, [
+                f"You Use {invention} Every Day and Never Knew Its Wild Origin",
+                f"The Accidental Mistake That Gave Us {invention}",
+                f"{invention} Was an Accident -- Here Is the Real Story",
+            ])
 
             print(f"      [OK] Script generated: {len(data['scenes'])} scenes")
             return data
@@ -235,17 +289,20 @@ def generate_money_story_script(topic, facts, video_type="short"):
         length = "140-170 words, 7 scenes"
         min_scenes = 7
 
+    avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Write an educational short-video script telling the true story of: {topic}.
 Length: {length}.
 Structure: 1) In the very first sentence, say plainly what happened, where and when 2) How the events unfolded step by step, with names, dates and numbers 3) The outcome and its consequences, stated directly 4) Why it still matters today. End with one plain factual closing sentence.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
 Facts to include: {facts}
+Recent titles already used (never repeat or closely copy these): {avoid}
+Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["title built on a specific surprising number or detail from THIS story, written in words (unique wording, never a stock phrase)", "title built on a surprising fact from THIS story that makes the viewer curious (unique wording)", "title built on a contradiction or surprise from THIS story (unique wording)"],
+  "title_variants": ["curiosity title about THIS story, max 65 characters, names the strange event or its twist (new wording)", "short title built on a surprising fact from THIS story, max 65 characters", "title built on a contradiction or surprise from THIS story, max 65 characters"],
   "description": "short video description",
-  "thumbnail_text": "short punchy thumbnail text",
+  "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
@@ -288,6 +345,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("company", topic)
             data.setdefault("hashtags", ["#shorts", "#facts", "#truestory"])
             data.setdefault("seo_tags", ["history", "facts", "true story"])
+            _clean_title_variants(data, [topic[:80], f"The Wild True Story of {topic}"[:80], "A Small Mistake, A Very Strange Conflict"])
             print(f"      [OK] Story script generated: {len(data['scenes'])} scenes")
             return data
     except Exception as e:
