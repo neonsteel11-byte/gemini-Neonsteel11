@@ -1,211 +1,188 @@
-[1/4] Generating script for 'MONEY:The Aroostook War Between Maine and New Brunswick' (long)...
-      Money story mode: The Aroostook War Between Maine and New Brunswick
-      [WARNING] Wikipedia lookup failed for 'The Aroostook War Between Maine and New Brunswick' (404), no real image available.
+[1/4] Generating script for 'MONEY:The War of the Stray Dog Between Greece and Bulgaria' (long)...
+      Money story mode: The War of the Stray Dog Between Greece and Bulgaria
+      [WARNING] Wikipedia lookup failed for 'The War of the Stray Dog Between Greece and Bulgaria' (404), no real image available.
       Calling Groq API for story...
       [DEBUG] Groq HTTP status: 200
       [DEBUG] Groq HTTP status: 200
       [OK] Story script generated: 15 scenes
-      Title: The Aroostook War: 1838‑1839 Border Clash Over 1.5 Million Acres
-      Visual seed: 816921
+      Title: One Dog, Two Nations, A Hundred Days of Conflict
+      Visual seed: 163102
       Scenes: 15
 [2/4] Generating voiceover + images per scene...
       scene 1/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 92 word timings captured
-      scene 1 audio duration: 36.02s
+      Voice: Edge TTS, 103 word timings captured
+      scene 1 audio duration: 40.75s
       scene 1: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9676-19fe1d6951324c283cbbf7d6;1cf
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b9676-3cad0da07a96c2
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9676-799ca72612adc0ec1211ce62;348
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_0.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_0.png
       scene 2/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 85 word timings captured
-      scene 2 audio duration: 37.87s
+      Voice: Edge TTS, 94 word timings captured
+      scene 2 audio duration: 40.54s
       scene 2: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b968c-4ab6972d3f2f80786b44c2c0;fd3
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b968c-2549a9b42c9108
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b968c-412f8b625c6375f32d3ce429;31b
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 3/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      [!] All image sources failed - pausing 20s, then one more try...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_1.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_1.png
       scene 3/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 86 word timings captured
-      scene 3 audio duration: 37.63s
+      Voice: Edge TTS, 92 word timings captured
+      scene 3 audio duration: 37.13s
       scene 3: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b96c8-315154681f59e4a66a71ea9a;ce0
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b96c8-327352273251c7
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b96c8-2fe39b1f20548fd5514cc0f4;135
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_2.png
+      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
+      Pollinations attempt 2/3...
+      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
+      Pollinations attempt 3/3...
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_2.png
       scene 4/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 78 word timings captured
-      scene 4 audio duration: 37.63s
+      Voice: Edge TTS, 89 word timings captured
+      scene 4 audio duration: 39.17s
       scene 4: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9762-0c9f3ada6d6f1faa51b1b872;580
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b9763-7c495290285078
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9763-16a829504950e466315b2481;cd8
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_3.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_3.png
       scene 5/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 79 word timings captured
-      scene 5 audio duration: 34.25s
+      Voice: Edge TTS, 87 word timings captured
+      scene 5 audio duration: 35.57s
       scene 5: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9783-4986f177522d4f393d86ab86;423
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b9783-5580fa2a5f0d72
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9783-3a85aa175a0ec24d54c74c77;144
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_4.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_4.png
       scene 6/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 75 word timings captured
-      scene 6 audio duration: 34.10s
+      Voice: Edge TTS, 81 word timings captured
+      scene 6 audio duration: 33.89s
       scene 6: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b97c0-4cfebfa33863fe4876503a70;0f0
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b97c0-570bb52b726911
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b97c1-13970d86181d210b1d2fb5e3;73d
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_5.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_5.png
       scene 7/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 82 word timings captured
-      scene 7 audio duration: 35.40s
+      Voice: Edge TTS, 89 word timings captured
+      scene 7 audio duration: 41.69s
       scene 7: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b97ea-6aad677731cdad3b1a685476;f2e
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b97ea-458d0d61194cf9
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b97ea-076c995841fdcf5b7d6348c0;502
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
+      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
       Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_6.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_6.png
       scene 8/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 75 word timings captured
-      scene 8 audio duration: 35.09s
+      Voice: Edge TTS, 73 word timings captured
+      scene 8 audio duration: 34.80s
       scene 8: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b984e-1da3b32169a59be426e6cdaf;971
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b984e-2edad60a4da8ab
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b984e-08fb7c7b3dad0b1a26a6852e;acd
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      [!] All image sources failed - pausing 20s, then one more try...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_7.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_7.png
       scene 9/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 77 word timings captured
-      scene 9 audio duration: 34.39s
+      Voice: Edge TTS, 84 word timings captured
+      scene 9 audio duration: 34.75s
       scene 9: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9880-3fa11d165daa85ac3c87bdbf;ba0
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b9880-2948eba64493e8
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9880-6e5f9c4c72c94c0c50948ae5;3fd
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 3/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      [!] All image sources failed - pausing 20s, then one more try...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      [WARNING] No image source worked - reusing this video's previous image for output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_8.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_8.png
       scene 10/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 71 word timings captured
-      scene 10 audio duration: 33.94s
+      Voice: Edge TTS, 75 word timings captured
+      scene 10 audio duration: 30.46s
       scene 10: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b98c4-22a3b1f80ac6bb7973eeb241;843
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b98c4-0d3d77656d0d20
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b98c4-08af24974fe223a944959497;fef
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_9.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_9.png
       scene 11/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 78 word timings captured
-      scene 11 audio duration: 31.99s
+      Voice: Edge TTS, 61 word timings captured
+      scene 11 audio duration: 23.71s
       scene 11: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b98e4-415f7dcb3f4f9aa27c42a814;a2f
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b98e5-22ff2b20176372
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b98e5-53911ba517251d1e6735e8a2;66c
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_10.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_10.png
       scene 12/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 76 word timings captured
-      scene 12 audio duration: 33.05s
+      Voice: Edge TTS, 67 word timings captured
+      scene 12 audio duration: 25.68s
       scene 12: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9918-03c17cc35deded1c1203792e;34f
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b9918-17d4c3f4509870
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b9918-0d72f9da2717530516658565;6ea
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_11.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_11.png
       scene 13/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 67 word timings captured
-      scene 13 audio duration: 34.01s
+      Voice: Edge TTS, 70 word timings captured
+      scene 13 audio duration: 26.57s
       scene 13: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b994e-7c3aa1483fd9b40c665acad6;ce7
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b994e-26dca44e7fdb38
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b994e-208be967510d4ed4616cda6a;0fb
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 333 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_12.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_12.png
       scene 14/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 31 word timings captured
-      scene 14 audio duration: 14.81s
+      Voice: Edge TTS, 35 word timings captured
+      scene 14 audio duration: 14.86s
       scene 14: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b997c-173928871ab3585d059b168c;d56
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b997c-265d91581260df
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b997c-795fb91e58b5626063b2fffd;398
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_13.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_13.png
       scene 15/15: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -213,132 +190,30 @@
       Voice: Edge TTS, 10 word timings captured
       scene 15 audio duration: 3.38s
       scene 15: generating images...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b99a0-46ba0b8e285a46f214e81baa;d7d
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b99a0-551d8e9755d019
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b99a0-68e170233ba044721fb9aaab;6e7
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
+      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
       Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/image_14.png
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/image_14.png
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
+      Voice: Edge TTS, 9 word timings captured
       Using lucky mascot for CTA scene.
 [3/4] Assembling final video...
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp6_dtq97g.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmps2rf84_3.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpvr4dszzd.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp2ekau0oh.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp96vm3y3r.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpx4e30na7.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpsxjqo1mj.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp9s6jc090.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmphgb8ep3d.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpe39a30as.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmp1gqujext.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmptfgk538x.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpkf6h7rr8.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpldmfp7hl.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpoomb3xgk.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      [!] Caption render failed: MoviePy Error: creation of None failed because of the following error:
-
-convert: attempt to perform an operation not allowed by the security policy `@/tmp/tmpcglscn6n.txt' @ error/string.c/FileToString/989.
-.
-
-.This error can be due to the fact that ImageMagick is not installed on your computer, or (for Windows users) that you didn't specify the path to the ImageMagick binary in file conf.py, or that the path you specified is incorrect
-      Expected final duration before render: 479.63s
-      [CHECK] Actual rendered file duration (ffprobe): 479.666667s
-[4/4] Done. Final video: output/MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long.mp4
-      Platform-specific captions saved: output/MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long_captions.txt
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
+      Expected final duration before render: 468.01s
+      [CHECK] Actual rendered file duration (ffprobe): 468.041667s
+[4/4] Done. Final video: output/MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long.mp4
+      Platform-specific captions saved: output/MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long_captions.txt
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2ba03c-77f64e2351f1db9e6389ae6b;76b
+      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2ba03c-53b3bacf0fe45a
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2ba03c-0624a2b378a485283df79a0a;2a3
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      Pollinations attempt 3/3...
-      [!] Pollinations HTTP 402, 334 bytes: '{"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 image every 45 seconds per n'
-      [!] All image sources failed - pausing 20s, then one more try...
-      [!] Hugging Face image failed: Model black-forest-labs/FLUX.1-schnell is not supported by provider together.
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_MONEY_The_Aroostook_War_Between_Maine_and_New_Brunswick_long/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=Sj-cRW8d46c
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=Sj-cRW8d46c&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      [OK] Pollinations image saved: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_MONEY_The_War_of_the_Stray_Dog_Between_Greece_and_Bulgaria_long/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=Z7i8d8bPUEQ
+      [OK] Thumbnail set for Z7i8d8bPUEQ
       Logged to video_manifest.json for performance tracking.

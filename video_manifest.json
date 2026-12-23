@@ -4583,5 +4583,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "Z7i8d8bPUEQ",
+    "company": "The War of the Stray Dog Between Greece and Bulgaria",
+    "video_type": "long",
+    "uploaded_at": "2026-12-23T10:19:52.239919+00:00",
+    "title_variants": [
+      "One Dog, Two Nations, A Hundred Days of Conflict",
+      "How a Stray Canine Sparked an International Dispute",
+      "When a Shepherd's Dog Triggered a War Between Greece and Bulgaria"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "money_story"
   }
 ]
