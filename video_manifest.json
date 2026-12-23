@@ -4683,5 +4683,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "DzUVj5NZ6ME",
+    "company": "Objects You Use Daily With Wild Origins",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T16:23:51.433017+00:00",
+    "title_variants": [
+      "5 Everyday Things With Wild Origins You\u2019ll Be Shocked By",
+      "Ever Wondered Where Your Daily Essentials Really Come From?",
+      "The Crazy Backstories Behind Items You Use Every Day"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle"
   }
 ]
