@@ -1,0 +1,36 @@
+name: Reply to a viewer comment
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'YouTube video id'
+        required: true
+      match:
+        description: 'Text that the viewer comment must contain'
+        required: true
+      reply:
+        description: 'Public reply text'
+        required: true
+      description_note:
+        description: 'Optional correction line to add to the description'
+        required: false
+        default: ''
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+    - name: Reply and add note
+      env:
+        YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+        YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        COMMENT_VIDEO_ID: ${{ inputs.video_id }}
+        COMMENT_MATCH: ${{ inputs.match }}
+        REPLY_TEXT: ${{ inputs.reply }}
+        DESCRIPTION_NOTE: ${{ inputs.description_note }}
+      run: python -m scripts.reply_to_comment

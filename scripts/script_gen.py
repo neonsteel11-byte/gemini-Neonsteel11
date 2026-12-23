@@ -141,7 +141,9 @@ def generate_invention_script(invention, inventor, facts, info, video_type="shor
 Length: {length}.
 Structure: 1) In the very first sentence, name {invention} and say plainly what it is and who invented it 2) How it was invented by accident: who, when, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) What it could be used for in the future. End with one plain factual closing sentence.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
-Facts to include: {facts}
+Facts to include (inventor): {facts or "(none available)"}
+Facts to include (invention): {info or "(none available)"}
+Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less.
 
@@ -294,7 +296,8 @@ def generate_money_story_script(topic, facts, video_type="short"):
 Length: {length}.
 Structure: 1) In the very first sentence, say plainly what happened, where and when 2) How the events unfolded step by step, with names, dates and numbers 3) The outcome and its consequences, stated directly 4) Why it still matters today. End with one plain factual closing sentence.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
-Facts to include: {facts}
+Facts to include: {facts or "(none available)"}
+Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer (e.g. 'You Never Knew This War Happened').
 
