@@ -245,7 +245,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     try:
         import json as _json
         if os.path.exists("channel_watch.json"):
-            _d = _json.load(open("channel_watch.json", encoding="utf-8"))
+            with open("channel_watch.json", encoding="utf-8") as _f:
+                _d = _json.load(_f)
             _vids = sorted(_d.get("videos", []), key=lambda v: int(v.get("views", 0) or 0), reverse=True)
             if _vids:
                 best_vid = _vids[0].get("video_id", best_vid)
@@ -284,7 +285,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         card_w, card_h = int(w * 0.78), int(h * 0.42)
         cx, cy = (w - card_w) // 2, int(h * 0.42)
         _draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=16, fill=(20, 26, 42), outline=(255, 210, 77), width=3)
-        if thumb_path and os.path.exists(thumb_path):
+        if thumb_path:
             try:
                 _th = _Image.open(thumb_path).convert("RGB").resize((card_w - 24, int(card_h * 0.62)))
                 _img.paste(_th, (cx + 12, cy + 12))

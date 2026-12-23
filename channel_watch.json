@@ -1,43 +1,49 @@
 {
-  "checked_at": "2026-12-23T13:12:19.543449+00:00",
+  "checked_at": "2026-12-23T19:26:49.905673+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
-  "subscribers_text": "21 subscribers",
-  "total_views_text": "8,033 views",
+  "subscribers_text": "20 subscribers",
+  "total_views_text": "8,041 views",
   "videos": [
+    {
+      "video_id": "DzUVj5NZ6ME",
+      "title": "5 Everyday Things With Wild Origins You\u2019ll Be Shocked By",
+      "views": 0,
+      "published": "2026-12-23T16:24:16+00:00"
+    },
     {
       "video_id": "zDTIFKBan0g",
       "title": "One Hundred Fifty Years of Vaseline",
-      "views": 1,
+      "views": 12,
       "published": "2026-12-23T11:55:42+00:00"
     },
     {
       "video_id": "axGxpOcDQc4",
       "title": "Six Million Seeds: How a Single Burr Inspired a Global Fastening Revolution",
-      "views": 15,
+      "views": 21,
       "published": "2026-12-23T11:36:48+00:00"
     },
     {
       "video_id": "be8b6pGbRZc",
       "title": "Eight Hundred Fifty\u2011Two Seconds of Super Glue History",
-      "views": 1,
+      "views": 10,
       "published": "2026-12-23T11:25:42+00:00"
     },
     {
       "video_id": "2axH3hT62Ic",
       "title": "Four Thousand Five Hundred Shots: The Super Soaker Story",
-      "views": 1,
+      "views": 2,
       "published": "2026-12-23T11:12:18+00:00"
     },
     {
       "video_id": "Z7i8d8bPUEQ",
       "title": "One Dog, Two Nations, A Hundred Days of Conflict",
-      "views": 0,
+      "views": 1,
       "published": "2026-12-23T10:20:24+00:00"
     },
     {
       "video_id": "7xB7ZVWvSd0",
       "title": "Four Hundred Fifty Thousand Hours of Testing Made Gore\u2011Tex Possible",
-      "views": 4,
+      "views": 6,
       "published": "2026-12-23T09:22:50+00:00"
     },
     {
@@ -87,12 +93,6 @@
       "title": "How a Russian Warship Shot a British Fishing Fleet",
       "views": 23,
       "published": "2026-12-17T14:48:28+00:00"
-    },
-    {
-      "video_id": "uMy21_y_5xk",
-      "title": "You Use This Every Day and Never Knew This",
-      "views": 57,
-      "published": "2026-12-17T01:19:09+00:00"
     }
   ]
 }
