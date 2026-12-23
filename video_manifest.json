@@ -4663,5 +4663,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "how_it_works"
+  },
+  {
+    "video_id": "zDTIFKBan0g",
+    "company": "Vaseline",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T11:55:21.114942+00:00",
+    "title_variants": [
+      "One Hundred Fifty Years of Vaseline",
+      "How Vaseline Improves Your Everyday Routine",
+      "The Accidental Discovery That Became a Global Skin Saver"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
