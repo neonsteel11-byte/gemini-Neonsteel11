@@ -228,7 +228,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         except Exception as e:
             print(f"      [!] Recap scene failed (non-fatal): {e}")
 
-    print("      Generating subscribe call-to-action scene...")
+    print("      Generating subscribe call-to-action scene (with end screen)...")
     cta_audio_path = os.path.join(tmp_dir, "cta_audio.mp3")
     cta_image_path = os.path.join(tmp_dir, "cta_image.png")
     import random as _r
@@ -239,31 +239,6 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         "Send this to someone who won't believe it either."
     ])
     cta_duration, cta_words = generate_voiceover(cta_text, cta_audio_path)
-    mascot_asset_path = "assets/lucky_mascot.png"
-    if os.path.exists(mascot_asset_path):
-        import shutil as _shutil
-        from PIL import Image as _Image
-        img = _Image.open(mascot_asset_path).convert("RGB").resize(size)
-        img.save(cta_image_path)
-        print("      Using lucky mascot for CTA scene.")
-    else:
-        generate_image(
-            "a cheerful cartoon character giving a thumbs up next to a giant bell icon, "
-            "flat vector cartoon illustration, bold outlines, bright colors",
-            cta_image_path, size
-        )
-    scene_data.append({
-        "image_path": cta_image_path,
-        "audio_path": cta_audio_path,
-        "words": cta_words,
-        "duration": cta_duration,
-    })
-
-    print("      Generating end screen with subscribe button and best-video card...")
-    end_audio_path = os.path.join(tmp_dir, "end_audio.mp3")
-    end_image_path = os.path.join(tmp_dir, "end_image.png")
-    end_text = "Subscribe and watch the next video now."
-    end_duration, end_words = generate_voiceover(end_text, end_audio_path)
 
     best_vid = "cM7ydEXaitw"
     best_title = "This One Dollar Mistake Made Four Billion Dollars"
@@ -278,7 +253,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     except Exception as _e:
         print(f"      [!] Could not read best video from snapshot: {_e}")
 
-    thumb_path = os.path.join(tmp_dir, "end_thumb.jpg")
+    thumb_path = os.path.join(tmp_dir, "cta_thumb.jpg")
     try:
         import requests as _req
         _r = _req.get(f"https://i.ytimg.com/vi/{best_vid}/hqdefault.jpg", timeout=10)
@@ -334,17 +309,17 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         for line in lines[:2]:
             _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
             yy += int(card_font.size * 1.2)
-        _img.save(end_image_path)
-        print("      [OK] End screen image generated.")
+        _img.save(cta_image_path)
+        print("      [OK] Merged CTA/end screen image generated.")
     except Exception as _e:
-        print(f"      [!] End screen image failed (non-fatal): {_e}")
-        generate_image("a subscribe button and a watch-next video card on a dark background", end_image_path, size)
+        print(f"      [!] Merged CTA/end screen image failed (non-fatal): {_e}")
+        generate_image("a subscribe button and a watch-next video card on a dark background", cta_image_path, size)
 
     scene_data.append({
-        "image_path": end_image_path,
-        "audio_path": end_audio_path,
-        "words": end_words,
-        "duration": end_duration,
+        "image_path": cta_image_path,
+        "audio_path": cta_audio_path,
+        "words": cta_words,
+        "duration": cta_duration,
     })
 
     print("[3/4] Assembling final video...")
