@@ -309,7 +309,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if not body:
             body = f"A surprising true story: {company}."
         brand_line = "Accidental Genius -- the wild stories behind history's most brilliant mistakes."
-        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\n{hashtags} #AccidentalGenius"
+        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day.\n{hashtags} #AccidentalGenius"
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
             tags=script.get("seo_tags", []) + [company, "accidental invention", "invention history", "history facts"],

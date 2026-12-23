@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 12 * * *'  # 12:00 UTC - second daily Short (after the quota reset)
+    - cron: '0 16 * * *'  # 16:00 UTC - third daily Short (quota-safe: 3/day = 4,950 units)
     - cron: '0 20 * * *'  # 4 PM US Eastern - highest-engagement Shorts slot per research
 
 jobs:

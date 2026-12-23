@@ -296,7 +296,7 @@ Structure: 1) In the very first sentence, say plainly what happened, where and w
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
 Facts to include: {facts}
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story.
+Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer (e.g. 'You Never Knew This War Happened').
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
@@ -345,7 +345,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("company", topic)
             data.setdefault("hashtags", ["#shorts", "#facts", "#truestory"])
             data.setdefault("seo_tags", ["history", "facts", "true story"])
-            _clean_title_variants(data, [topic[:80], f"The Wild True Story of {topic}"[:80], "A Small Mistake, A Very Strange Conflict"])
+            _clean_title_variants(data, [f"You Never Knew This War Happened: {topic}"[:80], f"The Wild True Story of {topic}"[:80], "A Small Mistake, A Very Strange Conflict"])
             print(f"      [OK] Story script generated: {len(data['scenes'])} scenes")
             return data
     except Exception as e:
@@ -411,6 +411,7 @@ def generate_listicle_script(topic, video_type="short"):
     a real name, their key contribution, and a portrait-style image."""
     num_entries = 8 if video_type == "long" else 5
 
+    avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Create a numbered listicle video script about: {topic}.
 Pick {num_entries} real, specific, well-known entries (people, places, or things depending on the topic).
 For each entry, write ONE spoken narration sentence introducing them and their key contribution or fact
@@ -419,7 +420,7 @@ plus an image_prompt describing that specific entry (their portrait or the speci
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
-  "title_variants": ["title using a number", "title using curiosity gap", "title using contradiction"],
+      "title_variants": ["title using a number and talking to the viewer, max 60 characters", "title using curiosity gap, max 60 characters", "title using contradiction, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],
@@ -429,6 +430,8 @@ Return ONLY valid JSON in EXACTLY this structure:
   ]
 }}
 
+Recent titles already used (never repeat or closely copy these): {avoid}
+Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 60 characters or less. Make the title curious and specific to THIS topic, and talk to the viewer. The first title variant must hook the viewer directly.
 Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real name or subject."""
 
     for attempt in range(2):
@@ -454,6 +457,11 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
                 data.setdefault("company", topic)
                 data.setdefault("hashtags", ["#shorts", "#facts", "#listicle"])
                 data.setdefault("seo_tags", [topic, "facts", "list"])
+                _clean_title_variants(data, [
+                    f"{num_entries} Things You Never Knew About {topic}",
+                    f"The Wild List Behind {topic}",
+                    f"You Thought You Knew {topic}",
+                ])
                 print(f"      [OK] Listicle script generated: {len(data['scenes'])} entries")
                 return data
             else:
@@ -464,8 +472,8 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
     print("      [!] Using dynamic listicle fallback...")
 
     _refuse_fallback()
-    return {
-        "title_variants": [f"{num_entries} Things About {topic}"],
+    result = {
+        "title_variants": [f"{num_entries} Things You Never Knew About {topic}"],
         "description": f"A countdown about {topic}.",
         "thumbnail_text": "DID YOU KNOW?",
         "company": topic,
@@ -477,3 +485,9 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
             for i in range(num_entries)
         ]
     }
+    _clean_title_variants(result, [
+        f"{num_entries} Things You Never Knew About {topic}",
+        f"The Wild List Behind {topic}",
+        f"You Thought You Knew {topic}",
+    ])
+    return result
