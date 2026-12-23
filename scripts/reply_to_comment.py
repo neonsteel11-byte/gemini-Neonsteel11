@@ -89,6 +89,8 @@ def main():
             print("Description note already present.")
         else:
             lines = desc.splitlines()
+            # A correction note is a single block: replace an older correction line.
+            lines = [ln for ln in lines if not ln.strip().startswith("Correction:")]
             idx = next((i for i, ln in enumerate(lines) if ln.strip().startswith("#")), len(lines))
             lines.insert(idx, note)
             if idx < len(lines) - 1:
