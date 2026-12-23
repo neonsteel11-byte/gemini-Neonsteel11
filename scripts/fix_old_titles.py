@@ -109,7 +109,7 @@ def _groq_title(old_title, topic, video_type, avoid):
         "Do not reuse or closely copy these existing titles: " + avoid_text + "\n"
         "Return ONLY the title text."
     )
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             body = {
                 "model": model,
@@ -146,7 +146,9 @@ def _groq_title(old_title, topic, video_type, avoid):
 def _title_ok(title, avoid, max_len=NEW_TITLE_MAX_LEN):
     if not title or len(title) < 15 or len(title) > max_len:
         return False
-    if "#" in title or has_spelled_number(title):
+    if "#" in title or ";" in title or has_spelled_number(title):
+        return False
+    if title[0].isdigit() is False and not title[0].isupper():
         return False
     if norm_title(title) in avoid:
         return False

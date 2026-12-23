@@ -88,6 +88,12 @@ def to_digit_title(title):
             value = _words_value(words)
             if value > 0:
                 start = group[0].start()
+                if words[0] == "and" and len(group) > 1:
+                    # keep the joining 'and' outside the replaced span
+                    g = group[1:]
+                    words = words[1:]
+                    start = g[0].start()
+                    group = g
                 # 'A Hundred Days' -> '100 Days' (drop the leading article)
                 if words[0] in _SCALES:
                     m = re.search(r"\b[Aa]\s+$", s[pos:start])
