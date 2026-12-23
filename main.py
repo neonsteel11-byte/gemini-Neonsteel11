@@ -302,6 +302,22 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         print(f"      [!] Thumbnail generation failed (non-fatal): {e}")
         thumbnail_path = None
 
+    chapters_text = ""
+    if video_type == "long" and scene_data:
+        labels = []
+        for i, sd in enumerate(scene_data):
+            ot = ""
+            if i < len(script.get("scenes", [])):
+                ot = (script["scenes"][i].get("on_screen_text") or "").strip()
+            labels.append(ot or f"Part {i + 1}")
+        ts = 0
+        lines = [f"0:00 {labels[0]}"]
+        for i in range(1, len(scene_data)):
+            ts += int(round(scene_data[i - 1].get("duration", 0)))
+            m, s = divmod(ts, 60)
+            lines.append(f"{m}:{s:02d} {labels[i]}")
+        chapters_text = "\n".join(lines)
+
     if upload:
         from scripts.youtube_upload import upload_video
         hashtags = " ".join(script.get("hashtags", []))
@@ -309,13 +325,21 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if not body:
             body = f"A surprising true story: {company}."
         brand_line = "Accidental Genius -- the wild stories behind history's most brilliant mistakes."
-        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day.\n{hashtags} #AccidentalGenius"
+        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day."
+        if chapters_text:
+            description += f"\n\nChapters:\n{chapters_text}"
+        description += f"\n\n{hashtags} #AccidentalGenius"
+        if video_type == "short":
+            first_comment = "Which fact surprised you the most? Tell me below. Subscribe for a new accidental invention every day."
+        else:
+            first_comment = "What was your favorite part of this story? Let me know below."
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
             tags=script.get("seo_tags", []) + [company, "accidental invention", "invention history", "history facts"],
             is_short=(video_type == "short"),
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,
+            first_comment=first_comment,
         )
         manifest = _load_manifest()
         manifest.append({

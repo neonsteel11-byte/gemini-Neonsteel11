@@ -30,7 +30,7 @@ def _get_credentials():
         sys.exit(1)
     return creds
 
-def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None):
+def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None):
     if not os.path.exists(video_path):
         print(f"FATAL: video file {video_path} does not exist, cannot upload.", file=sys.stderr)
         sys.exit(1)
@@ -70,5 +70,15 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
             print(f"      [OK] Thumbnail set for {video_id}")
         except Exception as e:
             print(f"      [!] Thumbnail upload failed (non-fatal): {e}")
+
+    if first_comment:
+        try:
+            youtube.commentThreads().insert(
+                part="snippet",
+                body={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": first_comment[:10000]}}}},
+            ).execute()
+            print(f"      [OK] First comment posted for {video_id}")
+        except Exception as e:
+            print(f"      [!] First comment failed (non-fatal): {e}")
 
     return video_id

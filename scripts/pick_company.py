@@ -59,6 +59,13 @@ TOPICS = [
     "LISTICLE:Scientists Who Changed Everything By Accident",
     "LISTICLE:Inventions That Were Total Mistakes",
     "LISTICLE:Household Items You Never Knew Had a Wild History",
+    "LISTICLE:Everyday Inventions That Were Total Accidents",
+    "LISTICLE:Objects You Use Daily With Wild Origins",
+    "LISTICLE:Small Inventions That Changed the World",
+    "LISTICLE:Things You Touch Every Day With Insane Backstories",
+    "LISTICLE:Accidental Discoveries That Made Billions",
+    "LISTICLE:Inventions Nobody Planned But Everyone Uses",
+    "LISTICLE:Everyday Objects With Hidden Histories",
 ]
 
 # Long-form gets its OWN dedicated pool of unique, narrative-driven historical
