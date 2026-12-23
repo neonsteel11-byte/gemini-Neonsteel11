@@ -4563,5 +4563,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "7xB7ZVWvSd0",
+    "company": "Gore\u2011Tex",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T09:22:25.470413+00:00",
+    "title_variants": [
+      "Four Hundred Fifty Thousand Hours of Testing Made Gore\u2011Tex Possible",
+      "How Your Hiking Jacket Stays Dry Because of One Engineer\u2019s Accident",
+      "The Accidental Discovery That Gave the World a Breathable Waterproof Membrane"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
