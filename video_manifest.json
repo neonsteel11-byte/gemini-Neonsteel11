@@ -4623,5 +4623,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "be8b6pGbRZc",
+    "company": "Super Glue",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T11:25:19.866923+00:00",
+    "title_variants": [
+      "Eight Hundred Fifty\u2011Two Seconds of Super Glue History",
+      "How Super Glue Helps Your Everyday Repairs",
+      "The Accidental Discovery That Made Super Glue a Global Staple"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
