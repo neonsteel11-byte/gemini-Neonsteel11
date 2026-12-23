@@ -138,6 +138,36 @@ def _make_video_clip(path, size, dur):
     return v.subclip(0, dur)
 
 
+def _ken_burns_clip(img_path, size, dur, idx):
+    """Slow zoom plus a gentle side pan (Ken Burns motion) that fills the frame
+    exactly. Odd scenes zoom in, even scenes zoom out, and the pan direction
+    alternates, so the motion stays fresh and never looks like a still photo."""
+    width, height = size
+    zoom_span = 0.12
+    zoom_in = (idx % 2 == 0)
+    pan_right = ((idx // 2) % 2 == 0)
+
+    def progress(t):
+        return min(1.0, max(0.0, t / max(dur, 0.01)))
+
+    def zoom(t):
+        p = progress(t)
+        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
+
+    def position(t):
+        p = progress(t)
+        z = zoom(t)
+        extra_w = width * (z - 1.0)
+        extra_h = height * (z - 1.0)
+        # Drift across the spare width; keep the frame vertically centered.
+        drift = p if pan_right else 1.0 - p
+        return (-extra_w * drift, -extra_h * 0.5)
+
+    base = ImageClip(img_path).set_duration(dur)
+    moving = base.resize(lambda t: zoom(t)).set_position(position)
+    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+
+
 def build_video(scene_data, size, output_path, tmp_dir):
     clips = []
     audio_clips = []
@@ -168,9 +198,7 @@ def build_video(scene_data, size, output_path, tmp_dir):
             if not os.path.exists(img_path):
                 print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
                 continue
-            base_clip = ImageClip(img_path).set_duration(dur)
-            zoom_rate = 0.06  # subtle Ken Burns zoom over the scene duration
-            clip = base_clip.resize(lambda t: 1 + zoom_rate * (t / max(dur, 0.01)))
+            clip = _ken_burns_clip(img_path, size, dur, idx)
         clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
         words = scene.get("words", [])
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx))
