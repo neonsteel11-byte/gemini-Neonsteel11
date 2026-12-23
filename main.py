@@ -259,6 +259,94 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         "duration": cta_duration,
     })
 
+    print("      Generating end screen with subscribe button and best-video card...")
+    end_audio_path = os.path.join(tmp_dir, "end_audio.mp3")
+    end_image_path = os.path.join(tmp_dir, "end_image.png")
+    end_text = "Subscribe and watch the next video now."
+    end_duration, end_words = generate_voiceover(end_text, end_audio_path)
+
+    best_vid = "cM7ydEXaitw"
+    best_title = "This One Dollar Mistake Made Four Billion Dollars"
+    try:
+        import json as _json
+        if os.path.exists("channel_watch.json"):
+            _d = _json.load(open("channel_watch.json", encoding="utf-8"))
+            _vids = sorted(_d.get("videos", []), key=lambda v: int(v.get("views", 0) or 0), reverse=True)
+            if _vids:
+                best_vid = _vids[0].get("video_id", best_vid)
+                best_title = _vids[0].get("title", best_title)
+    except Exception as _e:
+        print(f"      [!] Could not read best video from snapshot: {_e}")
+
+    thumb_path = os.path.join(tmp_dir, "end_thumb.jpg")
+    try:
+        import requests as _req
+        _r = _req.get(f"https://i.ytimg.com/vi/{best_vid}/hqdefault.jpg", timeout=10)
+        _r.raise_for_status()
+        with open(thumb_path, "wb") as _f:
+            _f.write(_r.content)
+    except Exception as _e:
+        print(f"      [!] Could not download best-video thumbnail: {_e}")
+        thumb_path = None
+
+    try:
+        from PIL import Image as _Image, ImageDraw as _Draw, ImageFont as _Font
+        from scripts.video_builder import _load_font
+        _img = _Image.new("RGB", size, (10, 14, 26))
+        _draw = _Draw.Draw(_img)
+        w, h = size
+        title_font = _load_font(int(h * 0.055))
+        btn_font = _load_font(int(h * 0.05))
+        card_font = _load_font(int(h * 0.032))
+        # Title
+        _draw.text((w // 2, int(h * 0.10)), "Thanks for watching", font=title_font, fill=(255, 210, 77), anchor="mm")
+        # Subscribe button
+        bw, bh = int(w * 0.42), int(h * 0.10)
+        bx, by = (w - bw) // 2, int(h * 0.24)
+        _draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=(255, 0, 0))
+        _draw.text((bx + bw // 2, by + bh // 2), "SUBSCRIBE", font=btn_font, fill=(255, 255, 255), anchor="mm")
+        # Best-video card
+        card_w, card_h = int(w * 0.78), int(h * 0.42)
+        cx, cy = (w - card_w) // 2, int(h * 0.42)
+        _draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=16, fill=(20, 26, 42), outline=(255, 210, 77), width=3)
+        if thumb_path and os.path.exists(thumb_path):
+            try:
+                _th = _Image.open(thumb_path).convert("RGB").resize((card_w - 24, int(card_h * 0.62)))
+                _img.paste(_th, (cx + 12, cy + 12))
+            except Exception:
+                pass
+        _draw.text((cx + 12, cy + int(card_h * 0.72)), "Watch next:", font=card_font, fill=(154, 164, 191))
+        # Wrap title
+        t = best_title
+        maxw = card_w - 24
+        lines = []
+        cur = ""
+        for word in t.split():
+            trial = (cur + " " + word).strip()
+            if cur and _draw.textlength(trial, font=card_font) > maxw:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            lines.append(cur)
+        yy = cy + int(card_h * 0.78)
+        for line in lines[:2]:
+            _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
+            yy += int(card_font.size * 1.2)
+        _img.save(end_image_path)
+        print("      [OK] End screen image generated.")
+    except Exception as _e:
+        print(f"      [!] End screen image failed (non-fatal): {_e}")
+        generate_image("a subscribe button and a watch-next video card on a dark background", end_image_path, size)
+
+    scene_data.append({
+        "image_path": end_image_path,
+        "audio_path": end_audio_path,
+        "words": end_words,
+        "duration": end_duration,
+    })
+
     print("[3/4] Assembling final video...")
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
     build_video(scene_data, size, final_path, tmp_dir)
