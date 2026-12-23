@@ -4612,7 +4612,7 @@
     "title_fixed": true,
     "title_fixed_from": "One Dog, Two Nations, A 100 Days of Conflict",
     "title_fixed_at": "2026-12-23T20:15:33.837272+00:00",
-    "title_fixed_fallback": false
+    "title_fixed_fallback": true
   },
   {
     "video_id": "2axH3hT62Ic",
