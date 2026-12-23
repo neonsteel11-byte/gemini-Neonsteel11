@@ -4643,5 +4643,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "axGxpOcDQc4",
+    "company": "Velcro",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T11:36:33.163822+00:00",
+    "title_variants": [
+      "Six Million Seeds: How a Single Burr Inspired a Global Fastening Revolution",
+      "From Swiss Hikes to Space Suits: The Unexpected Journey of Velcro",
+      "A Tiny Hook That Changed Everything: The Contradiction Behind Velcro\u2019s Simple Design"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "how_it_works"
   }
 ]
