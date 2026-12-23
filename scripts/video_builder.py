@@ -1,33 +1,127 @@
-import os, sys
-from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, TextClip, concatenate_videoclips, concatenate_audioclips
+import os, sys, hashlib
+from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, concatenate_videoclips, concatenate_audioclips
+from PIL import Image, ImageDraw, ImageFont
+
+_FONT_CANDIDATES = [
+    "assets/fonts/arialbd.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+]
 
 
-def add_captions_to_clip(clip, words, video_width, video_height):
-    """Overlay the full narration as one readable caption for the whole scene,
-    so it always reads as a complete line/sentence instead of fragments."""
+def _load_font(font_size):
+    for path in _FONT_CANDIDATES:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, font_size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _wrap_text(draw, text, font, max_width):
+    """Greedy word wrap so captions never run off the frame."""
+    lines, current = [], ""
+    for word in text.split():
+        trial = (current + " " + word).strip()
+        if current and draw.textbbox((0, 0), trial, font=font)[2] > max_width:
+            lines.append(current)
+            current = word
+        else:
+            current = trial
+    if current:
+        lines.append(current)
+    return lines
+
+
+def _caption_chunks(words, is_vertical):
+    """Group word timings into short chunks that fit on screen at once."""
+    valid = [w for w in words if (w.get("text") or "").strip()]
+    if not valid:
+        return []
+    max_chars = 46 if is_vertical else 92
+    chunks, current, chars = [], [], 0
+    for w in valid:
+        text = w["text"].strip()
+        if current and chars + len(text) + 1 > max_chars:
+            chunks.append(current)
+            current, chars = [], 0
+        current.append(w)
+        chars += len(text) + 1
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _render_caption_overlay(text, size, out_path):
+    """Draw one caption as a transparent full-frame PNG with PIL.
+    This does not use MoviePy TextClip/ImageMagick, which fails under the
+    GitHub Actions ImageMagick security policy."""
+    width, height = size
+    is_vertical = height > width
+    font_size = int(width * 0.060) if is_vertical else int(height * 0.062)
+    font = _load_font(font_size)
+    max_text_width = int(width * (0.86 if is_vertical else 0.80))
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    lines = _wrap_text(draw, text, font, max_text_width)
+    stroke = max(3, font_size // 11)
+    line_height = int(font_size * 1.20)
+    block_height = line_height * len(lines)
+    # Keep captions clear of the Shorts/TikTok bottom UI and the YouTube player bar.
+    bottom_margin = int(height * 0.20) if is_vertical else int(height * 0.10)
+    y = height - bottom_margin - block_height
+    for line in lines:
+        w = draw.textbbox((0, 0), line, font=font)[2]
+        x = (width - w) // 2
+        draw.text((x, y), line, font=font, fill=(255, 255, 255, 255),
+                  stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+        y += line_height
+    img.save(out_path, "PNG")
+    return out_path
+
+
+def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=None, key=""):
+    """Overlay timed caption chunks on top of a scene clip."""
     if not words:
         return clip
     is_vertical = video_height > video_width
-    fontsize = int(video_height * 0.065) if is_vertical else int(video_height * 0.05)
-    full_text = " ".join(w.get("text", "").strip() for w in words if w.get("text", "").strip())
-    if not full_text:
+    chunks = _caption_chunks(words, is_vertical)
+    if not chunks:
         return clip
-    try:
-        txt = TextClip(full_text, fontsize=fontsize, color='white', font='Arial-Bold',
-                        stroke_color='black', stroke_width=2, method='caption',
-                        size=(int(video_width * 0.85), None))
-        txt = txt.set_position(('center', 0.78), relative=True)
-        txt = txt.set_start(0).set_duration(clip.duration)
-        return CompositeVideoClip([clip, txt])
-    except Exception as e:
-        print(f"      [!] Caption render failed: {e}", file=sys.stderr)
+    size = (video_width, video_height)
+    overlay_dir = overlay_dir or "."
+    overlays = []
+    for i, chunk in enumerate(chunks):
+        text = " ".join(w["text"].strip() for w in chunk)
+        start = max(0.0, float(chunk[0].get("start", 0.0)) - 0.05)
+        if i + 1 < len(chunks):
+            end = max(start + 0.2, float(chunks[i + 1][0].get("start", clip.duration)) - 0.05)
+        else:
+            end = clip.duration
+        end = min(end, clip.duration)
+        if start >= clip.duration or end - start < 0.15:
+            continue
+        digest = hashlib.md5(f"{key}|{i}|{text}".encode("utf-8")).hexdigest()[:10]
+        overlay_path = os.path.join(overlay_dir, f"caption_{digest}.png")
+        try:
+            _render_caption_overlay(text, size, overlay_path)
+            txt = (ImageClip(overlay_path, transparent=True)
+                   .set_start(start).set_duration(end - start)
+                   .set_position(("center", "center")))
+            overlays.append(txt)
+        except Exception as e:
+            print(f"      [!] Caption render failed: {e}", file=sys.stderr)
+            return clip
+    if not overlays:
         return clip
+    return CompositeVideoClip([clip] + overlays).set_duration(clip.duration)
 
 
 def build_video(scene_data, size, output_path, tmp_dir):
     clips = []
     audio_clips = []
-    for scene in scene_data:
+    for idx, scene in enumerate(scene_data):
         img_path = scene["image_path"]
         aud_path = scene["audio_path"]
         if not os.path.exists(img_path):
@@ -46,7 +140,7 @@ def build_video(scene_data, size, output_path, tmp_dir):
         clip = base_clip.resize(lambda t: 1 + zoom_rate * (t / max(dur, 0.01)))
         clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
         words = scene.get("words", [])
-        clip = add_captions_to_clip(clip, words, size[0], size[1])
+        clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx))
         clips.append(clip)
 
     if not clips:

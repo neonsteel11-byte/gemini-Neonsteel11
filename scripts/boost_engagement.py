@@ -17,7 +17,7 @@ from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, GROQ_API_KE
 
 MANIFEST_PATH = "video_manifest.json"
 PLAYLIST_STATE_PATH = "playlist_state.json"
-PLAYLIST_TITLE = "Funny Finance Roasts"
+PLAYLIST_TITLE = "Accidental Genius: Wild Origin Stories"
 MIN_AGE_HOURS = float(os.getenv("BOOST_AFTER_HOURS", "1"))
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
@@ -50,17 +50,29 @@ def _generate_comment(company: str) -> str:
                           headers=headers, json=payload, timeout=30)
     if resp.status_code == 200:
         return resp.json()["choices"][0]["message"]["content"].strip().strip('"')
-    return "What do you think happens next with this one? 👀"
+    return "What would you have done in this situation? 👀"
 
 
 def _get_or_create_playlist(youtube) -> str:
     if os.path.exists(PLAYLIST_STATE_PATH):
         with open(PLAYLIST_STATE_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)["playlist_id"]
+            playlist_id = json.load(f)["playlist_id"]
+        # Fix old branding from the finance-roast era so the channel looks consistent.
+        try:
+            items = youtube.playlists().list(part="snippet", id=playlist_id).execute().get("items", [])
+            if items and items[0]["snippet"].get("title") != PLAYLIST_TITLE:
+                snippet = items[0]["snippet"]
+                snippet["title"] = PLAYLIST_TITLE
+                snippet["description"] = "Wild true stories behind history's most brilliant mistakes."
+                youtube.playlists().update(part="snippet", body={"id": playlist_id, "snippet": snippet}).execute()
+                print(f"      Renamed playlist to '{PLAYLIST_TITLE}'")
+        except Exception as e:
+            print(f"      Playlist rename failed (non-fatal): {e}", file=sys.stderr)
+        return playlist_id
 
     body = {
         "snippet": {"title": PLAYLIST_TITLE,
-                    "description": "All the funny finance roasts in one place."},
+                    "description": "Wild true stories behind history's most brilliant mistakes."},
         "status": {"privacyStatus": "public"},
     }
     resp = youtube.playlists().insert(part="snippet,status", body=body).execute()

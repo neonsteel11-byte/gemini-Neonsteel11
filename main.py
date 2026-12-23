@@ -184,7 +184,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             generate_image(f"a realistic photographic portrait of {inventor}, historical inventor of {company}, mid-20th century business attire appropriate to their era, plain studio background, dignified expression, natural lighting, no fantasy or sci-fi clothing",
                          image_path, size, seed=video_seed, allow_pexels=False)
             image_path_2 = image_path
-            print(f"      [OK] Generated cartoon portrait of inventor for Scene 1")
+            print(f"      [OK] Generated portrait image of inventor for Scene 1")
         else:
             use_pexels = content_format == "invention_history"
             generate_image(scene["image_prompt"], image_path, size, seed=video_seed + i, specific_object=company, allow_pexels=use_pexels)
@@ -303,7 +303,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\n{hashtags} #AccidentalGenius"
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
-            tags=script.get("seo_tags", []) + [company, "finance", "cartoon"],
+            tags=script.get("seo_tags", []) + [company, "accidental invention", "invention history", "history facts"],
             is_short=(video_type == "short"),
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,

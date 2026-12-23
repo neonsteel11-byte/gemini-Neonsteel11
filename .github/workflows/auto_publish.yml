@@ -2,7 +2,7 @@ name: Auto-Publish Reviewed Videos
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */2 * * *'  # Every 2 hours: enough for the review window, fewer API calls
 jobs:
   publish:
     runs-on: ubuntu-latest

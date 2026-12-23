@@ -150,16 +150,15 @@ def optimize_video(youtube, video_data):
     print(f"New description: {new_description}")
     
     # 3. Update Video Metadata (Title & Description)
+    # Read the full snippet first so tags/categoryId are kept instead of wiped.
     try:
+        items = youtube.videos().list(part="snippet", id=video_id).execute().get("items", [])
+        snippet = items[0]["snippet"] if items else {}
+        snippet["title"] = new_title[:100]
+        snippet["description"] = new_description[:5000]
         youtube.videos().update(
             part="snippet",
-            body={
-                "id": video_id,
-                "snippet": {
-                    "title": new_title,
-                    "description": new_description
-                }
-            }
+            body={"id": video_id, "snippet": snippet}
         ).execute()
         print("✓ Title and description updated on YouTube.")
         video_data["description"] = new_description

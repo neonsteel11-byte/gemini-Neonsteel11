@@ -98,7 +98,7 @@ Facts to include: {facts}
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["title with a shocking specific number or dollar figure written in words, e.g. This One Dollar Mistake Made Four Billion Dollars", "title using direct you address that makes viewer feel targeted, e.g. You Use This Every Day and Never Knew This", "title using a banned or secret or hidden angle, e.g. The Real Reason {invention} Almost Got Banned"],
+  "title_variants": ["title built on a specific surprising number from THIS story, written in words. Do not copy or adapt any example title", "title that speaks directly to the viewer about THEIR own daily use of this object. Do not reuse wording from other videos", "title built on a hidden, banned, or surprising fact from THIS story. Do not copy or adapt any example title"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],
@@ -243,7 +243,7 @@ Facts to include: {facts}
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["title using a number or striking detail", "title using a curiosity gap", "title using direct contradiction/surprise"],
+  "title_variants": ["title built on a specific surprising number or detail from THIS story, written in words (unique wording, never a stock phrase)", "title built on a surprising fact from THIS story that makes the viewer curious (unique wording)", "title built on a contradiction or surprise from THIS story (unique wording)"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],

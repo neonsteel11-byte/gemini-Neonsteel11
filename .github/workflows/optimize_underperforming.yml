@@ -1,7 +1,11 @@
 name: Optimize Underperforming Videos
 on:
-  schedule:
-    - cron: '0 10 * * *'  # Daily at 10 AM UTC
+  # DISABLED: this ran auto_optimize.py, which scans every video in the manifest
+  # and rewrites titles, descriptions and thumbnails (about 50 quota units per
+  # update). It duplicated optimize_titles.yml and burned the daily YouTube API
+  # quota, so uploads lost their thumbnails. Manual runs are still allowed.
+  # schedule:
+  #   - cron: '0 10 * * *'  # Daily at 10 AM UTC
   workflow_dispatch:
 
 jobs:

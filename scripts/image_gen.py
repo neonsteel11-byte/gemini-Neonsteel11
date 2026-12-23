@@ -55,17 +55,22 @@ def _generate_image_huggingface(full_prompt: str, output_path: str, size: tuple)
             print('      [!] HF_API_TOKEN is not set - Hugging Face is being skipped')
             _WARNED['hf'] = True
         return False
-    try:
-        from huggingface_hub import InferenceClient
-        client = InferenceClient(provider="together", api_key=HF_API_TOKEN)
-        img = client.text_to_image(full_prompt, model="black-forest-labs/FLUX.1-schnell")
-        img = img.convert("RGB").resize(size, Image.Resampling.LANCZOS)
-        img.save(output_path, "PNG")
-        print(f"      [OK] Hugging Face image saved: {output_path}")
-        return True
-    except Exception as e:
-        print(f"      [!] Hugging Face image failed: {e}")
-        return False
+    # The old hard-coded provider "together" stopped serving FLUX.1-Schnell.
+    # Try the auto router first, then known providers, instead of failing every scene.
+    model = os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell")
+    providers = [p.strip() for p in os.getenv("HF_IMAGE_PROVIDER", "auto,hf-inference,fal-ai").split(",") if p.strip()]
+    for provider in providers:
+        try:
+            from huggingface_hub import InferenceClient
+            client = InferenceClient(provider=provider, api_key=HF_API_TOKEN)
+            img = client.text_to_image(full_prompt, model=model)
+            img = img.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+            img.save(output_path, "PNG")
+            print(f"      [OK] Hugging Face image saved ({provider}): {output_path}")
+            return True
+        except Exception as e:
+            print(f"      [!] Hugging Face ({provider}) failed: {str(e)[:160]}")
+    return False
 
 
 _POLL = {"t": 0.0}
@@ -73,7 +78,8 @@ _POLL = {"t": 0.0}
 
 def _generate_image_pollinations(full_prompt: str, output_path: str, size: tuple, seed: int):
     url = f"https://image.pollinations.ai/prompt/{quote(full_prompt)}?width={size[0]}&height={size[1]}&model=flux&seed={seed}&nologo=true"
-    gap = float(os.getenv("POLLINATIONS_GAP", "15"))
+    # Pollinations free tier allows about 1 image per 45 s, so wait 46 s by default.
+    gap = float(os.getenv("POLLINATIONS_GAP", "46"))
     for attempt in range(3):
         wait = gap - (time.time() - _POLL["t"])
         if wait > 0:
@@ -88,7 +94,10 @@ def _generate_image_pollinations(full_prompt: str, output_path: str, size: tuple
                     return True
             else:
                 print(f"      [!] Pollinations HTTP {resp.status_code}, {len(resp.content)} bytes: {resp.text[:120]!r}")
-                time.sleep(5 * (attempt + 1))
+                if resp.status_code == 402:
+                    time.sleep(gap)
+                else:
+                    time.sleep(5 * (attempt + 1))
         except Exception as e:
             _POLL["t"] = time.time()
             print(f"      [!] Pollinations attempt {attempt+1} failed: {e}")

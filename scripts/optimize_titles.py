@@ -85,8 +85,9 @@ def main():
         new_title = variants[next_index]
         hashtags = " ".join(entry.get("hashtags", []))
         new_description = (
-            f"{new_title}\n\nFunny finance commentary on {entry['company']}. "
-            f"Satire, not financial advice.\n\n{hashtags}"
+            f"{new_title}\n\nThe true story of {entry['company']}.\n"
+            f"Accidental Genius -- the wild stories behind history's most brilliant mistakes.\n\n"
+            f"{hashtags} #AccidentalGenius"
         )
 
         snippet = items[0]["snippet"]

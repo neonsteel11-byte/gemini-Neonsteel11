@@ -2,7 +2,7 @@ name: Optimize Underperforming Video Titles
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '15 10 * * *'  # Once a day is enough and saves YouTube API quota
 jobs:
   optimize:
     runs-on: ubuntu-latest
@@ -20,7 +20,7 @@ jobs:
         YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         MIN_VIEWS_THRESHOLD: "1000"
-        OPTIMIZE_AFTER_HOURS: "24"
+        OPTIMIZE_AFTER_HOURS: "48"
       run: python -m scripts.optimize_titles
     - name: Commit updated manifest
       run: |
