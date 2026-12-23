@@ -4543,5 +4543,25 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
+  },
+  {
+    "video_id": "R4Ui25LMp1I",
+    "company": "Paper towel",
+    "video_type": "short",
+    "uploaded_at": "2026-12-23T00:09:14.819717+00:00",
+    "title_variants": [
+      "This One Paper Towel Mistake Saved 2 Billion Dollars",
+      "You Use This Every Day and Never Knew Its Origin",
+      "The Hidden Story Behind Paper Towel\u2019s Accidental Birth"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
