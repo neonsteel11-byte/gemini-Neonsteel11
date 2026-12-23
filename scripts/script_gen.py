@@ -1,13 +1,13 @@
 import json, os, re, sys, time, requests
 from config import GROQ_API_KEY, GROQ_MODEL
+from scripts.title_rules import MAX_TITLE_LEN, has_spelled_number, norm_title
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MANIFEST_PATH = "video_manifest.json"
-_SPELLED_SCALE = re.compile(r"\b(hundred|hundreds|thousand|thousands|million|millions|billion|billions)\b", re.I)
 
 
 def _norm_title(t):
-    return re.sub(r"[^a-z0-9]+", " ", str(t or "").lower()).strip()
+    return norm_title(t)
 
 
 def _existing_titles():
@@ -40,7 +40,7 @@ def _clean_title_variants(data, fallbacks):
         n = _norm_title(t)
         if not n or n in seen or n in existing:
             continue
-        if _SPELLED_SCALE.search(t) or len(t) > 85:
+        if has_spelled_number(t) or len(t) > MAX_TITLE_LEN:
             continue
         seen.add(n)
         chosen.append(t)

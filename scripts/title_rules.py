@@ -1,0 +1,93 @@
+"""Shared title rules.
+
+Bad titles spell out large numbers: "Four Hundred Fifty Thousand Hours...",
+"Six Million Seeds", "One Dog, Two Nations, A Hundred Days of Conflict".
+Digits with a unit are fine: "$4 Billion", "2 Million", "10,000", "150".
+"""
+import re
+
+MAX_TITLE_LEN = 85
+
+# "4 Billion", "$10 Million", "450,000" -- the number is in digits, so the unit word is fine.
+_DIGIT_SCALE = re.compile(r"\d[\d,\.]*\s*(hundred|thousand|million|billion|trillion)s?\b", re.I)
+# Any scale word that is NOT attached to a digit is a spelled-out large number.
+_SPELLED_SCALE = re.compile(r"\b(hundred|hundreds|thousand|thousands|million|millions|billion|billions|trillion|trillions)\b", re.I)
+# The adjective idiom 'Billion-Dollar Mistake' is not a count.
+_SCALE_DOLLAR = re.compile(r"\b(hundred|thousand|million|billion|trillion)[\-\u2010\u2011]\s*dollar", re.I)
+
+_ONES = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+    "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+    "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19,
+}
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+         "seventy": 70, "eighty": 80, "ninety": 90}
+_SCALES = {"hundred": 100, "thousand": 1000, "million": 10 ** 6,
+           "billion": 10 ** 9, "trillion": 10 ** 12}
+_WORD_RE = re.compile(
+    r"\b(?:" + "|".join(list(_ONES) + list(_TENS) + list(_SCALES) + ["and"]) + r")\b", re.I)
+
+
+def norm_title(t):
+    return re.sub(r"[^a-z0-9]+", " ", str(t or "").lower()).strip()
+
+
+def has_spelled_number(title):
+    """True when the title spells out a large number instead of using digits.
+    'Four Billion' is bad. '$4 Billion' and the idiom 'Billion-Dollar' are fine."""
+    t = _DIGIT_SCALE.sub(" ", str(title or ""))
+    t = _SCALE_DOLLAR.sub(" ", t)
+    return bool(_SPELLED_SCALE.search(t))
+
+
+def _words_value(words):
+    total, current = 0, 0
+    for w in words:
+        if w == "and":
+            continue
+        if w in _ONES:
+            current += _ONES[w]
+        elif w in _TENS:
+            current += _TENS[w]
+        elif w == "hundred":
+            current = (current or 1) * 100
+        elif w in _SCALES:
+            total += (current or 1) * _SCALES[w]
+            current = 0
+    return total + current
+
+
+def _format_number(n):
+    for name, val in (("Trillion", 10 ** 12), ("Billion", 10 ** 9), ("Million", 10 ** 6)):
+        if n >= val:
+            q = n / val
+            if abs(q - round(q)) < 1e-9:
+                return f"{int(round(q))} {name}"
+            return f"{q:.1f} {name}"
+    return f"{n:,}"
+
+
+def to_digit_title(title):
+    """Fallback fix: turn spelled-out large numbers into digits.
+    'Four Thousand Five Hundred Shots' -> '4,500 Shots'.
+    A phrase with no scale word ('One Dollar') is left alone."""
+    s = str(title or "")
+    matches = list(_WORD_RE.finditer(s))
+    parts, pos, i = [], 0, 0
+    while i < len(matches):
+        j = i
+        while j + 1 < len(matches) and re.fullmatch(
+                r"[\s\-\u2010\u2011\u2012\u2013\u2014]+", s[matches[j].end():matches[j + 1].start()] or ""):
+            j += 1
+        group = matches[i:j + 1]
+        words = [m.group(0).lower() for m in group]
+        if any(w in _SCALES for w in words):
+            value = _words_value(words)
+            if value > 0:
+                parts.append(s[pos:group[0].start()])
+                parts.append(_format_number(value))
+                pos = group[-1].end()
+        i = j + 1
+    parts.append(s[pos:])
+    return re.sub(r"\s+", " ", "".join(parts)).strip()
