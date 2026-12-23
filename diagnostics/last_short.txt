@@ -1,119 +1,126 @@
-[1/4] Generating script for 'INVENTION:Gore‑Tex:Robert W. Gore' (short)...
-      Invention mode: Gore‑Tex by Robert W. Gore
-      [WARNING] Wikipedia lookup failed for 'Gore‑Tex' (404), no real image available.
+[1/4] Generating script for 'INVENTION:Super Soaker:Lonnie Johnson' (short)...
+      Invention mode: Super Soaker by Lonnie Johnson
       Calling Groq API...
       [DEBUG] Groq HTTP status: 200
       [OK] Script generated: 12 scenes
-      ✓ Found real photo of Robert W. Gore
-      Title: Four Hundred Fifty Thousand Hours of Testing Made Gore‑Tex Possible
-      Visual seed: 970821
+      [!] No real photo of Lonnie Johnson - will use cartoon portrait
+      Title: Four Thousand Five Hundred Shots: The Super Soaker Story
+      Visual seed: 247388
       Scenes: 12
 [2/4] Generating voiceover + images per scene...
       scene 1/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 1 audio duration: 6.50s
+      Voice: Edge TTS, 16 word timings captured
+      scene 1 audio duration: 6.82s
       scene 1: generating images...
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b90a7-26260a166169ffee7764851e;4a7
-      [!] Hugging Face (hf-inference) failed: Client error '410 Gone' for url 'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell' (Request ID: Root=1-6b2b90a8-2f842b5937f002
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2b90a8-1edd20be737ae5245148b840;ae5
+      [!] Cloudflare HTTP 400: {"errors":[{"message":"AiError: Bad input: Error: Additional or unevaluated properties '/seed' at '/' not allowed (9170f55b-9c7e-4bbd-9d06-7526d56d7435)","code"
+      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
+      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2baae1-515496025dc59dfc02d7dc18;d20
+      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2baae1-24649eaa5257a7ba217993c2;b2d
       Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 3/3...
-      [OK] Pollinations image saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_0.png
+      [OK] Pollinations image saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_0.png
       [OK] Generated portrait image of inventor for Scene 1
       scene 2/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 24 word timings captured
-      scene 2 audio duration: 10.85s
+      Voice: Edge TTS, 22 word timings captured
+      scene 2 audio duration: 8.71s
       scene 2: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_1.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_1.png
+      [OK] Real Pexels video saved (Super Soaker backyard in Tucson): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_1.mp4
       scene 3/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 3 audio duration: 7.58s
+      Voice: Edge TTS, 19 word timings captured
+      scene 3 audio duration: 5.78s
       scene 3: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_2.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_2.png
+      [OK] Real Pexels video saved (Super Soaker diagram sealed chamber): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_2.mp4
       scene 4/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 4 audio duration: 9.60s
+      Voice: Edge TTS, 19 word timings captured
+      scene 4 audio duration: 7.49s
       scene 4: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_3.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_3.png
+      [OK] Real Pexels video saved (1990 Super Soaker 50 on): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_3.mp4
       scene 5/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 5 audio duration: 7.68s
+      Voice: Edge TTS, 22 word timings captured
+      scene 5 audio duration: 7.66s
       scene 5: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_4.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_4.png
+      [OK] Real Pexels video saved (exploded view Super Soaker plastic): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_4.mp4
       scene 6/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
-      scene 6 audio duration: 7.46s
+      Voice: Edge TTS, 21 word timings captured
+      scene 6 audio duration: 8.40s
       scene 6: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_5.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_5.png
+      [OK] Real Pexels video saved (Super Soaker labels for 500): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_5.mp4
       scene 7/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 7 audio duration: 8.16s
+      Voice: Edge TTS, 16 word timings captured
+      scene 7 audio duration: 8.40s
       scene 7: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_6.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_6.png
+      [OK] Real Pexels video saved (Super Soaker world map 2.1 billion): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_6.mp4
       scene 8/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 8 audio duration: 8.28s
+      Voice: Edge TTS, 19 word timings captured
+      scene 8 audio duration: 7.97s
       scene 8: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_7.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_7.png
+      [OK] Real Pexels video saved (Super Soaker camp field): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_7.mp4
       scene 9/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 9 audio duration: 7.90s
+      Voice: Edge TTS, 13 word timings captured
+      scene 9 audio duration: 6.10s
       scene 9: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_8.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_8.png
+      [OK] Real Pexels video saved (Super Soaker paintball team using modified): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_8.mp4
       scene 10/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 10 audio duration: 8.06s
+      Voice: Edge TTS, 14 word timings captured
+      scene 10 audio duration: 7.22s
       scene 10: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_9.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_9.png
+      [OK] Real Pexels video saved (solar‑panel‑equipped Super Soaker drone hovering): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_9.mp4
       scene 11/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 11 audio duration: 7.01s
+      Voice: Edge TTS, 17 word timings captured
+      scene 11 audio duration: 7.06s
       scene 11: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_10.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_10.png
+      [OK] Real Pexels video saved (farm field Super Soaker device): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_10.mp4
       scene 12/12: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 12 audio duration: 6.29s
+      Voice: Edge TTS, 17 word timings captured
+      scene 12 audio duration: 7.44s
       scene 12: generating images...
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/image_11.png
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/image_11.png
+      [OK] Real Pexels video saved (trophy labeled Super Soaker Success): output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/video_11.mp4
       Generating subscribe call-to-action scene...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -121,12 +128,23 @@
       Voice: Edge TTS, 12 word timings captured
       Using lucky mascot for CTA scene.
 [3/4] Assembling final video...
-      Expected final duration before render: 100.99s
-      [CHECK] Actual rendered file duration (ffprobe): 101.000000s
-[4/4] Done. Final video: output/INVENTION_Gore_Tex_Robert_W__Gore_short.mp4
-      Platform-specific captions saved: output/INVENTION_Gore_Tex_Robert_W__Gore_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_INVENTION_Gore_Tex_Robert_W__Gore_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=7xB7ZVWvSd0
-      [OK] Thumbnail set for 7xB7ZVWvSd0
+      [OK] Using real Pexels video clip for scene 2
+      [OK] Using real Pexels video clip for scene 3
+      [OK] Using real Pexels video clip for scene 4
+      [OK] Using real Pexels video clip for scene 5
+      [OK] Using real Pexels video clip for scene 6
+      [OK] Using real Pexels video clip for scene 7
+      [OK] Using real Pexels video clip for scene 8
+      [OK] Using real Pexels video clip for scene 9
+      [OK] Using real Pexels video clip for scene 10
+      [OK] Using real Pexels video clip for scene 11
+      [OK] Using real Pexels video clip for scene 12
+      Expected final duration before render: 94.67s
+      [CHECK] Actual rendered file duration (ffprobe): 94.708333s
+[4/4] Done. Final video: output/INVENTION_Super_Soaker_Lonnie_Johnson_short.mp4
+      Platform-specific captions saved: output/INVENTION_Super_Soaker_Lonnie_Johnson_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_INVENTION_Super_Soaker_Lonnie_Johnson_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=2axH3hT62Ic
+      [OK] Thumbnail set for 2axH3hT62Ic
       Logged to video_manifest.json for performance tracking.
