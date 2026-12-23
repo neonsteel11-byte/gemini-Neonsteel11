@@ -118,13 +118,34 @@ def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=Non
     return CompositeVideoClip([clip] + overlays).set_duration(clip.duration)
 
 
+def _make_video_clip(path, size, dur):
+    """Turn a stock video file into a muted clip that fills the frame for dur seconds."""
+    from moviepy.editor import VideoFileClip
+    v = VideoFileClip(path, audio=False)
+    vw, vh = v.size
+    target_ratio = size[0] / size[1]
+    src_ratio = vw / vh
+    if src_ratio > target_ratio + 0.01:
+        new_w = int(round(vh * target_ratio))
+        v = v.crop(x_center=vw / 2, width=new_w)
+    elif src_ratio < target_ratio - 0.01:
+        new_h = int(round(vw / target_ratio))
+        v = v.crop(y_center=vh / 2, height=new_h)
+    v = v.resize(newsize=size)
+    if v.duration < dur:
+        loops = int(dur / max(v.duration, 0.1)) + 1
+        v = concatenate_videoclips([v] * loops)
+    return v.subclip(0, dur)
+
+
 def build_video(scene_data, size, output_path, tmp_dir):
     clips = []
     audio_clips = []
     for idx, scene in enumerate(scene_data):
         img_path = scene["image_path"]
+        vid_path = scene.get("video_path")
         aud_path = scene["audio_path"]
-        if not os.path.exists(img_path):
+        if not os.path.exists(img_path) and not (vid_path and os.path.exists(vid_path)):
             print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
             continue
 
@@ -135,9 +156,21 @@ def build_video(scene_data, size, output_path, tmp_dir):
         else:
             dur = scene.get("duration", 3.0)
 
-        base_clip = ImageClip(img_path).set_duration(dur)
-        zoom_rate = 0.06  # subtle Ken Burns zoom over the scene duration
-        clip = base_clip.resize(lambda t: 1 + zoom_rate * (t / max(dur, 0.01)))
+        clip = None
+        if vid_path and os.path.exists(vid_path):
+            try:
+                clip = _make_video_clip(vid_path, size, dur)
+                print(f"      [OK] Using real Pexels video clip for scene {idx+1}")
+            except Exception as e:
+                print(f"      [!] Video clip failed for scene {idx+1}, using image: {e}")
+                clip = None
+        if clip is None:
+            if not os.path.exists(img_path):
+                print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
+                continue
+            base_clip = ImageClip(img_path).set_duration(dur)
+            zoom_rate = 0.06  # subtle Ken Burns zoom over the scene duration
+            clip = base_clip.resize(lambda t: 1 + zoom_rate * (t / max(dur, 0.01)))
         clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
         words = scene.get("words", [])
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx))

@@ -45,7 +45,10 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           USE_PEXELS: "true"
+          USE_PEXELS_VIDEO: "true"
           USE_REPLICATE: "true"
           COMPANY: ${{ steps.pick_company.outputs.company }}
         run: |

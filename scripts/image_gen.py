@@ -1,4 +1,4 @@
-import sys, time, os, requests, zlib, shutil
+import sys, time, os, base64, requests, zlib, shutil
 from io import BytesIO
 from PIL import Image
 from urllib.parse import quote
@@ -6,6 +6,199 @@ from urllib.parse import quote
 PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
 REPLICATE_API_TOKEN = os.getenv('REPLICATE_API_TOKEN', '')
 HF_API_TOKEN = os.getenv('HF_API_TOKEN', '')
+CLOUDFLARE_ACCOUNT_ID = os.getenv('CLOUDFLARE_ACCOUNT_ID', '')
+CLOUDFLARE_API_TOKEN = os.getenv('CLOUDFLARE_API_TOKEN', '')
+
+
+def _fit_and_save(img_bytes: bytes, output_path: str, size: tuple):
+    """Center-crop the image to the target aspect ratio, then resize.
+    This keeps faces and subjects undistorted when the source is square."""
+    try:
+        img = Image.open(BytesIO(img_bytes)).convert("RGB")
+        target_ratio = size[0] / size[1]
+        src_ratio = img.width / img.height
+        if src_ratio > target_ratio:
+            new_w = max(1, int(round(img.height * target_ratio)))
+            left = (img.width - new_w) // 2
+            img = img.crop((left, 0, left + new_w, img.height))
+        elif src_ratio < target_ratio:
+            new_h = max(1, int(round(img.width / target_ratio)))
+            top = (img.height - new_h) // 2
+            img = img.crop((0, top, img.width, top + new_h))
+        img = img.resize(size, Image.Resampling.LANCZOS)
+        img.save(output_path, "PNG")
+        return True
+    except Exception as e:
+        print(f"      [!] Image save failed: {e}")
+        return False
+
+
+def _generate_image_cloudflare(full_prompt: str, output_path: str, size: tuple, seed: int):
+    """Cloudflare Workers AI (FLUX.1 schnell). Free plan: 10,000 neurons per day
+    (about 170 images), no credit card. Needs CLOUDFLARE_ACCOUNT_ID and
+    CLOUDFLARE_API_TOKEN secrets."""
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        if not _WARNED.get('cf'):
+            print('      [!] Cloudflare image API is not set (CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN) - skipped')
+            _WARNED['cf'] = True
+        return False
+    model = os.getenv('CF_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell')
+    url = f'https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{model}'
+    try:
+        resp = requests.post(
+            url,
+            headers={'Authorization': f'Bearer {CLOUDFLARE_API_TOKEN}', 'Content-Type': 'application/json'},
+            json={'prompt': full_prompt[:2048], 'steps': 4, 'seed': int(seed) % 1000000},
+            timeout=90,
+        )
+        if resp.status_code != 200:
+            print(f'      [!] Cloudflare HTTP {resp.status_code}: {resp.text[:160]}')
+            return False
+        ctype = resp.headers.get('content-type', '')
+        if ctype.startswith('image/'):
+            img_bytes = resp.content
+        else:
+            data = resp.json()
+            b64 = ((data.get('result') or {}).get('image')) if isinstance(data, dict) else None
+            if not b64:
+                print(f'      [!] Cloudflare gave no image: {str(data)[:160]}')
+                return False
+            img_bytes = base64.b64decode(b64)
+        if _fit_and_save(img_bytes, output_path, size):
+            print(f'      [OK] Cloudflare FLUX image saved: {output_path}')
+            return True
+        return False
+    except Exception as e:
+        print(f'      [!] Cloudflare image failed: {str(e)[:160]}')
+        return False
+
+
+def _generate_image_replicate(full_prompt: str, output_path: str, size: tuple, seed: int):
+    """Replicate (FLUX.1 schnell). Paid, about $0.003 per image. Uses the
+    REPLICATE_API_TOKEN secret that was already wired into the workflows."""
+    if not REPLICATE_API_TOKEN:
+        return False
+    ratio = size[0] / size[1]
+    aspect = '1:1' if abs(ratio - 1) < 0.05 else ('16:9' if ratio > 1 else '9:16')
+    model = os.getenv('REPLICATE_IMAGE_MODEL', 'black-forest-labs/flux-schnell')
+    try:
+        resp = requests.post(
+            f'https://api.replicate.com/v1/models/{model}/predictions',
+            headers={
+                'Authorization': f'Bearer {REPLICATE_API_TOKEN}',
+                'Content-Type': 'application/json',
+                'Prefer': 'wait',
+            },
+            json={'input': {
+                'prompt': full_prompt[:2000],
+                'aspect_ratio': aspect,
+                'output_format': 'png',
+                'output_quality': 100,
+                'num_outputs': 1,
+            }},
+            timeout=90,
+        )
+        if resp.status_code not in (200, 201):
+            print(f'      [!] Replicate HTTP {resp.status_code}: {resp.text[:160]}')
+            return False
+        pred = resp.json()
+        for _ in range(30):
+            status = pred.get('status')
+            if status in ('succeeded', 'failed', 'canceled'):
+                break
+            time.sleep(2)
+            poll = requests.get(
+                f"https://api.replicate.com/v1/predictions/{pred.get('id')}",
+                headers={'Authorization': f'Bearer {REPLICATE_API_TOKEN}'}, timeout=30,
+            )
+            pred = poll.json()
+        if pred.get('status') != 'succeeded':
+            print(f"      [!] Replicate did not finish: {pred.get('status')} {str(pred.get('error'))[:120]}")
+            return False
+        out = pred.get('output')
+        if isinstance(out, list):
+            out = out[0] if out else None
+        if not out:
+            print('      [!] Replicate gave no output URL')
+            return False
+        img_resp = requests.get(out, timeout=60)
+        if img_resp.status_code != 200:
+            print(f'      [!] Replicate download HTTP {img_resp.status_code}')
+            return False
+        if _fit_and_save(img_resp.content, output_path, size):
+            print(f'      [OK] Replicate FLUX image saved: {output_path}')
+            return True
+        return False
+    except Exception as e:
+        print(f'      [!] Replicate image failed: {str(e)[:160]}')
+        return False
+
+
+def fetch_pexels_video(prompt: str, specific_object: str, output_path: str, size: tuple):
+    """Download a free stock video clip (B-roll) from Pexels with the same
+    PEXELS_API_KEY. Returns True when a usable clip was saved."""
+    if not PEXELS_API_KEY:
+        return False
+    query = _pexels_query(prompt, specific_object)
+    if not query:
+        return False
+    try:
+        resp = requests.get(
+            'https://api.pexels.com/videos/search',
+            headers={'Authorization': PEXELS_API_KEY},
+            params={'query': query, 'per_page': 10, 'orientation': 'portrait' if size[1] > size[0] else 'landscape'},
+            timeout=20,
+        )
+        if resp.status_code != 200:
+            return False
+        videos = resp.json().get('videos', [])
+        if not videos:
+            return False
+        target_ratio = size[0] / size[1]
+        start = zlib.crc32(output_path.encode()) % len(videos)
+        for v in videos[start:] + videos[:start]:
+            vw, vh = v.get('width') or 0, v.get('height') or 0
+            if vw < 640 or vh < 360 or vh == 0:
+                continue
+            if abs((vw / vh) - target_ratio) > 0.25:
+                continue
+            if not (3 <= (v.get('duration') or 0) <= 30):
+                continue
+            files = [f for f in (v.get('video_files') or []) if f.get('link') and f.get('file_type') == 'video/mp4']
+            if not files:
+                continue
+            # Prefer a file close to the target width (not the 4K file).
+            files.sort(key=lambda f: abs((f.get('width') or 0) - size[0]))
+            best = None
+            for f in files:
+                if (f.get('width') or 0) >= min(size[0], 1280):
+                    best = f
+                    break
+            best = best or files[0]
+            if (best.get('size') or 0) > 60 * 1024 * 1024:
+                continue
+            dl = requests.get(best['link'], timeout=90, stream=True)
+            if dl.status_code != 200:
+                continue
+            total = 0
+            with open(output_path, 'wb') as fh:
+                for chunk in dl.iter_content(1024 * 256):
+                    if chunk:
+                        total += len(chunk)
+                        if total > 60 * 1024 * 1024:
+                            break
+                        fh.write(chunk)
+            if total > 50_000 and os.path.getsize(output_path) > 50_000:
+                print(f'      [OK] Real Pexels video saved ({query}): {output_path}')
+                return True
+            try:
+                os.remove(output_path)
+            except OSError:
+                pass
+        return False
+    except Exception as e:
+        print(f'      [!] Pexels video lookup failed: {e}')
+        return False
 
 
 def _generate_image_pexels(search_term: str, output_path: str, size: tuple):
@@ -55,10 +248,9 @@ def _generate_image_huggingface(full_prompt: str, output_path: str, size: tuple)
             print('      [!] HF_API_TOKEN is not set - Hugging Face is being skipped')
             _WARNED['hf'] = True
         return False
-    # The old hard-coded provider "together" stopped serving FLUX.1-Schnell.
-    # Try the auto router first, then known providers, instead of failing every scene.
+    # HF no longer has a free tier, and hf-inference does not serve text-to-image models.
     model = os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell")
-    providers = [p.strip() for p in os.getenv("HF_IMAGE_PROVIDER", "auto,hf-inference,fal-ai").split(",") if p.strip()]
+    providers = [p.strip() for p in os.getenv("HF_IMAGE_PROVIDER", "auto,fal-ai").split(",") if p.strip()]
     for provider in providers:
         try:
             from huggingface_hub import InferenceClient
@@ -169,6 +361,12 @@ def generate_image(prompt: str, output_path: str, size: tuple = (1920, 1080), se
     if allow_pexels and pexels_query and _generate_image_pexels(pexels_query, output_path, size):
         return _ok(output_path)
 
+    if _generate_image_cloudflare(full, output_path, size, seed):
+        return _ok(output_path)
+
+    if _generate_image_replicate(full, output_path, size, seed):
+        return _ok(output_path)
+
     if _generate_image_huggingface(full, output_path, size):
         return _ok(output_path)
 
@@ -179,7 +377,10 @@ def generate_image(prompt: str, output_path: str, size: tuple = (1920, 1080), se
     if _STATE["fails"] < 2:
         print("      [!] All image sources failed - pausing 20s, then one more try...")
         time.sleep(20)
-        if _generate_image_huggingface(full, output_path, size) or _generate_image_pollinations(full, output_path, size, seed + 1):
+        if (_generate_image_cloudflare(full, output_path, size, seed + 1)
+                or _generate_image_replicate(full, output_path, size, seed + 1)
+                or _generate_image_huggingface(full, output_path, size)
+                or _generate_image_pollinations(full, output_path, size, seed + 1)):
             return _ok(output_path)
 
     _STATE["fails"] += 1

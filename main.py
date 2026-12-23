@@ -160,6 +160,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             print(f"      [!] Infographic generation failed (non-fatal): {e}")
 
     print("[2/4] Generating voiceover + images per scene...")
+    use_pexels_video = os.getenv("USE_PEXELS_VIDEO", "true").lower() == "true" and content_format in ("invention_history", "how_it_works")
     
     scene_data = []
     for i, scene in enumerate(script["scenes"]):
@@ -189,9 +190,17 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             use_pexels = content_format == "invention_history"
             generate_image(scene["image_prompt"], image_path, size, seed=video_seed + i, specific_object=company, allow_pexels=use_pexels)
             image_path_2 = image_path  # the video builder never used a 2nd image; it only doubled the requests
+        # Real stock video (B-roll) from Pexels when a matching clip exists.
+        scene_video_path = None
+        if use_pexels_video and i != 0:
+            from scripts.image_gen import fetch_pexels_video
+            candidate = os.path.join(tmp_dir, f"video_{i}.mp4")
+            if fetch_pexels_video(scene.get("image_prompt", ""), company, candidate, size):
+                scene_video_path = candidate
         scene_data.append({
             "image_path": image_path,
             "image_path_2": image_path_2,
+            "video_path": scene_video_path,
             "audio_path": audio_path,
             "words": words,
             "duration": duration,
