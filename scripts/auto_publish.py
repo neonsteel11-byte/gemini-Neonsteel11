@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
 MANIFEST_PATH = "video_manifest.json"
@@ -43,8 +44,11 @@ def main():
 
     for entry in manifest:
         # Treat missing "privacy" key as private too (covers videos uploaded
-        # before this field was added to the manifest schema)
-        if entry.get("privacy", "private") == "public" or entry.get("auto_published"):
+        # before this field was added to the manifest schema).
+        # Only private videos are auto-published. Unlisted videos are a
+        # deliberate choice, so never retry them (retrying old unlisted videos
+        # burned YouTube quota on every run and blocked uploads).
+        if entry.get("auto_published") or entry.get("privacy", "private") != "private":
             continue
 
         uploaded_at = datetime.fromisoformat(entry["uploaded_at"])
@@ -67,6 +71,11 @@ def main():
             entry["privacy"] = "public"
             changed = True
             print(f"      {video_id}: published to PUBLIC after {age_hours:.1f}h review window.")
+        except HttpError as e:
+            if "quotaExceeded" in str(e):
+                print("      YouTube API quota exceeded -- stopping this run, will retry on the next schedule.")
+                break
+            print(f"      {video_id}: FAILED to publish: {e}", file=sys.stderr)
         except Exception as e:
             print(f"      {video_id}: FAILED to publish: {e}", file=sys.stderr)
 

@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
 MANIFEST_PATH = "video_manifest.json"
@@ -50,6 +51,7 @@ def main():
     now = datetime.now(timezone.utc)
     changed = False
 
+    quota_hit = False
     for entry in manifest:
         if entry.get("optimized"):
             continue
@@ -60,7 +62,14 @@ def main():
             continue
 
         video_id = entry["video_id"]
-        stats = youtube.videos().list(part="statistics,snippet", id=video_id).execute()
+        try:
+            stats = youtube.videos().list(part="statistics,snippet", id=video_id).execute()
+        except HttpError as e:
+            if "quotaExceeded" in str(e):
+                quota_hit = True
+                print("      YouTube API quota exceeded -- stopping this run, will retry on the next schedule.")
+                break
+            raise
         items = stats.get("items", [])
         if not items:
             print(f"      {video_id}: not found (deleted/private issue?), skipping.")
@@ -94,7 +103,14 @@ def main():
         snippet["title"] = new_title[:100]
         snippet["description"] = new_description[:5000]
 
-        youtube.videos().update(part="snippet", body={"id": video_id, "snippet": snippet}).execute()
+        try:
+            youtube.videos().update(part="snippet", body={"id": video_id, "snippet": snippet}).execute()
+        except HttpError as e:
+            if "quotaExceeded" in str(e):
+                quota_hit = True
+                print("      YouTube API quota exceeded -- stopping this run, will retry on the next schedule.")
+                break
+            raise
 
         entry["variant_index"] = next_index
         entry["optimized"] = True
@@ -104,6 +120,8 @@ def main():
     if changed:
         _save_manifest(manifest)
         print("Manifest updated.")
+    elif quota_hit:
+        print("Stopped early on quota -- no manifest changes.")
     else:
         print("Nothing to update this run.")
 
