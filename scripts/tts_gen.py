@@ -17,7 +17,7 @@ ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")
 
 # Edge TTS Configuration (Fallback)
 EDGE_VOICE = os.getenv("EDGE_VOICE", "en-US-AvaMultilingualNeural")
-EDGE_RATE = os.getenv("EDGE_RATE", "+4%")
+EDGE_RATE = os.getenv("EDGE_RATE", "-10%")
 EDGE_PITCH = os.getenv("EDGE_PITCH", "+2Hz")
 
 
@@ -82,7 +82,8 @@ def _elevenlabs_tts(text: str, output_path: str):
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
             "stability": 0.5,
-            "similarity_boost": 0.75
+            "similarity_boost": 0.75,
+            "speed": 0.9
         }
     }
     
