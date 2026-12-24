@@ -1,63 +1,63 @@
-[1/4] Generating script for 'LISTICLE:Everyday Inventions That Were Total Accidents' (short)...
-      Listicle mode: Everyday Inventions That Were Total Accidents
+[1/4] Generating script for 'LISTICLE:Small Inventions That Changed the World' (short)...
+      Listicle mode: Small Inventions That Changed the World
       Calling Groq API for listicle (attempt 1/2)...
       [OK] Listicle script generated: 5 entries
-      Title: 5 accidental inventions you’ll love using
-      Visual seed: 266560
+      Title: 5 Small Inventions That Changed Everything
+      Visual seed: 230212
       Scenes: 5
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_0.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_1.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_2.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_3.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_4.png
-      [OK] Infographic saved: output/LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short_infographic.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_0.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_1.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_2.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_3.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_4.png
+      [OK] Infographic saved: output/LISTICLE_Small_Inventions_That_Changed_the_World_short_infographic.png
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 6 word timings captured
-      hook audio duration: 3.70s: Accidental inventions that changed everyday life
+      Voice: Edge TTS, 7 word timings captured
+      hook audio duration: 3.72s: Tiny inventions that reshaped our world forever
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 1 audio duration: 8.62s
+      Voice: Edge TTS, 12 word timings captured
+      scene 1 audio duration: 6.31s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 2 audio duration: 7.54s
+      Voice: Edge TTS, 15 word timings captured
+      scene 2 audio duration: 7.85s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 13 word timings captured
-      scene 3 audio duration: 8.59s
+      Voice: Edge TTS, 15 word timings captured
+      scene 3 audio duration: 8.23s
       scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
-      scene 4 audio duration: 7.90s
+      Voice: Edge TTS, 13 word timings captured
+      scene 4 audio duration: 6.67s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 14 word timings captured
-      scene 5 audio duration: 8.50s
+      Voice: Edge TTS, 13 word timings captured
+      scene 5 audio duration: 6.48s
       scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/image_4.png
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
@@ -67,26 +67,26 @@
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 7 word timings captured
+      Voice: Edge TTS, 8 word timings captured
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1404).
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 45.75s, 2.31s long)
-      [OK] Scene 8: captions hidden (starts at 48.06s, 3.34s long)
+      [OK] Scene 7: captions hidden (starts at 40.16s, 2.31s long)
+      [OK] Scene 8: captions hidden (starts at 42.47s, 4.06s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 51.40s
-      [CHECK] Actual rendered file duration (ffprobe): 51.416667s
-[4/4] Done. Final video: output/LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short.mp4
-      Platform-specific captions saved: output/LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_0.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_1.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_2.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_3.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/infographic_portrait_4.png
-      [OK] Infographic saved: output/LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short_infographic.png
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/thumbnail.png
-      [OK] Thumbnail text added: ACCIDENTS THAT BECAME ESSENTIALS
-      [OK] Thumbnail generated: output/tmp_LISTICLE_Everyday_Inventions_That_Were_Total_Accidents_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=BjAr_Hj35KE
-      [OK] Thumbnail set for BjAr_Hj35KE
-      [OK] First comment posted for BjAr_Hj35KE
+      Expected final duration before render: 46.53s
+      [CHECK] Actual rendered file duration (ffprobe): 46.541667s
+[4/4] Done. Final video: output/LISTICLE_Small_Inventions_That_Changed_the_World_short.mp4
+      Platform-specific captions saved: output/LISTICLE_Small_Inventions_That_Changed_the_World_short_captions.txt
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_0.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_1.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_2.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_3.png
+      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/infographic_portrait_4.png
+      [OK] Infographic saved: output/LISTICLE_Small_Inventions_That_Changed_the_World_short_infographic.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/thumbnail.png
+      [OK] Thumbnail text added: MINI INVENTIONS, MASSIVE IMPACT
+      [OK] Thumbnail generated: output/tmp_LISTICLE_Small_Inventions_That_Changed_the_World_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=BVNLYhvm6O4
+      [OK] Thumbnail set for BVNLYhvm6O4
+      [OK] First comment posted for BVNLYhvm6O4
       Logged to video_manifest.json for performance tracking.
