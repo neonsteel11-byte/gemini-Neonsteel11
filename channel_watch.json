@@ -1,49 +1,67 @@
 {
-  "checked_at": "2026-12-23T20:22:00.445584+00:00",
+  "checked_at": "2026-12-24T15:59:07.525020+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
   "subscribers_text": "20 subscribers",
-  "total_views_text": "8,041 views",
+  "total_views_text": "8,162 views",
   "videos": [
+    {
+      "video_id": "vOw2lqQOkDg",
+      "title": "The 1801 War of the Oranges Changed Portugal Forever",
+      "views": 1,
+      "published": "2026-12-24T05:03:55+00:00"
+    },
+    {
+      "video_id": "s7d-3767Ja8",
+      "title": "5 Everyday Objects With Hidden Histories You\u2019ll Love",
+      "views": 5,
+      "published": "2026-12-23T23:59:45+00:00"
+    },
+    {
+      "video_id": "IZ2AsNCzt7s",
+      "title": "5 Everyday Inventions You Didn't Plan To Use",
+      "views": 16,
+      "published": "2026-12-23T21:14:50+00:00"
+    },
     {
       "video_id": "DzUVj5NZ6ME",
       "title": "5 Everyday Things With Wild Origins You\u2019ll Be Shocked By",
-      "views": 0,
+      "views": 5,
       "published": "2026-12-23T16:24:16+00:00"
     },
     {
       "video_id": "zDTIFKBan0g",
       "title": "You Use Vaseline Daily and Never Knew Its Origin",
-      "views": 12,
+      "views": 19,
       "published": "2026-12-23T11:55:42+00:00"
     },
     {
       "video_id": "axGxpOcDQc4",
       "title": "You Use Velcro Every Day and Never Knew Its Burr Origin",
-      "views": 22,
+      "views": 34,
       "published": "2026-12-23T11:36:48+00:00"
     },
     {
       "video_id": "be8b6pGbRZc",
       "title": "You Use Super Glue Daily and Never Knew Its 1942 Origin",
-      "views": 11,
+      "views": 98,
       "published": "2026-12-23T11:25:42+00:00"
     },
     {
       "video_id": "2axH3hT62Ic",
       "title": "You Play with Super Soakers Daily\u2014Know Its Origin",
-      "views": 2,
+      "views": 4,
       "published": "2026-12-23T11:12:18+00:00"
     },
     {
       "video_id": "Z7i8d8bPUEQ",
       "title": "You Walk Past Borders Every Day\u2014Meet the Stray Dog War",
-      "views": 2,
+      "views": 3,
       "published": "2026-12-23T10:20:24+00:00"
     },
     {
       "video_id": "7xB7ZVWvSd0",
       "title": "You Use Gore\u2011Tex Daily\u2014450,000 Hours of Testing",
-      "views": 6,
+      "views": 7,
       "published": "2026-12-23T09:22:50+00:00"
     },
     {
@@ -55,13 +73,13 @@
     {
       "video_id": "cM7ydEXaitw",
       "title": "This One Dollar Mistake Made Four Billion Dollars",
-      "views": 59,
+      "views": 63,
       "published": "2026-12-22T02:02:05+00:00"
     },
     {
       "video_id": "Sj-cRW8d46c",
       "title": "How a Forgotten 19th\u2011Century War Shaped the US\u2011Canada Border",
-      "views": 47,
+      "views": 48,
       "published": "2026-12-21T08:16:38+00:00"
     },
     {
@@ -75,24 +93,6 @@
       "title": "You Carry This Every Day and It Started in a Toronto Lab",
       "views": 1,
       "published": "2026-12-19T22:46:11+00:00"
-    },
-    {
-      "video_id": "AZLeAzVhpk8",
-      "title": "You Drink This Everyday and It Started With a Mistake",
-      "views": 23,
-      "published": "2026-12-18T23:20:03+00:00"
-    },
-    {
-      "video_id": "wFySL7t0xrg",
-      "title": "You Use This Every Day and Never Knew Its Origin",
-      "views": 1,
-      "published": "2026-12-17T23:21:37+00:00"
-    },
-    {
-      "video_id": "lJsT3vuyJY8",
-      "title": "How a Russian Warship Shot a British Fishing Fleet",
-      "views": 23,
-      "published": "2026-12-17T14:48:28+00:00"
     }
   ]
 }
