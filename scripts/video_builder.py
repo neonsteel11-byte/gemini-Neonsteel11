@@ -206,6 +206,7 @@ def _ken_burns_clip(img_path, size, dur, idx):
 def build_video(scene_data, size, output_path, tmp_dir):
     clips = []
     audio_clips = []
+    elapsed = 0.0
     for idx, scene in enumerate(scene_data):
         img_path = scene["image_path"]
         vid_path = scene.get("video_path")
@@ -236,9 +237,13 @@ def build_video(scene_data, size, output_path, tmp_dir):
             clip = _ken_burns_clip(img_path, size, dur, idx)
         clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
         words = scene.get("words", [])
+        hide = bool(scene.get("hide_captions"))
+        if hide:
+            print(f"      [OK] Scene {idx+1}: captions hidden (starts at {elapsed:.2f}s, {dur:.2f}s long)")
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
-                                    hide=bool(scene.get("hide_captions")))
+                                    hide=hide)
         clips.append(clip)
+        elapsed += dur
 
     if not clips:
         sys.exit(1)
