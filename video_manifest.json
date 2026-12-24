@@ -4835,5 +4835,24 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle"
+  },
+  {
+    "video_id": "qHCYlIspgqU",
+    "company": "Accidental Discoveries That Made Billions",
+    "video_type": "short",
+    "uploaded_at": "2026-12-24T23:56:06.529405+00:00",
+    "title_variants": [
+      "5 Accidental Inventions That Made You Rich",
+      "How Mistakes Turned Into Billion-Dollar Empires"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle"
   }
 ]
