@@ -1,5 +1,5 @@
 import os, sys, hashlib
-from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, concatenate_videoclips, concatenate_audioclips
+from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, CompositeAudioClip, concatenate_videoclips, concatenate_audioclips
 from PIL import Image, ImageDraw, ImageFont
 
 _FONT_CANDIDATES = [
@@ -50,6 +50,14 @@ def _caption_chunks(words, is_vertical):
         chars += len(text) + 1
     if current:
         chunks.append(current)
+    # Do not give a tiny last word its own caption ("...as total" / "accidents.").
+    # Fold it into the previous chunk when the text still fits in three lines.
+    if len(chunks) >= 2:
+        last = " ".join(w["text"].strip() for w in chunks[-1])
+        prev = " ".join(w["text"].strip() for w in chunks[-2])
+        if len(last) <= 14 and len(prev) + 1 + len(last) <= max_chars + 14:
+            chunks[-2] = chunks[-2] + chunks[-1]
+            chunks.pop()
     return chunks
 
 
@@ -81,9 +89,10 @@ def _render_caption_overlay(text, size, out_path):
     return out_path
 
 
-def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=None, key=""):
-    """Overlay timed caption chunks on top of a scene clip."""
-    if not words:
+def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=None, key="", hide=False):
+    """Overlay timed caption chunks on top of a scene clip. Set hide=True for
+    scenes that already show their own text (infographic recap, end screen)."""
+    if not words or hide:
         return clip
     is_vertical = video_height > video_width
     chunks = _caption_chunks(words, is_vertical)
@@ -116,6 +125,32 @@ def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=Non
     if not overlays:
         return clip
     return CompositeVideoClip([clip] + overlays).set_duration(clip.duration)
+
+
+def _add_music_bed(voice_audio, total_dur):
+    """Lay a quiet, looping music bed under the voice for Shorts so the video
+    does not sound like flat text-to-speech. Volume is a factor of the music
+    loudness (the track is about -11.5 LUFS, so 0.08 puts it about 15 LU under
+    the voice). Set BG_MUSIC_VOL=0 to turn it off."""
+    path = os.getenv("BG_MUSIC_PATH", "assets/music/bg_music.mp3")
+    try:
+        vol = float(os.getenv("BG_MUSIC_VOL", "0.08"))
+    except ValueError:
+        vol = 0.08
+    if vol <= 0 or not os.path.exists(path):
+        return voice_audio
+    try:
+        music = AudioFileClip(path)
+        if music.duration < total_dur:
+            loops = int(total_dur / max(music.duration, 1.0)) + 1
+            music = concatenate_audioclips([music] * loops)
+        music = (music.subclip(0, total_dur).volumex(vol)
+                 .audio_fadein(0.6).audio_fadeout(1.2))
+        print(f"      [OK] Music bed added (volume x{vol})")
+        return CompositeAudioClip([voice_audio, music]).set_duration(total_dur)
+    except Exception as e:
+        print(f"      [!] Background music failed (non-fatal): {e}", file=sys.stderr)
+        return voice_audio
 
 
 def _make_video_clip(path, size, dur):
@@ -201,7 +236,8 @@ def build_video(scene_data, size, output_path, tmp_dir):
             clip = _ken_burns_clip(img_path, size, dur, idx)
         clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
         words = scene.get("words", [])
-        clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx))
+        clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
+                                    hide=bool(scene.get("hide_captions")))
         clips.append(clip)
 
     if not clips:
@@ -210,6 +246,8 @@ def build_video(scene_data, size, output_path, tmp_dir):
     video = concatenate_videoclips(clips, method="compose")
     if audio_clips:
         combined_audio = concatenate_audioclips(audio_clips)
+        if size[1] > size[0]:
+            combined_audio = _add_music_bed(combined_audio, video.duration)
         video = video.set_audio(combined_audio)
         if combined_audio.duration > video.duration:
             video = video.set_duration(combined_audio.duration)

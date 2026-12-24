@@ -133,8 +133,8 @@ def generate_invention_script(invention, inventor, facts, info, video_type="shor
         length = "15-18 scenes, EACH scene must have 80-110 words of narration (this is a strict per-scene minimum, not a total to divide up)"
         min_scenes = 15
     else:
-        length = "380-450 words, 12 scenes"
-        min_scenes = 12
+        length = "90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each)"
+        min_scenes = 5
 
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Write an educational short-video script about {invention}, invented by {inventor}.
@@ -146,12 +146,14 @@ Facts to include (invention): {info or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less.
+Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
   "title_variants": ["curiosity title that talks straight to the viewer about their own daily use of {invention}, max 60 characters. Example shape: 'You Use {invention} Every Day and Never Knew It Was a Mistake' -- write new wording, never copy this example verbatim", "short catchy title about the surprising mistake that created {invention}, max 60 characters", "title built on the most surprising hidden fact from THIS story, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
+  "hook": "short spoken opening line that makes the viewer stop scrolling: name the invention and its surprise in 6-9 words, no greeting, no question",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
@@ -196,6 +198,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             ])
             data.setdefault("description", f"Discover the hidden history of {invention}.")
             data.setdefault("thumbnail_text", "DID YOU KNOW?")
+            data.setdefault("hook", f"{invention} started as a total mistake.")
             data.setdefault("company", invention)
             data.setdefault("hashtags", ["#shorts", "#facts"])
             data.setdefault("seo_tags", [invention, "history"])
@@ -288,8 +291,8 @@ def generate_money_story_script(topic, facts, video_type="short"):
         length = "15-18 scenes, EACH scene must have 80-110 words of narration (strict per-scene minimum)"
         min_scenes = 15
     else:
-        length = "140-170 words, 7 scenes"
-        min_scenes = 7
+        length = "90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each)"
+        min_scenes = 5
 
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Write an educational short-video script telling the true story of: {topic}.
@@ -300,12 +303,14 @@ Facts to include: {facts or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer (e.g. 'You Never Knew This War Happened').
+Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
   "title_variants": ["curiosity title about THIS story, max 65 characters, names the strange event or its twist (new wording)", "short title built on a surprising fact from THIS story, max 65 characters", "title built on a contradiction or surprise from THIS story, max 65 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
+  "hook": "short spoken opening line that makes the viewer stop scrolling: name the strange event and its twist in 6-9 words, no greeting, no question",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
@@ -345,6 +350,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("title_variants", [f"The Wild True Story Behind This"])
             data.setdefault("description", f"The surprising true story: {topic}.")
             data.setdefault("thumbnail_text", "TRUE STORY")
+            data.setdefault("hook", f"The true story of {topic}.")
             data.setdefault("company", topic)
             data.setdefault("hashtags", ["#shorts", "#facts", "#truestory"])
             data.setdefault("seo_tags", ["history", "facts", "true story"])
@@ -417,24 +423,29 @@ def generate_listicle_script(topic, video_type="short"):
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Create a numbered listicle video script about: {topic}.
 Pick {num_entries} real, specific, well-known entries (people, places, or things depending on the topic).
-For each entry, write ONE spoken narration sentence introducing them and their key contribution or fact
-(natural spoken style, no scene numbers spoken aloud), plus a short 2-4 word on-screen label,
-plus an image_prompt describing that specific entry (their portrait or the specific object) for a cartoon illustration.
+For each entry, write ONE short spoken narration sentence (18 words or less) with the single most surprising
+concrete detail (a name, year, number or odd fact). Natural spoken style, no scene numbers spoken aloud.
+Order the entries from good to best: the biggest surprise comes LAST, so viewers stay to the end.
+Write a separate spoken HOOK line (6-9 words) that opens the video and makes the viewer stop scrolling.
+Also give a short 2-4 word on-screen label for each entry, and an image_prompt describing that specific
+entry (their portrait or the specific object) for a cartoon illustration.
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
-      "title_variants": ["title using a number and talking to the viewer, max 60 characters", "title using curiosity gap, max 60 characters", "title using contradiction, max 60 characters"],
+  "hook": "spoken opening line, 6-9 words, names the topic and its payoff, no greeting, no question, no 'in this video'",
+  "title_variants": ["title using a number and talking to the viewer, max 60 characters", "title using curiosity gap, max 60 characters", "title using contradiction, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
-    {{"entry_name": "Real name of person or thing", "narration": "one sentence introducing them and their key contribution", "image_prompt": "portrait or object description for cartoon illustration of this specific entry", "on_screen_text": "Name or short label"}}
+    {{"entry_name": "Real name of person or thing", "narration": "one short sentence (18 words or less) with the most surprising fact", "image_prompt": "portrait or object description for cartoon illustration of this specific entry", "on_screen_text": "Name or short label"}}
   ]
 }}
 
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 60 characters or less. Make the title curious and specific to THIS topic, and talk to the viewer. The first title variant must hook the viewer directly.
+Hook rules: the hook must work in the first 2 seconds with sound off and on. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real name or subject."""
 
     for attempt in range(2):
@@ -457,6 +468,7 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
                 data.setdefault("title_variants", [f"{num_entries} Things You Didn't Know About {topic}"])
                 data.setdefault("description", f"A countdown of {topic}.")
                 data.setdefault("thumbnail_text", "DID YOU KNOW?")
+                data.setdefault("hook", f"{num_entries} things with origins nobody expects.")
                 data.setdefault("company", topic)
                 data.setdefault("hashtags", ["#shorts", "#facts", "#listicle"])
                 data.setdefault("seo_tags", [topic, "facts", "list"])
@@ -479,6 +491,7 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
         "title_variants": [f"{num_entries} Things You Never Knew About {topic}"],
         "description": f"A countdown about {topic}.",
         "thumbnail_text": "DID YOU KNOW?",
+        "hook": f"{num_entries} things with origins nobody expects.",
         "company": topic,
         "hashtags": ["#shorts", "#facts", "#listicle"],
         "seo_tags": [topic, "facts", "list"],

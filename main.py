@@ -159,6 +159,19 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         except Exception as e:
             print(f"      [!] Infographic generation failed (non-fatal): {e}")
 
+    # Opening hook: one short spoken line that grabs the viewer in the first
+    # 2 seconds. It shares the first scene's image with opposite camera motion.
+    hook_text = ""
+    hook_audio_path = None
+    hook_duration, hook_words = 0.0, []
+    if video_type == "short":
+        hook_text = str(script.get("hook") or "").strip()
+        if hook_text:
+            hook_audio_path = os.path.join(tmp_dir, "hook_audio.mp3")
+            print("      Generating opening hook voiceover...")
+            hook_duration, hook_words = generate_voiceover(hook_text, hook_audio_path)
+            print(f"      hook audio duration: {hook_duration:.2f}s: {hook_text}")
+
     print("[2/4] Generating voiceover + images per scene...")
     use_pexels_video = os.getenv("USE_PEXELS_VIDEO", "true").lower() == "true" and content_format in ("invention_history", "how_it_works")
     
@@ -206,24 +219,40 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "duration": duration,
             "has_punchline": scene.get("has_punchline", False),
         })
+        if i == 0 and hook_text and hook_audio_path:
+            scene_data.append({
+                "image_path": image_path,
+                "image_path_2": image_path,
+                "video_path": scene_video_path,
+                "audio_path": hook_audio_path,
+                "words": hook_words,
+                "duration": hook_duration,
+                "has_punchline": False,
+            })
+            # Hook plays first, then entry 1 (same image, opposite camera move).
+            scene_data[-2], scene_data[-1] = scene_data[-1], scene_data[-2]
 
+    recap_scene = None
     if infographic_recap_path and os.path.exists(infographic_recap_path):
         try:
-            recap_text = "Here is the full list, one more time."
+            recap_text = "Full list, one more time."
             recap_audio_path = os.path.join(tmp_dir, "recap_audio.mp3")
             recap_duration, recap_words = generate_voiceover(recap_text, recap_audio_path)
             recap_image_path = os.path.join(tmp_dir, "recap_image.png")
             from PIL import Image as _Image
             _img = _Image.open(infographic_recap_path).convert("RGB").resize(size)
             _img.save(recap_image_path)
-            scene_data.append({
+            recap_scene = {
                 "image_path": recap_image_path,
                 "image_path_2": recap_image_path,
                 "audio_path": recap_audio_path,
                 "words": recap_words,
                 "duration": recap_duration,
                 "has_punchline": False,
-            })
+                # The infographic already holds the list text; captions would cover it.
+                "hide_captions": True,
+            }
+            scene_data.append(recap_scene)
             print("      [OK] Added infographic recap scene.")
         except Exception as e:
             print(f"      [!] Recap scene failed (non-fatal): {e}")
@@ -233,10 +262,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     cta_image_path = os.path.join(tmp_dir, "cta_image.png")
     import random as _r
     cta_text = _r.choice([
-        "If you like weird invention origin stories like this one, subscribe for a new one every day.",
-        "Subscribe if you want more accidental inventions like this.",
-        "If that surprised you, tag a friend who needs to see this.",
-        "Send this to someone who won't believe it either."
+        "Which one surprised you most? Comment below.",
+        "Subscribe for a new wild origin every day.",
+        "Send this to a friend who won't believe it.",
+        "Comment your favorite and subscribe for more."
     ])
     cta_duration, cta_words = generate_voiceover(cta_text, cta_audio_path)
 
@@ -271,27 +300,36 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         _img = _Image.new("RGB", size, (10, 14, 26))
         _draw = _Draw.Draw(_img)
         w, h = size
-        title_font = _load_font(int(h * 0.055))
-        btn_font = _load_font(int(h * 0.05))
-        card_font = _load_font(int(h * 0.032))
+        title_font = _load_font(int(h * 0.050))
+        btn_font = _load_font(int(h * 0.046))
+        card_font = _load_font(int(h * 0.030))
+        cta_font = _load_font(int(h * 0.038))
         # Title
-        _draw.text((w // 2, int(h * 0.10)), "Thanks for watching", font=title_font, fill=(255, 210, 77), anchor="mm")
+        _draw.text((w // 2, int(h * 0.075)), "Thanks for watching", font=title_font, fill=(255, 210, 77), anchor="mm")
         # Subscribe button
-        bw, bh = int(w * 0.42), int(h * 0.10)
-        bx, by = (w - bw) // 2, int(h * 0.24)
-        _draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2, fill=(255, 0, 0))
+        bw, bh = int(w * 0.42), int(h * 0.085)
+        bx, by = (w - bw) // 2, int(h * 0.145)
+        _draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2 - 1, fill=(255, 0, 0))
         _draw.text((bx + bw // 2, by + bh // 2), "SUBSCRIBE", font=btn_font, fill=(255, 255, 255), anchor="mm")
-        # Best-video card
-        card_w, card_h = int(w * 0.78), int(h * 0.42)
-        cx, cy = (w - card_w) // 2, int(h * 0.42)
+        # Best-video card, kept above the caption area
+        card_w, card_h = int(w * 0.78), int(h * 0.34)
+        cx, cy = (w - card_w) // 2, int(h * 0.27)
         _draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=16, fill=(20, 26, 42), outline=(255, 210, 77), width=3)
         if thumb_path:
             try:
-                _th = _Image.open(thumb_path).convert("RGB").resize((card_w - 24, int(card_h * 0.62)))
-                _img.paste(_th, (cx + 12, cy + 12))
+                tw, th = card_w - 24, int(card_h * 0.60)
+                _th = _Image.open(thumb_path).convert("RGB")
+                # Center-crop to the card ratio so the thumbnail is not stretched.
+                if _th.width / _th.height > tw / th:
+                    nw = int(_th.height * tw / th)
+                    _th = _th.crop((( _th.width - nw) // 2, 0, (_th.width + nw) // 2, _th.height))
+                else:
+                    nh = int(_th.width * th / tw)
+                    _th = _th.crop((0, (_th.height - nh) // 2, _th.width, (_th.height + nh) // 2))
+                _img.paste(_th.resize((tw, th)), (cx + 12, cy + 12))
             except Exception:
                 pass
-        _draw.text((cx + 12, cy + int(card_h * 0.72)), "Watch next:", font=card_font, fill=(154, 164, 191))
+        _draw.text((cx + 12, cy + int(card_h * 0.66)), "Watch next:", font=card_font, fill=(154, 164, 191))
         # Wrap title
         t = best_title
         maxw = card_w - 24
@@ -306,10 +344,32 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
                 cur = trial
         if cur:
             lines.append(cur)
-        yy = cy + int(card_h * 0.78)
+        yy = cy + int(card_h * 0.75)
         for line in lines[:2]:
             _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
             yy += int(card_font.size * 1.2)
+        # Spoken call-to-action line, baked in where captions normally sit, so
+        # it reads the same as the rest of the video and never overlaps the card.
+        maxw = int(w * 0.86)
+        lines = []
+        cur = ""
+        for word in cta_text.split():
+            trial = (cur + " " + word).strip()
+            if cur and _draw.textlength(trial, font=cta_font) > maxw:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            lines.append(cur)
+        line_h = int(cta_font.size * 1.20)
+        y = int(h * 0.80) - line_h * len(lines)
+        stroke = max(3, cta_font.size // 11)
+        for line in lines:
+            lw = _draw.textlength(line, font=cta_font)
+            _draw.text(((w - lw) // 2, y), line, font=cta_font, fill=(255, 255, 255),
+                       stroke_width=stroke, stroke_fill=(0, 0, 0))
+            y += line_h
         _img.save(cta_image_path)
         print("      [OK] Merged CTA/end screen image generated.")
     except Exception as _e:
@@ -321,7 +381,20 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         "audio_path": cta_audio_path,
         "words": cta_words,
         "duration": cta_duration,
+        # The end screen carries its own text; timed captions would cover it.
+        "hide_captions": True,
     })
+
+    if video_type == "short":
+        def _est_total(sd):
+            return sum(float(s.get("duration", 0)) for s in sd) + 0.15 * len(sd)
+        est = _est_total(scene_data)
+        if est > 59.0 and recap_scene is not None:
+            scene_data = [s for s in scene_data if s is not recap_scene]
+            print(f"      [!] Dropped recap scene to stay under 60s ({est:.1f}s -> {_est_total(scene_data):.1f}s)")
+            est = _est_total(scene_data)
+        if est > 59.5:
+            print(f"      [!] WARNING: Short is about {est:.1f}s, near or over the 60s limit")
 
     print("[3/4] Assembling final video...")
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
