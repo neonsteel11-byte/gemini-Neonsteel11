@@ -32,6 +32,105 @@ def _save_manifest(manifest):
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
 
+def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
+    """Draw the Shorts end screen: title, subscribe button, the Watch next card,
+    and the spoken call-to-action caption. The caption has its own zone below
+    the card, so it never touches or covers the card."""
+    from PIL import Image as _Image, ImageDraw as _Draw
+    from scripts.video_builder import _load_font
+    _img = _Image.new("RGB", size, (10, 14, 26))
+    _draw = _Draw.Draw(_img)
+    w, h = size
+    title_font = _load_font(int(h * 0.050))
+    btn_font = _load_font(int(h * 0.046))
+    card_font = _load_font(int(h * 0.030))
+    # Title
+    _draw.text((w // 2, int(h * 0.075)), "Thanks for watching", font=title_font, fill=(255, 210, 77), anchor="mm")
+    # Subscribe button
+    bw, bh = int(w * 0.42), int(h * 0.085)
+    bx, by = (w - bw) // 2, int(h * 0.145)
+    _draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2 - 1, fill=(255, 0, 0))
+    _draw.text((bx + bw // 2, by + bh // 2), "SUBSCRIBE", font=btn_font, fill=(255, 255, 255), anchor="mm")
+    # Best-video card, kept above the caption zone
+    card_w, card_h = int(w * 0.78), int(h * 0.34)
+    cx, cy = (w - card_w) // 2, int(h * 0.27)
+    card_bottom = cy + card_h
+    _draw.rounded_rectangle((cx, cy, cx + card_w, card_bottom), radius=16, fill=(20, 26, 42), outline=(255, 210, 77), width=3)
+    if thumb_path:
+        try:
+            tw, th = card_w - 24, int(card_h * 0.60)
+            _th = _Image.open(thumb_path).convert("RGB")
+            # Center-crop to the card ratio so the thumbnail is not stretched.
+            if _th.width / _th.height > tw / th:
+                nw = int(_th.height * tw / th)
+                _th = _th.crop(((_th.width - nw) // 2, 0, (_th.width + nw) // 2, _th.height))
+            else:
+                nh = int(_th.width * th / tw)
+                _th = _th.crop((0, (_th.height - nh) // 2, _th.width, (_th.height + nh) // 2))
+            _img.paste(_th.resize((tw, th)), (cx + 12, cy + 12))
+        except Exception:
+            pass
+    _draw.text((cx + 12, cy + int(card_h * 0.66)), "Watch next:", font=card_font, fill=(154, 164, 191))
+    # Wrap title
+    maxw = card_w - 24
+    lines = []
+    cur = ""
+    for word in best_title.split():
+        trial = (cur + " " + word).strip()
+        if cur and _draw.textlength(trial, font=card_font) > maxw:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    yy = cy + int(card_h * 0.75)
+    for line in lines[:2]:
+        _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
+        yy += int(card_font.size * 1.2)
+    # Spoken call-to-action caption: it sits in its own zone below the card,
+    # centered in that zone. Shrink the font if the text would not fit.
+    gap = int(h * 0.030)
+    zone_top = card_bottom + gap
+    zone_bottom = int(h * 0.92)
+    zone_h = max(1, zone_bottom - zone_top)
+    maxw = int(w * 0.86)
+    cta_size = int(h * 0.038)
+    min_size = int(h * 0.024)
+    while True:
+        cta_font = _load_font(cta_size)
+        cta_lines = []
+        cur = ""
+        for word in cta_text.split():
+            trial = (cur + " " + word).strip()
+            if cur and _draw.textlength(trial, font=cta_font) > maxw:
+                cta_lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            cta_lines.append(cur)
+        line_h = int(cta_size * 1.20)
+        if line_h * len(cta_lines) <= zone_h or cta_size <= min_size:
+            break
+        cta_size -= 2
+    top = zone_top + max(0, (zone_h - line_h * len(cta_lines)) // 2)
+    y = top
+    stroke = max(3, cta_size // 11)
+    for line in cta_lines:
+        lw = _draw.textlength(line, font=cta_font)
+        _draw.text(((w - lw) // 2, y), line, font=cta_font, fill=(255, 255, 255),
+                   stroke_width=stroke, stroke_fill=(0, 0, 0))
+        y += line_h
+    _img.save(out_path)
+    return {
+        "card_bottom": card_bottom,
+        "caption_top": top - stroke,
+        "caption_bottom": y + stroke,
+        "lines": cta_lines,
+        "font_size": cta_size,
+    }
+
 def run(company: str, video_type: str, upload: bool, privacy: str):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_name = sanitize_filename(company)
@@ -295,83 +394,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         thumb_path = None
 
     try:
-        from PIL import Image as _Image, ImageDraw as _Draw, ImageFont as _Font
-        from scripts.video_builder import _load_font
-        _img = _Image.new("RGB", size, (10, 14, 26))
-        _draw = _Draw.Draw(_img)
-        w, h = size
-        title_font = _load_font(int(h * 0.050))
-        btn_font = _load_font(int(h * 0.046))
-        card_font = _load_font(int(h * 0.030))
-        cta_font = _load_font(int(h * 0.038))
-        # Title
-        _draw.text((w // 2, int(h * 0.075)), "Thanks for watching", font=title_font, fill=(255, 210, 77), anchor="mm")
-        # Subscribe button
-        bw, bh = int(w * 0.42), int(h * 0.085)
-        bx, by = (w - bw) // 2, int(h * 0.145)
-        _draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=bh // 2 - 1, fill=(255, 0, 0))
-        _draw.text((bx + bw // 2, by + bh // 2), "SUBSCRIBE", font=btn_font, fill=(255, 255, 255), anchor="mm")
-        # Best-video card, kept above the caption area
-        card_w, card_h = int(w * 0.78), int(h * 0.34)
-        cx, cy = (w - card_w) // 2, int(h * 0.27)
-        _draw.rounded_rectangle((cx, cy, cx + card_w, cy + card_h), radius=16, fill=(20, 26, 42), outline=(255, 210, 77), width=3)
-        if thumb_path:
-            try:
-                tw, th = card_w - 24, int(card_h * 0.60)
-                _th = _Image.open(thumb_path).convert("RGB")
-                # Center-crop to the card ratio so the thumbnail is not stretched.
-                if _th.width / _th.height > tw / th:
-                    nw = int(_th.height * tw / th)
-                    _th = _th.crop((( _th.width - nw) // 2, 0, (_th.width + nw) // 2, _th.height))
-                else:
-                    nh = int(_th.width * th / tw)
-                    _th = _th.crop((0, (_th.height - nh) // 2, _th.width, (_th.height + nh) // 2))
-                _img.paste(_th.resize((tw, th)), (cx + 12, cy + 12))
-            except Exception:
-                pass
-        _draw.text((cx + 12, cy + int(card_h * 0.66)), "Watch next:", font=card_font, fill=(154, 164, 191))
-        # Wrap title
-        t = best_title
-        maxw = card_w - 24
-        lines = []
-        cur = ""
-        for word in t.split():
-            trial = (cur + " " + word).strip()
-            if cur and _draw.textlength(trial, font=card_font) > maxw:
-                lines.append(cur)
-                cur = word
-            else:
-                cur = trial
-        if cur:
-            lines.append(cur)
-        yy = cy + int(card_h * 0.75)
-        for line in lines[:2]:
-            _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
-            yy += int(card_font.size * 1.2)
-        # Spoken call-to-action line, baked in where captions normally sit, so
-        # it reads the same as the rest of the video and never overlaps the card.
-        maxw = int(w * 0.86)
-        lines = []
-        cur = ""
-        for word in cta_text.split():
-            trial = (cur + " " + word).strip()
-            if cur and _draw.textlength(trial, font=cta_font) > maxw:
-                lines.append(cur)
-                cur = word
-            else:
-                cur = trial
-        if cur:
-            lines.append(cur)
-        line_h = int(cta_font.size * 1.20)
-        y = int(h * 0.80) - line_h * len(lines)
-        stroke = max(3, cta_font.size // 11)
-        for line in lines:
-            lw = _draw.textlength(line, font=cta_font)
-            _draw.text(((w - lw) // 2, y), line, font=cta_font, fill=(255, 255, 255),
-                       stroke_width=stroke, stroke_fill=(0, 0, 0))
-            y += line_h
-        _img.save(cta_image_path)
-        print("      [OK] Merged CTA/end screen image generated.")
+        _geo = _build_end_screen_image(size, best_title, thumb_path, cta_text, cta_image_path)
+        print(f"      [OK] Merged CTA/end screen image generated (card ends y={_geo['card_bottom']}, caption starts y={_geo['caption_top']}).")
     except Exception as _e:
         print(f"      [!] Merged CTA/end screen image failed (non-fatal): {_e}")
         generate_image("a subscribe button and a watch-next video card on a dark background", cta_image_path, size)
