@@ -278,11 +278,12 @@ def _brainstorm_new_topic(video_type, used_names):
     if video_type == "long":
         ask = ("a bizarre, little-known true historical WAR or conflict (in the style of The Great Emu War, "
                "The Cod Wars, The Pig War), OR a famous machine, tool or everyday object that was invented by "
-               "accident in a country other than the USA. Return ONLY the event name, "
-               "OR: Object Name | Inventor Full Name")
+               "accident in a country other than the USA. The case must be real and well documented. "
+               "Return ONLY the event name, OR: Object Name | Inventor Full Name")
     else:
         ask = ("a famous everyday object that was invented completely by accident, with a real, well-documented "
-               "inventor. Return ONLY: Object Name | Inventor Full Name")
+               "inventor. The case must be real, with dates and facts that are easy to check. "
+               "Return ONLY: Object Name | Inventor Full Name")
     prompt = (f"Suggest ONE topic for a YouTube video about {ask}\n"
               f"Do not suggest any of these already-used topics: {', '.join(sorted(used_names)) or 'none yet'}.\n"
               "No quotes, no explanation.")
@@ -326,7 +327,9 @@ def pick_company(video_type="short"):
     available = [t for t in pool if _norm(_short_name(t)) not in alltime_used]
 
     if not available:
-        for _ in range(3):
+        # The fixed pools run out over time. Groq then invents a brand-new, real
+        # topic every time, so the channel can get fresh stories forever.
+        for _ in range(5):
             new_topic = _brainstorm_new_topic(video_type, alltime_used)
             if new_topic and _norm(_short_name(new_topic)) not in alltime_used:
                 alltime_used.add(_norm(_short_name(new_topic)))

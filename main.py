@@ -497,7 +497,9 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if not body:
             body = f"A surprising true story: {company}."
         brand_line = "Accidental Genius -- the wild stories behind history's most brilliant mistakes."
-        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day."
+        # Honest AI note in plain words (YouTube asks for realistic AI to be disclosed).
+        ai_line = "Voice and cartoon images are made with AI tools. The script is written with AI help."
+        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\n{ai_line}\nSubscribe for a new accidental invention every day."
         if chapters_text:
             description += f"\n\nChapters:\n{chapters_text}"
         description += f"\n\n{hashtags} #AccidentalGenius"
@@ -514,7 +516,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             first_comment=first_comment,
         )
         manifest = _load_manifest()
-        manifest.append({
+        manifest_entry = {
             "video_id": video_id,
             "company": company,
             "video_type": video_type,
@@ -526,7 +528,12 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "privacy": privacy,
             "auto_published": False,
             "content_format": content_format,
-        })
+        }
+        # Remember the ONE example a listicle Short explained, so it is not
+        # picked again by a later Short.
+        if script.get("subject"):
+            manifest_entry["subject"] = script["subject"]
+        manifest.append(manifest_entry)
         _save_manifest(manifest)
         print(f"      Logged to {MANIFEST_PATH} for performance tracking.")
 

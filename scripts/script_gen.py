@@ -26,6 +26,24 @@ def _existing_titles():
     return seen
 
 
+def _existing_subjects():
+    """Examples already explained by single-story Shorts (saved as "subject" in
+    the manifest), so the next Short picks a new one."""
+    try:
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    except Exception:
+        return []
+    seen, seen_norm = [], set()
+    for entry in manifest:
+        s = str(entry.get("subject") or "").strip()
+        n = _norm_title(s)
+        if s and n not in seen_norm:
+            seen.append(s)
+            seen_norm.add(n)
+    return seen
+
+
 def _clean_title_variants(data, fallbacks):
     """Pick the upload title (variant 0) from the model titles that are unique,
     readable and not spelled-out numbers ('One Hundred Fifty Years of ...')."""
@@ -424,8 +442,11 @@ def _generate_short_story_script(topic):
     story in 5 scenes (what it is, the accident, how it works, use today)."""
     num_scenes = SINGLE_STORY_SCENES
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
+    past_subjects = _existing_subjects()
+    avoid_subjects = "; ".join(past_subjects[-60:]) or "none yet"
     prompt = f"""Pick ONE real, famous example that fits this topic: {topic}.
 Do not write a list and do not mention other examples. Explain ONLY that one item in full: what it is, who made it and when, the accident or surprise behind it, how it works, and how people use it today.
+Recently explained examples (never pick these again, or a very close one): {avoid_subjects}
 Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
 Structure: 1) In the very first sentence, name the ONE item and say plainly what it is, who made it and when 2) How it was made by accident: who, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) One plain factual closing sentence about why it matters.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
@@ -468,6 +489,10 @@ Include exactly {num_scenes} scenes. Every scene MUST include narration, image_p
             if "choices" in resp_data and len(resp_data["choices"]) > 0:
                 data = json.loads(resp_data["choices"][0]["message"]["content"])
                 subject = str(data.get("subject") or "").strip() or topic
+                already = {_norm_title(x) for x in past_subjects}
+                if subject and _norm_title(subject) in already and attempt == 0:
+                    print(f"      [!] Already explained example '{subject}' - asking for a new one")
+                    continue
                 data["subject"] = subject
                 scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
                 # A Short has no room for more than 5 scenes.
