@@ -265,7 +265,8 @@ def _save_alltime_used(used, video_type="short"):
                     data["long"].add(name)
         except Exception:
             pass
-    data[video_type] = {_norm(x) for x in used}
+    # Union, so migrated legacy names for this type are kept as well.
+    data[video_type] |= {_norm(x) for x in used}
     with open(ALLTIME_USED_PATH, "w", encoding="utf-8") as f:
         json.dump({vt: sorted(data[vt]) for vt in ("short", "long")}, f, indent=2)
 
