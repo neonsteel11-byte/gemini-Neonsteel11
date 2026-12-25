@@ -4556,8 +4556,8 @@
       "#shorts",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history"
@@ -4579,7 +4579,7 @@
       "#facts"
     ],
     "variant_index": 4,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history",
@@ -4606,7 +4606,7 @@
       "#facts"
     ],
     "variant_index": 5,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "money_story",
@@ -4632,7 +4632,7 @@
       "#facts"
     ],
     "variant_index": 4,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history",
@@ -4658,7 +4658,7 @@
       "#facts"
     ],
     "variant_index": 4,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history",
@@ -4683,7 +4683,7 @@
       "#facts"
     ],
     "variant_index": 3,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "how_it_works",
@@ -4708,7 +4708,7 @@
       "#facts"
     ],
     "variant_index": 3,
-    "optimized": false,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history",
@@ -4730,8 +4730,8 @@
       "#shorts",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle"
