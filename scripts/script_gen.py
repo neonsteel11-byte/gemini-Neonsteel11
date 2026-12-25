@@ -415,10 +415,137 @@ def generate_comparison_script(a, b, video_type="short", **kwargs):
     return generate_invention_script(f"{a} vs {b}", "Unknown", "", "", video_type)
 
 
+SINGLE_STORY_SCENES = 5
+
+
+def _generate_short_story_script(topic):
+    """Shorts explain ONE real, famous example that fits the topic -- not a
+    numbered list of five. The model picks the example and tells its full
+    story in 5 scenes (what it is, the accident, how it works, use today)."""
+    num_scenes = SINGLE_STORY_SCENES
+    avoid = "; ".join(_existing_titles()[:30]) or "none yet"
+    prompt = f"""Pick ONE real, famous example that fits this topic: {topic}.
+Do not write a list and do not mention other examples. Explain ONLY that one item in full: what it is, who made it and when, the accident or surprise behind it, how it works, and how people use it today.
+Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
+Structure: 1) In the very first sentence, name the ONE item and say plainly what it is, who made it and when 2) How it was made by accident: who, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) One plain factual closing sentence about why it matters.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
+Accuracy rule: use ONLY real dates, names and numbers. If you are not sure of a detail, leave it out. Never invent a year or a number.
+Recent titles already used (never repeat or closely copy these): {avoid}
+Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title curious and talk to the viewer.
+Hook rules: the hook must work in the first 2 seconds. Name the ONE item and its surprise in 6-9 words. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
+
+Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
+{{
+  "subject": "name of the ONE item you chose",
+  "title_variants": ["curiosity title that names the ONE item and talks to the viewer, max 60 characters", "short catchy title about the mistake that created the ONE item, max 60 characters", "title built on the most surprising hidden fact from THIS story, max 60 characters"],
+  "description": "short video description",
+  "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
+  "hook": "spoken opening line, 6-9 words, names the ONE item and its surprise, no greeting, no question",
+  "hashtags": ["#shorts", "#facts"],
+  "seo_tags": ["tag1", "tag2"],
+  "scenes": [
+    {{"narration": "one or two sentences of spoken narration for this scene, no scene numbers or labels", "image_prompt": "specific visual description for this scene, cartoon style", "on_screen_text": "short on-screen caption, 2-5 words"}}
+  ]
+}}
+
+Include exactly {num_scenes} scenes. Every scene MUST include narration, image_prompt, and on_screen_text. Do not skip any field. Do not include the words "scene 1" or scene numbers anywhere in narration text."""
+
+    fallback_titles = [
+        f"The Accident Behind {topic}",
+        f"One Wild True Story From {topic}",
+        f"The Mistake Behind {topic}",
+    ]
+
+    for attempt in range(2):
+        try:
+            print(f"      Calling Groq API for single-story short (attempt {attempt+1}/2)...")
+            resp = _post_with_retry(GROQ_URL,
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
+                      "temperature": 0.8, "response_format": {"type": "json_object"}},
+                timeout=120)
+            resp_data = resp.json()
+            if "choices" in resp_data and len(resp_data["choices"]) > 0:
+                data = json.loads(resp_data["choices"][0]["message"]["content"])
+                subject = str(data.get("subject") or "").strip() or topic
+                data["subject"] = subject
+                scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
+                # A Short has no room for more than 5 scenes.
+                data["scenes"] = scenes[:num_scenes]
+                for idx, scene in enumerate(data["scenes"]):
+                    scene.setdefault("entry_name", subject)
+                    scene.setdefault("narration", f"Here is one surprising fact about {subject}.")
+                    scene.setdefault("image_prompt", f"cartoon illustration of {subject}, scene {idx+1}")
+                    scene.setdefault("on_screen_text", subject[:24])
+                pad = [
+                    f"{subject} became famous because the mistake was easy to see and easy to use.",
+                    f"People still use {subject} today, and the original accident is often forgotten.",
+                ]
+                _pi = 0
+                while len(data["scenes"]) < num_scenes:
+                    data["scenes"].append({
+                        "entry_name": subject,
+                        "narration": pad[_pi % len(pad)],
+                        "image_prompt": f"cartoon illustration of {subject}",
+                        "on_screen_text": subject[:24],
+                    })
+                    _pi += 1
+                subject_titles = [
+                    f"{subject}: The Accidental Invention"[:60],
+                    f"The Mistake That Gave Us {subject}"[:60],
+                    f"How {subject} Was Invented by Accident"[:60],
+                ]
+                data.setdefault("title_variants", subject_titles)
+                data.setdefault("description", f"The true story of {subject} and the accident that created it.")
+                data.setdefault("thumbnail_text", "BY ACCIDENT")
+                data.setdefault("hook", f"{subject} started as a total accident.")
+                data.setdefault("company", topic)
+                data.setdefault("hashtags", ["#shorts", "#facts", "#listicle"])
+                data.setdefault("seo_tags", [subject, topic, "facts"])
+                _clean_title_variants(data, subject_titles)
+                print(f"      [OK] Single-story script generated: {subject} ({len(data['scenes'])} scenes)")
+                return data
+            else:
+                print(f"      [!] Single-story attempt {attempt+1} returned no choices")
+        except Exception as e:
+            print(f"      [!] Single-story API Error (attempt {attempt+1}): {e}")
+
+    print("      [!] Using dynamic single-story fallback...")
+
+    _refuse_fallback()
+    result = {
+        "subject": topic,
+        "title_variants": list(fallback_titles),
+        "description": f"One true story from {topic}.",
+        "thumbnail_text": "TRUE STORY",
+        "hook": f"One true story hides inside {topic}.",
+        "company": topic,
+        "hashtags": ["#shorts", "#facts", "#listicle"],
+        "seo_tags": [topic, "facts", "story"],
+        "scenes": [
+            {"entry_name": topic, "narration": f"This is the story of one famous example from {topic}.",
+             "image_prompt": f"cartoon illustration related to {topic}", "on_screen_text": "The Story"},
+            {"entry_name": topic, "narration": "It was made by accident, and the maker saw something strange.",
+             "image_prompt": f"cartoon accident in a workshop related to {topic}", "on_screen_text": "The Accident"},
+            {"entry_name": topic, "narration": "The mistake turned out to be useful and easy to repeat.",
+             "image_prompt": f"cartoon showing the useful result, related to {topic}", "on_screen_text": "It Worked"},
+            {"entry_name": topic, "narration": "Today people use it every day and rarely think about where it came from.",
+             "image_prompt": f"cartoon of people using the item daily, related to {topic}", "on_screen_text": "Every Day"},
+            {"entry_name": topic, "narration": "A small accident became a famous part of daily life.",
+             "image_prompt": f"cartoon showing the item famous worldwide, related to {topic}", "on_screen_text": "The Result"},
+        ],
+    }
+    _clean_title_variants(result, fallback_titles)
+    return result
+
+
 def generate_listicle_script(topic, video_type="short"):
-    """Generates a numbered listicle script. Each entry becomes one scene:
-    a real name, their key contribution, and a portrait-style image."""
-    num_entries = 8 if video_type == "long" else 5
+    """Generates a numbered listicle script for long videos: each entry becomes
+    one scene (a real name, their key contribution, a portrait-style image).
+    Shorts do not show a list -- they explain ONE real example from the topic."""
+    if video_type != "long":
+        return _generate_short_story_script(topic)
+    num_entries = 8
 
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Create a numbered listicle video script about: {topic}.

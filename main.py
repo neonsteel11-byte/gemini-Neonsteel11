@@ -248,8 +248,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     print(f"      Scenes: {len(script['scenes'])}")
 
 
+    # Infographic + recap belong to the numbered list, which only long videos use.
+    # A listicle Short explains one example, so it gets no recap scene.
     infographic_recap_path = None
-    if content_format == "listicle":
+    if content_format == "listicle" and video_type == "long":
         try:
             from scripts.infographic_gen import build_infographic
             infographic_out_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}_infographic.png")
@@ -360,12 +362,21 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     cta_audio_path = os.path.join(tmp_dir, "cta_audio.mp3")
     cta_image_path = os.path.join(tmp_dir, "cta_image.png")
     import random as _r
-    cta_text = _r.choice([
+    cta_choices = [
         "Which one surprised you most? Comment below.",
         "Subscribe for a new wild origin every day.",
         "Send this to a friend who won't believe it.",
         "Comment your favorite and subscribe for more."
-    ])
+    ]
+    if content_format == "listicle" and video_type == "short":
+        # One story, not a list: do not ask "which one".
+        cta_choices = [
+            "Did this surprise you? Comment below.",
+            "Subscribe for a new wild origin every day.",
+            "Send this to a friend who won't believe it.",
+            "Comment below and subscribe for more."
+        ]
+    cta_text = _r.choice(cta_choices)
     cta_duration, cta_words = generate_voiceover(cta_text, cta_audio_path)
 
     best_vid = "cM7ydEXaitw"
@@ -441,7 +452,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         f.write("=== FACEBOOK ===\n" + facebook_caption + "\n")
     print(f"      Platform-specific captions saved: {caption_path}")
 
-    if content_format == "listicle":
+    if content_format == "listicle" and video_type == "long":
         try:
             from scripts.infographic_gen import build_infographic
             infographic_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}_infographic.png")
