@@ -217,13 +217,21 @@ def _norm(s):
 
 
 def _load_alltime_used(video_type="short"):
-    """Every topic already used: the tracker file PLUS every video in the manifest
-    of the same type, so repeats are blocked even if the tracker file is missing."""
+    """Every topic already used for THIS video type: the tracker list for that
+    type PLUS every video of the same type in the manifest, so repeats are
+    blocked even if the tracker file is missing. Short and long videos keep
+    separate lists, so a topic can appear once as a Short and once as a long
+    video."""
     used = set()
     if os.path.exists(ALLTIME_USED_PATH):
         try:
             with open(ALLTIME_USED_PATH, "r", encoding="utf-8") as f:
-                used |= {_norm(x) for x in json.load(f)}
+                data = json.load(f)
+            # New format: {"short": [...], "long": [...]}. An old flat list is
+            # ignored here; the manifest below still supplies each name to the
+            # type that used it.
+            if isinstance(data, dict):
+                used |= {_norm(x) for x in data.get(video_type, [])}
         except Exception:
             pass
     for entry in _load_manifest():
@@ -232,9 +240,34 @@ def _load_alltime_used(video_type="short"):
     return used
 
 
-def _save_alltime_used(used):
+def _save_alltime_used(used, video_type="short"):
+    """Write the tracker as {"short": [...], "long": [...]}. The other type's
+    list stays as it is. An old flat list is migrated first: each name goes to
+    the types that used it in the manifest (or to both if it is not listed)."""
+    data = {"short": set(), "long": set()}
+    if os.path.exists(ALLTIME_USED_PATH):
+        try:
+            with open(ALLTIME_USED_PATH, "r", encoding="utf-8") as f:
+                old = json.load(f)
+            if isinstance(old, dict):
+                for vt in ("short", "long"):
+                    data[vt] = {_norm(x) for x in old.get(vt, [])}
+            elif isinstance(old, list):
+                legacy = {_norm(x) for x in old}
+                matched = set()
+                for entry in _load_manifest():
+                    name = _norm(entry.get("company", ""))
+                    if name in legacy:
+                        data[entry.get("video_type", "short")].add(name)
+                        matched.add(name)
+                for name in legacy - matched:
+                    data["short"].add(name)
+                    data["long"].add(name)
+        except Exception:
+            pass
+    data[video_type] = {_norm(x) for x in used}
     with open(ALLTIME_USED_PATH, "w", encoding="utf-8") as f:
-        json.dump(sorted(used), f, indent=2)
+        json.dump({vt: sorted(data[vt]) for vt in ("short", "long")}, f, indent=2)
 
 
 def _brainstorm_new_topic(video_type, used_names):
@@ -285,7 +318,7 @@ def pick_company(video_type="short"):
         hot = _pop_hot_topic()
         if hot and _norm(_short_name(hot)) not in alltime_used:
             alltime_used.add(_norm(_short_name(hot)))
-            _save_alltime_used(alltime_used)
+            _save_alltime_used(alltime_used, video_type)
             return hot
 
     pool = LONGFORM_TOPICS if video_type == "long" else TOPICS
@@ -296,14 +329,14 @@ def pick_company(video_type="short"):
             new_topic = _brainstorm_new_topic(video_type, alltime_used)
             if new_topic and _norm(_short_name(new_topic)) not in alltime_used:
                 alltime_used.add(_norm(_short_name(new_topic)))
-                _save_alltime_used(alltime_used)
+                _save_alltime_used(alltime_used, video_type)
                 return new_topic
         # Groq unavailable: least-recent repeat rather than a hard failure.
         available = [t for t in pool if _norm(_short_name(t)) not in recent] or pool
 
     chosen = random.choice(available)
     alltime_used.add(_norm(_short_name(chosen)))
-    _save_alltime_used(alltime_used)
+    _save_alltime_used(alltime_used, video_type)
     return chosen
 
 
