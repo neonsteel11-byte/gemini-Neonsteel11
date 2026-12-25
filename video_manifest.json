@@ -4875,5 +4875,26 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "Play-Doh"
+  },
+  {
+    "video_id": "AAdA0sz1Kxw",
+    "company": "Everyday Tools That Started as Mistakes",
+    "video_type": "short",
+    "uploaded_at": "2026-12-25T21:20:35.497498+00:00",
+    "title_variants": [
+      "Post-it Notes: The Sticky Mistake That Changed Work",
+      "How a Weak Glue Became Post-it Notes",
+      "The Surprising Science Behind Post-it Note Adhesive"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle",
+    "subject": "Post-it Notes"
   }
 ]

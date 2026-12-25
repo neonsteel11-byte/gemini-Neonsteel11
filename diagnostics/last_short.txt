@@ -1,75 +1,74 @@
-[1/4] Generating script for 'LISTICLE:Toys and Games That Started as Mistakes' (short)...
-      Listicle mode: Toys and Games That Started as Mistakes
+[1/4] Generating script for 'LISTICLE:Everyday Tools That Started as Mistakes' (short)...
+      Listicle mode: Everyday Tools That Started as Mistakes
       Calling Groq API for single-story short (attempt 1/2)...
-      [OK] Single-story script generated: Play-Doh (5 scenes)
-      Title: Play-Doh: From Wallpaper Cleaner to Kids' Favorite
-      Visual seed: 280469
+      [OK] Single-story script generated: Post-it Notes (5 scenes)
+      Title: Post-it Notes: The Sticky Mistake That Changed Work
+      Visual seed: 221463
       Scenes: 5
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 6 word timings captured
-      hook audio duration: 2.90s: Play‑Doh started as a cleaning mishap
+      Voice: Edge TTS, 7 word timings captured
+      hook audio duration: 3.36s: Post-it Notes started as a sticky mistake
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 1 audio duration: 11.04s
+      Voice: Edge TTS, 18 word timings captured
+      scene 1 audio duration: 10.70s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 2 audio duration: 8.40s
+      Voice: Edge TTS, 21 word timings captured
+      scene 2 audio duration: 8.83s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 3 audio duration: 11.50s
+      Voice: Edge TTS, 18 word timings captured
+      scene 3 audio duration: 7.85s
       scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 20 word timings captured
-      scene 4 audio duration: 12.24s
+      scene 4 audio duration: 10.25s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 18 word timings captured
-      scene 5 audio duration: 8.81s
+      scene 5 audio duration: 7.75s
       scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 8 word timings captured
+      Voice: Edge TTS, 6 word timings captured
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1404).
-      [!] WARNING: Short is about 59.9s, near or over the 60s limit
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 55.79s, 4.06s long)
+      [OK] Scene 7: captions hidden (starts at 49.64s, 3.22s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 59.85s
-      [CHECK] Actual rendered file duration (ffprobe): 59.875000s
-[4/4] Done. Final video: output/LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short.mp4
-      Platform-specific captions saved: output/LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short_captions.txt
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/thumbnail.png
-      [OK] Thumbnail text added: PLAY‑DOH ORIGIN
-      [OK] Thumbnail generated: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=kdC0BeXtPeE
-      [OK] Thumbnail set for kdC0BeXtPeE
-      [OK] First comment posted for kdC0BeXtPeE
+      Expected final duration before render: 52.86s
+      [CHECK] Actual rendered file duration (ffprobe): 52.875000s
+[4/4] Done. Final video: output/LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short.mp4
+      Platform-specific captions saved: output/LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short_captions.txt
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/thumbnail.png
+      [OK] Thumbnail text added: POST‑IT POWER
+      [OK] Thumbnail generated: output/tmp_LISTICLE_Everyday_Tools_That_Started_as_Mistakes_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=AAdA0sz1Kxw
+      [OK] Thumbnail set for AAdA0sz1Kxw
+      [OK] First comment posted for AAdA0sz1Kxw
       Logged to video_manifest.json for performance tracking.
