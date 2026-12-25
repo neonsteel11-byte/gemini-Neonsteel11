@@ -1,9 +1,27 @@
 {
-  "checked_at": "2026-12-24T15:59:07.525020+00:00",
+  "checked_at": "2026-12-25T16:03:21.389159+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
-  "subscribers_text": "20 subscribers",
-  "total_views_text": "8,162 views",
+  "subscribers_text": "21 subscribers",
+  "total_views_text": "8,258 views",
   "videos": [
+    {
+      "video_id": "qHCYlIspgqU",
+      "title": "5 Accidental Inventions That Made You Rich",
+      "views": 1,
+      "published": "2026-12-24T23:56:32+00:00"
+    },
+    {
+      "video_id": "BVNLYhvm6O4",
+      "title": "5 Small Inventions That Changed Everything",
+      "views": 61,
+      "published": "2026-12-24T21:18:54+00:00"
+    },
+    {
+      "video_id": "BjAr_Hj35KE",
+      "title": "5 accidental inventions you\u2019ll love using",
+      "views": 5,
+      "published": "2026-12-24T18:43:46+00:00"
+    },
     {
       "video_id": "vOw2lqQOkDg",
       "title": "The 1801 War of the Oranges Changed Portugal Forever",
@@ -19,7 +37,7 @@
     {
       "video_id": "IZ2AsNCzt7s",
       "title": "5 Everyday Inventions You Didn't Plan To Use",
-      "views": 16,
+      "views": 18,
       "published": "2026-12-23T21:14:50+00:00"
     },
     {
@@ -31,7 +49,7 @@
     {
       "video_id": "zDTIFKBan0g",
       "title": "You Use Vaseline Daily and Never Knew Its Origin",
-      "views": 19,
+      "views": 30,
       "published": "2026-12-23T11:55:42+00:00"
     },
     {
@@ -49,7 +67,7 @@
     {
       "video_id": "2axH3hT62Ic",
       "title": "You Play with Super Soakers Daily\u2014Know Its Origin",
-      "views": 4,
+      "views": 5,
       "published": "2026-12-23T11:12:18+00:00"
     },
     {
@@ -72,27 +90,9 @@
     },
     {
       "video_id": "cM7ydEXaitw",
-      "title": "This One Dollar Mistake Made Four Billion Dollars",
+      "title": "You Use This Every Day and Never Knew This",
       "views": 63,
       "published": "2026-12-22T02:02:05+00:00"
-    },
-    {
-      "video_id": "Sj-cRW8d46c",
-      "title": "How a Forgotten 19th\u2011Century War Shaped the US\u2011Canada Border",
-      "views": 48,
-      "published": "2026-12-21T08:16:38+00:00"
-    },
-    {
-      "video_id": "wB5gvXaY06E",
-      "title": "You Use This Sweetener Every Day and Never Knew Its Origin",
-      "views": 10,
-      "published": "2026-12-20T23:03:34+00:00"
-    },
-    {
-      "video_id": "PcrNVxM7b2s",
-      "title": "You Carry This Every Day and It Started in a Toronto Lab",
-      "views": 1,
-      "published": "2026-12-19T22:46:11+00:00"
     }
   ]
 }
