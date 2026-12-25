@@ -78,6 +78,20 @@ TOPICS = [
     "LISTICLE:Toys and Games That Started as Mistakes",
     "LISTICLE:Gadgets That Started as Total Failures",
     "LISTICLE:Things in Your Backpack With Surprising Histories",
+    # Accidental inventions from other countries: machines, tools and everyday
+    # items that became world famous.
+    "INVENTION:Gunpowder:Chinese Alchemists",
+    "INVENTION:Cellophane:Jacques Brandenberger",
+    "INVENTION:Polyethylene:Reginald Gibson and Eric Fawcett",
+    "INVENTION:Eraser:Edward Nairne",
+    "INVENTION:Sucralose:Shashikant Phadnis",
+    "INVENTION:Bakelite:Leo Baekeland",
+    "INVENTION:Prussian Blue:Johann Jacob Diesbach",
+    "LISTICLE:Accidental Inventions From Other Countries",
+    "LISTICLE:Machines and Tools That Were Invented by Accident",
+    "LISTICLE:Everyday Tools That Started as Mistakes",
+    "LISTICLE:Inventions From Around the World That Changed Your Life",
+    "LISTICLE:World-Famous Products That Started as Accidents",
 ]
 
 # Long-form gets its OWN dedicated pool of unique, narrative-driven historical
@@ -101,6 +115,30 @@ LONGFORM_TOPICS = [
     "MONEY:The War of Jenkins' Ear",
     "MONEY:The Kettle War Between the Dutch and Holy Roman Empire",
     "MONEY:The Toledo War Between Ohio and Michigan",
+    # Long-form accidental inventions from other countries: machines, tools and
+    # everyday items that became world famous. Long videos use INVENTION: mode
+    # (15-18 scenes with Wikipedia facts about the invention and the inventor).
+    "INVENTION:Gunpowder:Chinese Alchemists",
+    "INVENTION:Cellophane:Jacques Brandenberger",
+    "INVENTION:Polyethylene:Reginald Gibson and Eric Fawcett",
+    "INVENTION:Smoke Detector:Walter Jaeger",
+    "INVENTION:Eraser:Edward Nairne",
+    "INVENTION:Sucralose:Shashikant Phadnis",
+    "INVENTION:Bakelite:Leo Baekeland",
+    "INVENTION:Prussian Blue:Johann Jacob Diesbach",
+    "INVENTION:Velcro:George de Mestral",
+    "INVENTION:Stainless Steel:Harry Brearley",
+    "INVENTION:X-Rays:Wilhelm Roentgen",
+    "INVENTION:Safety Glass:Edouard Benedictus",
+    "INVENTION:Mauve Dye:William Henry Perkin",
+    "INVENTION:Ballpoint Pen:Laszlo Biro",
+    "INVENTION:Paper Clip:Johan Vaaler",
+    "INVENTION:Matches:John Walker",
+    "INVENTION:Rubber Band:Stephen Perry",
+    "INVENTION:Toothbrush:William Addis",
+    "INVENTION:Penicillin:Alexander Fleming",
+    "LISTICLE:Accidental Inventions From Other Countries",
+    "LISTICLE:Machines and Tools That Were Invented by Accident",
 ]
 
 
@@ -205,7 +243,9 @@ def _brainstorm_new_topic(video_type, used_names):
         return None
     if video_type == "long":
         ask = ("a bizarre, little-known true historical WAR or conflict (in the style of The Great Emu War, "
-               "The Cod Wars, The Pig War) that makes a compelling story-driven video. Return ONLY the event name.")
+               "The Cod Wars, The Pig War), OR a famous machine, tool or everyday object that was invented by "
+               "accident in a country other than the USA. Return ONLY the event name, "
+               "OR: Object Name | Inventor Full Name")
     else:
         ask = ("a famous everyday object that was invented completely by accident, with a real, well-documented "
                "inventor. Return ONLY: Object Name | Inventor Full Name")
@@ -222,6 +262,10 @@ def _brainstorm_new_topic(video_type, used_names):
             if data.get("choices"):
                 text = data["choices"][0]["message"]["content"].strip().strip('"').split("\n")[0].strip()
                 if video_type == "long":
+                    if "|" in text:
+                        obj, inv = [x.strip() for x in text.split("|", 1)]
+                        if obj and inv:
+                            return f"INVENTION:{obj}:{inv}"
                     return f"MONEY:{text}" if text else None
                 if "|" in text:
                     obj, inv = [x.strip() for x in text.split("|", 1)]
