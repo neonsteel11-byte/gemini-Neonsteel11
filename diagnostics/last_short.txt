@@ -1,97 +1,75 @@
-[1/4] Generating script for 'LISTICLE:Accidental Discoveries That Made Billions' (short)...
-      Listicle mode: Accidental Discoveries That Made Billions
-      Calling Groq API for listicle (attempt 1/2)...
-      [OK] Listicle script generated: 5 entries
-      Title: 5 Accidental Inventions That Made You Rich
-      Visual seed: 667390
+[1/4] Generating script for 'LISTICLE:Toys and Games That Started as Mistakes' (short)...
+      Listicle mode: Toys and Games That Started as Mistakes
+      Calling Groq API for single-story short (attempt 1/2)...
+      [OK] Single-story script generated: Play-Doh (5 scenes)
+      Title: Play-Doh: From Wallpaper Cleaner to Kids' Favorite
+      Visual seed: 280469
       Scenes: 5
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_0.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_1.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_2.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_3.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_4.png
-      [OK] Infographic saved: output/LISTICLE_Accidental_Discoveries_That_Made_Billions_short_infographic.png
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 6 word timings captured
-      hook audio duration: 3.91s: Accidental discoveries that earned billions revealed
+      hook audio duration: 2.90s: Play‑Doh started as a cleaning mishap
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 11 word timings captured
-      scene 1 audio duration: 7.63s
+      Voice: Edge TTS, 20 word timings captured
+      scene 1 audio duration: 11.04s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 11 word timings captured
-      scene 2 audio duration: 8.14s
+      Voice: Edge TTS, 18 word timings captured
+      scene 2 audio duration: 8.40s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 10 word timings captured
-      scene 3 audio duration: 9.31s
+      Voice: Edge TTS, 22 word timings captured
+      scene 3 audio duration: 11.50s
       scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
-      scene 4 audio duration: 8.16s
+      Voice: Edge TTS, 20 word timings captured
+      scene 4 audio duration: 12.24s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 11 word timings captured
-      scene 5 audio duration: 8.76s
+      Voice: Edge TTS, 18 word timings captured
+      scene 5 audio duration: 8.81s
       scene 5: generating images...
-      [!] Cloudflare HTTP 400: {"errors":[{"message":"AiError: AiError: Input prompt contains NSFW content. (f04f787a-07e2-4baa-a341-af7b26283c75)","code":8007}],"success":false,"result":{},"
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2db00e-1bd3e95d490c6c66231a8c35;eae
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b2db00e-027caa452b42f6b1197dcbe3;d5f
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/image_4.png
-      Processing audio file generation...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 5 word timings captured
-      [OK] Added infographic recap scene.
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 9 word timings captured
+      Voice: Edge TTS, 8 word timings captured
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1404).
+      [!] WARNING: Short is about 59.9s, near or over the 60s limit
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 46.81s, 2.31s long)
-      [OK] Scene 8: captions hidden (starts at 49.12s, 3.05s long)
+      [OK] Scene 7: captions hidden (starts at 55.79s, 4.06s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 52.17s
-      [CHECK] Actual rendered file duration (ffprobe): 52.208333s
-[4/4] Done. Final video: output/LISTICLE_Accidental_Discoveries_That_Made_Billions_short.mp4
-      Platform-specific captions saved: output/LISTICLE_Accidental_Discoveries_That_Made_Billions_short_captions.txt
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_0.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_1.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_2.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_3.png
-      [OK] Real Pexels photo saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/infographic_portrait_4.png
-      [OK] Infographic saved: output/LISTICLE_Accidental_Discoveries_That_Made_Billions_short_infographic.png
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/thumbnail.png
-      [OK] Thumbnail text added: BILLION‑DOLLAR MISTAKES
-      [OK] Thumbnail generated: output/tmp_LISTICLE_Accidental_Discoveries_That_Made_Billions_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=qHCYlIspgqU
-      [OK] Thumbnail set for qHCYlIspgqU
-      [OK] First comment posted for qHCYlIspgqU
+      Expected final duration before render: 59.85s
+      [CHECK] Actual rendered file duration (ffprobe): 59.875000s
+[4/4] Done. Final video: output/LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short.mp4
+      Platform-specific captions saved: output/LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short_captions.txt
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/thumbnail.png
+      [OK] Thumbnail text added: PLAY‑DOH ORIGIN
+      [OK] Thumbnail generated: output/tmp_LISTICLE_Toys_and_Games_That_Started_as_Mistakes_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=kdC0BeXtPeE
+      [OK] Thumbnail set for kdC0BeXtPeE
+      [OK] First comment posted for kdC0BeXtPeE
       Logged to video_manifest.json for performance tracking.
