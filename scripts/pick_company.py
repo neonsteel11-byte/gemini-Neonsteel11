@@ -66,6 +66,18 @@ TOPICS = [
     "LISTICLE:Accidental Discoveries That Made Billions",
     "LISTICLE:Inventions Nobody Planned But Everyone Uses",
     "LISTICLE:Everyday Objects With Hidden Histories",
+    # Youth topics: apps, games, sneakers, snacks and school life, so the
+    # channel reaches viewers under 35 as well as the 45+ audience.
+    "LISTICLE:Video Games That Started as Total Accidents",
+    "LISTICLE:Apps You Use Every Day That Started as Side Projects",
+    "LISTICLE:Everyday Things That Were Invented by Teenagers",
+    "LISTICLE:Snacks and Drinks That Started as Accidents",
+    "LISTICLE:Sneakers That Became Worldwide Icons",
+    "LISTICLE:Slang Words With Strange Origin Stories",
+    "LISTICLE:Headphones and Music Tech With Wild Origins",
+    "LISTICLE:Toys and Games That Started as Mistakes",
+    "LISTICLE:Gadgets That Started as Total Failures",
+    "LISTICLE:Things in Your Backpack With Surprising Histories",
 ]
 
 # Long-form gets its OWN dedicated pool of unique, narrative-driven historical
