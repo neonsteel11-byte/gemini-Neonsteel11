@@ -20,7 +20,7 @@ from googleapiclient.errors import HttpError
 
 from scripts.youtube_upload import _get_credentials
 
-DRY_RUN = os.getenv("DRY_RUN", "1") == "1"
+DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
 LIMIT = int(os.getenv("CLEAR_LIMIT", "50"))
 
 # Only these status fields can be sent back. Read-only status fields
