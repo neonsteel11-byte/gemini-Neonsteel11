@@ -12,6 +12,7 @@ fewer videos than the limit.
 
 DRY_RUN=1 (the default) only lists what it would change.
 """
+import json
 import os
 import sys
 
@@ -22,6 +23,21 @@ from scripts.youtube_upload import _get_credentials
 
 DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
 LIMIT = int(os.getenv("CLEAR_LIMIT", "50"))
+STATE_PATH = "ai_labels_cleared.json"
+
+
+def _load_state():
+    try:
+        with open(STATE_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return set(data.get("cleared") or [])
+    except Exception:
+        return set()
+
+
+def _save_state(cleared):
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump({"cleared": sorted(cleared)}, f, indent=2)
 
 # Only these status fields can be sent back. Read-only status fields
 # (uploadStatus, failureReason, rejectionReason, madeForKids) make
@@ -56,11 +72,17 @@ def list_upload_ids(youtube):
 def main():
     youtube = build("youtube", "v3", credentials=_get_credentials())
     ids = list_upload_ids(youtube)
-    print(f"Found {len(ids)} videos on the channel. Limit this run: {LIMIT}. Dry run: {DRY_RUN}")
+    cleared = _load_state()
+    todo = [v for v in ids if v not in cleared]
+    print(f"Found {len(ids)} videos on the channel. Already cleared: {len(cleared)}. "
+          f"Left: {len(todo)}. Limit this run: {LIMIT}. Dry run: {DRY_RUN}")
+    if not todo:
+        print("Nothing left to clear.")
+        return
 
     done = 0
     failed = 0
-    for vid in ids:
+    for vid in todo:
         if done >= LIMIT:
             break
         try:
@@ -77,6 +99,9 @@ def main():
             out = youtube.videos().update(part="status", body={"id": vid, "status": status}).execute()
             flag = (out.get("status") or {}).get("containsSyntheticMedia")
             print(f"{vid}: AI flag {'off' if not flag else 'STILL ON'}")
+            if not flag:
+                cleared.add(vid)
+                _save_state(cleared)
             done += 1
         except HttpError as e:
             if "quotaExceeded" in str(e):
@@ -84,7 +109,8 @@ def main():
                 break
             failed += 1
             print(f"{vid}: FAILED: {e}", file=sys.stderr)
-    print(f"Done. {'Would update' if DRY_RUN else 'Updated'} {done} videos, {failed} failed.")
+    print(f"Done. {'Would update' if DRY_RUN else 'Updated'} {done} videos, {failed} failed. "
+          f"Total cleared: {len(cleared)} of {len(ids)}.")
     if done and failed == done:
         sys.exit(1)
 

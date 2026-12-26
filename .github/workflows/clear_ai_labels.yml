@@ -10,10 +10,16 @@ on:
       limit:
         description: "How many videos to update in this run (50 uses about 2,600 API units)"
         default: "50"
+  schedule:
+    # 09:00 UTC daily: after the quota reset, before the 12:00 UTC Short.
+    # The script does nothing once every video is cleared.
+    - cron: '0 9 * * *'
 
 jobs:
   clear:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +31,17 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          CLEAR_LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          CLEAR_LIMIT: ${{ inputs.limit || '50' }}
         run: python -u -m scripts.clear_ai_labels
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ai_labels_cleared.json
+          git diff --staged --quiet || git commit -m "Log cleared AI labels"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
