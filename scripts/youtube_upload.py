@@ -43,16 +43,23 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
             "title": title[:100],
             "description": description[:5000],
             "tags": tags,
-            "categoryId": "25",
+            # 27 = Education (our videos are history explainers, not news or politics)
+            "categoryId": "27",
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },
         "status": {
             "privacyStatus": privacy_status,
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
         }
     }
+    # YouTube requires the AI label only for realistic AI content: a real person
+    # saying or doing something they did not, altered footage of a real event or
+    # place, a realistic scene that did not happen, or AI music as the main focus.
+    # Our cartoon illustrations and narrator voice are not realistic, so the flag
+    # stays off. Set AI_DISCLOSE=1 only if a video uses realistic AI content.
+    if os.getenv("AI_DISCLOSE", "0") == "1":
+        body["status"]["containsSyntheticMedia"] = True
     media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None

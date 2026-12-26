@@ -497,9 +497,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if not body:
             body = f"A surprising true story: {company}."
         brand_line = "Accidental Genius -- the wild stories behind history's most brilliant mistakes."
-        # Honest AI note in plain words (YouTube asks for realistic AI to be disclosed).
-        ai_line = "Voice and cartoon images are made with AI tools. The script is written with AI help."
-        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\n{ai_line}\nSubscribe for a new accidental invention every day."
+        # No AI label line: YouTube requires the AI disclosure only for realistic AI
+        # content. Our cartoon images are not realistic, and using tools to help write
+        # a script is on YouTube's list of things that do not need disclosure.
+        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day."
         if chapters_text:
             description += f"\n\nChapters:\n{chapters_text}"
         description += f"\n\n{hashtags} #AccidentalGenius"
