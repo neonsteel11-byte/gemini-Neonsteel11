@@ -1,0 +1,30 @@
+name: Clear AI labels on old videos
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the videos, do not change them"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
+      limit:
+        description: "How many videos to update in this run (50 uses about 2,600 API units)"
+        default: "50"
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Clear the AI flag
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CLEAR_LIMIT: ${{ inputs.limit }}
+        run: python -u -m scripts.clear_ai_labels
