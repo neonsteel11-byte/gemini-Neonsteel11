@@ -4917,5 +4917,26 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "Teflon"
+  },
+  {
+    "video_id": "pfd3OcWG7To",
+    "company": "Gadgets That Started as Total Failures",
+    "video_type": "short",
+    "uploaded_at": "2026-12-26T17:40:50.865127+00:00",
+    "title_variants": [
+      "Dyson Bagless Vacuum: The Accidental Revolution",
+      "How a Failed Prototype Made Dyson Famous",
+      "The Cyclone Mistake That Created Dyson Vacuum"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle",
+    "subject": "Dyson bagless vacuum"
   }
 ]
