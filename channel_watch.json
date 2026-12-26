@@ -1,25 +1,43 @@
 {
-  "checked_at": "2026-12-25T16:03:21.389159+00:00",
+  "checked_at": "2026-12-26T15:23:31.288788+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
   "subscribers_text": "21 subscribers",
-  "total_views_text": "8,258 views",
+  "total_views_text": "8,345 views",
   "videos": [
+    {
+      "video_id": "Iwn1BC2qYLE",
+      "title": "Teflon\u2019s Accidental Birth Changed Everything",
+      "views": 10,
+      "published": "2026-12-25T23:44:44+00:00"
+    },
+    {
+      "video_id": "AAdA0sz1Kxw",
+      "title": "Post-it Notes: The Sticky Mistake That Changed Work",
+      "views": 2,
+      "published": "2026-12-25T21:20:58+00:00"
+    },
+    {
+      "video_id": "kdC0BeXtPeE",
+      "title": "Play-Doh: From Wallpaper Cleaner to Kids' Favorite",
+      "views": 1,
+      "published": "2026-12-25T18:44:59+00:00"
+    },
     {
       "video_id": "qHCYlIspgqU",
       "title": "5 Accidental Inventions That Made You Rich",
-      "views": 1,
+      "views": 2,
       "published": "2026-12-24T23:56:32+00:00"
     },
     {
       "video_id": "BVNLYhvm6O4",
       "title": "5 Small Inventions That Changed Everything",
-      "views": 61,
+      "views": 68,
       "published": "2026-12-24T21:18:54+00:00"
     },
     {
       "video_id": "BjAr_Hj35KE",
       "title": "5 accidental inventions you\u2019ll love using",
-      "views": 5,
+      "views": 10,
       "published": "2026-12-24T18:43:46+00:00"
     },
     {
@@ -42,8 +60,8 @@
     },
     {
       "video_id": "DzUVj5NZ6ME",
-      "title": "5 Everyday Things With Wild Origins You\u2019ll Be Shocked By",
-      "views": 5,
+      "title": "Ever Wondered Where Your Daily Essentials Really Come From?",
+      "views": 7,
       "published": "2026-12-23T16:24:16+00:00"
     },
     {
@@ -75,24 +93,6 @@
       "title": "You Walk Past Borders Every Day\u2014Meet the Stray Dog War",
       "views": 3,
       "published": "2026-12-23T10:20:24+00:00"
-    },
-    {
-      "video_id": "7xB7ZVWvSd0",
-      "title": "You Use Gore\u2011Tex Daily\u2014450,000 Hours of Testing",
-      "views": 7,
-      "published": "2026-12-23T09:22:50+00:00"
-    },
-    {
-      "video_id": "R4Ui25LMp1I",
-      "title": "This One Paper Towel Mistake Saved 2 Billion Dollars",
-      "views": 4,
-      "published": "2026-12-23T00:09:39+00:00"
-    },
-    {
-      "video_id": "cM7ydEXaitw",
-      "title": "You Use This Every Day and Never Knew This",
-      "views": 63,
-      "published": "2026-12-22T02:02:05+00:00"
     }
   ]
 }
