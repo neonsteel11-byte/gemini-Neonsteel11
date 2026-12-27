@@ -1,0 +1,160 @@
+"""Apply the growth-audit fixes to the Accidental Genius YouTube channel.
+
+What it does (all idempotent, safe to re-run):
+  1. Channel branding: rewrite the channel description and keywords.
+  2. Seven long-form videos: rewrite title + description per the audit table.
+
+Dry run by default (DRY_RUN=1). Set DRY_RUN=0 to write. Never touches
+thumbnails, banners, or playlists -- those need YouTube Studio.
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
+TOKEN_URI = "https://oauth2.googleapis.com/token"
+
+DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
+
+NEW_CHANNEL_DESCRIPTION = (
+    "Accidental Genius tells the true stories of history's most brilliant "
+    "mistakes -- the wars fought over honey, the inventions born from spills, "
+    "the accidents that changed the world. New history story every week. "
+    "#History #Inventions #DidYouKnow"
+)
+NEW_CHANNEL_KEYWORDS = (
+    '"history" "accidental inventions" "history documentary" "did you know" '
+    '"inventions" "funny history" "war history" "accidental genius"'
+)
+
+# (video_id, new_title, description_opening)
+VIDEO_REWRITES = [
+    ("vOw2lqQOkDg",
+     "The War of the Oranges: A 3-Day War That Redrew Europe",
+     "In 1801, two countries went to war over... oranges. Here's how a fruit "
+     "dispute redrew the map of Portugal."),
+    ("Sj-cRW8d46c",
+     "The Pig War: How One Pig Almost Started a US-Canada War",
+     "A single pig on a shared island nearly triggered a war between Britain "
+     "and the United States."),
+    ("lJsT3vuyJY8",
+     "The Cod War: When a Russian Warship Fired on British Fishermen",
+     "In 1904, a Russian fleet mistook British trawlers for Japanese torpedo "
+     "boats. It did not end well."),
+    ("nihW4vDCfJs",
+     "The Oyster Wars: Lawmen vs. Poachers Over 2 Million Oysters",
+     "For 50 years, armed poachers and lawmen fought over the Chesapeake's "
+     "oysters."),
+    ("cF074dM-elg",
+     "The Scotch War: Two Nations Fought Over a Tiny Island and a Bottle of Whisky",
+     "A bottle of Scotch, a tiny island, and a 300-year dispute between "
+     "Denmark and Canada."),
+    ("lzsuep7jUU4",
+     "The Rum Rebellion: Australia's First Coup Was About Booze",
+     "Australia's first and only military coup was sparked by a rum monopoly."),
+    ("oz7vO8tHI5U",
+     "The Honey War: A Border Dispute Fought Over Beehives",
+     "A pot of honey and a disputed border line led two US states to call up "
+     "their militias."),
+]
+
+BRAND_LINE = "Accidental Genius -- the true stories behind history's most brilliant mistakes."
+TAGS = ["accidental genius", "history", "inventions", "did you know", "history facts"]
+
+
+def _creds():
+    if not (YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN):
+        print("FATAL: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN must be set.",
+              file=sys.stderr)
+        sys.exit(1)
+    creds = Credentials(token=None, refresh_token=YT_REFRESH_TOKEN,
+                        token_uri=TOKEN_URI, client_id=YT_CLIENT_ID,
+                        client_secret=YT_CLIENT_SECRET, scopes=SCOPES)
+    creds.refresh(Request())
+    return creds
+
+
+def new_description(opening):
+    return (f"{opening}\n\n{BRAND_LINE}\n\n"
+            f"#History #Inventions #DidYouKnow #AccidentalGenius")
+
+
+def main():
+    youtube = build("youtube", "v3", credentials=_creds())
+
+    # --- 1. Channel branding ---
+    print("== Channel branding ==")
+    ch_resp = youtube.channels().list(part="id,brandingSettings", mine=True).execute()
+    items = ch_resp.get("items", [])
+    if not items:
+        print("FATAL: could not load own channel.", file=sys.stderr)
+        sys.exit(1)
+    channel = items[0]
+    channel_id = channel["id"]
+    bs = channel.get("brandingSettings", {})
+    ch_bs = bs.get("channel", {})
+    print(f"Channel id: {channel_id}")
+    print(f"Current description: {ch_bs.get('description', '')!r}")
+    print(f"Current keywords:    {ch_bs.get('keywords', '')!r}")
+    print(f"New description:     {NEW_CHANNEL_DESCRIPTION!r}")
+    print(f"New keywords:        {NEW_CHANNEL_KEYWORDS!r}")
+
+    if not DRY_RUN:
+        ch_bs["description"] = NEW_CHANNEL_DESCRIPTION
+        ch_bs["keywords"] = NEW_CHANNEL_KEYWORDS
+        bs["channel"] = ch_bs
+        youtube.channels().update(
+            part="brandingSettings",
+            body={"id": channel_id, "brandingSettings": bs},
+        ).execute()
+        print("  -> channel branding updated.")
+    else:
+        print("  [DRY RUN] channel branding NOT changed.")
+
+    # --- 2. Seven long-form videos ---
+    print("\n== Long-form title/description rewrites ==")
+    ids = [r[0] for r in VIDEO_REWRITES]
+    v_resp = youtube.videos().list(part="snippet", id=",".join(ids)).execute()
+    by_id = {v["id"]: v for v in v_resp.get("items", [])}
+    missing = [i for i in ids if i not in by_id]
+    if missing:
+        print(f"WARNING: not found on channel: {missing}", file=sys.stderr)
+
+    for vid, new_title, opening in VIDEO_REWRITES:
+        v = by_id.get(vid)
+        if not v:
+            print(f"  {vid}: SKIP (not found)")
+            continue
+        snip = v["snippet"]
+        desc = new_description(opening)
+        print(f"\n  {vid}")
+        print(f"    old title: {snip.get('title')!r}")
+        print(f"    new title: {new_title!r}")
+        print(f"    old desc : {snip.get('description', '')[:80]!r}")
+        print(f"    new desc : {desc[:80]!r}")
+
+        if not DRY_RUN:
+            snip["title"] = new_title[:100]
+            snip["description"] = desc[:5000]
+            # keep tags/category consistent with history positioning
+            snip["tags"] = TAGS
+            snip["categoryId"] = "27"
+            youtube.videos().update(
+                part="snippet", body={"id": vid, "snippet": snip}
+            ).execute()
+            print("    -> updated.")
+        else:
+            print("    [DRY RUN] NOT changed.")
+
+    print("\nDone.")
+
+
+if __name__ == "__main__":
+    main()
