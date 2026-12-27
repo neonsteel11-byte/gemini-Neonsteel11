@@ -5020,5 +5020,26 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "Penicillin"
+  },
+  {
+    "video_id": "V0wIxPuaIp0",
+    "company": "Things in Your Backpack With Surprising Histories",
+    "video_type": "short",
+    "uploaded_at": "2026-12-27T23:30:56.112823+00:00",
+    "title_variants": [
+      "Velcro\u2019s surprising origin will change how you fasten things",
+      "The burr mistake that created Velcro",
+      "How tiny hooks turned into a $1B industry"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "listicle",
+    "subject": "Velcro"
   }
 ]

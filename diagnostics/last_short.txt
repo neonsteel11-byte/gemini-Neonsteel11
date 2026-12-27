@@ -1,75 +1,74 @@
-[1/4] Generating script for 'LISTICLE:Inventions From Around the World That Changed Your Life' (short)...
-      Listicle mode: Inventions From Around the World That Changed Your Life
+[1/4] Generating script for 'LISTICLE:Things in Your Backpack With Surprising Histories' (short)...
+      Listicle mode: Things in Your Backpack With Surprising Histories
       Calling Groq API for single-story short (attempt 1/2)...
-      [OK] Single-story script generated: Penicillin (5 scenes)
-      Title: Accidental Mold Created Penicillin
-      Visual seed: 359025
+      [OK] Single-story script generated: Velcro (5 scenes)
+      Title: Velcro’s surprising origin will change how you fasten things
+      Visual seed: 363512
       Scenes: 5
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 6 word timings captured
-      hook audio duration: 3.34s: Penicillin emerged from a moldy surprise
+      hook audio duration: 2.76s: Velcro came from a burr accident
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 1 audio duration: 11.23s
+      Voice: Edge TTS, 19 word timings captured
+      scene 1 audio duration: 12.38s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 19 word timings captured
-      scene 2 audio duration: 10.87s
+      Voice: Edge TTS, 21 word timings captured
+      scene 2 audio duration: 9.19s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 19 word timings captured
-      scene 3 audio duration: 10.56s
+      Voice: Edge TTS, 21 word timings captured
+      scene 3 audio duration: 9.98s
       scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 20 word timings captured
-      scene 4 audio duration: 11.16s
+      scene 4 audio duration: 11.76s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 15 word timings captured
-      scene 5 audio duration: 10.34s
+      Voice: Edge TTS, 19 word timings captured
+      scene 5 audio duration: 9.43s
       scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 8 word timings captured
+      Voice: Edge TTS, 9 word timings captured
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1404).
-      [!] WARNING: Short is about 62.5s, near or over the 60s limit
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 58.40s, 4.06s long)
+      [OK] Scene 7: captions hidden (starts at 56.40s, 2.98s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 62.46s
-      [CHECK] Actual rendered file duration (ffprobe): 62.500000s
-[4/4] Done. Final video: output/LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short.mp4
-      Platform-specific captions saved: output/LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short_captions.txt
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/thumbnail.png
-      [OK] Thumbnail text added: LIFE‑SAVER
-      [OK] Thumbnail generated: output/tmp_LISTICLE_Inventions_From_Around_the_World_That_Changed_Your_Life_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=VKx1ydfAIBA
-      [OK] Thumbnail set for VKx1ydfAIBA
-      [OK] First comment posted for VKx1ydfAIBA
+      Expected final duration before render: 59.38s
+      [CHECK] Actual rendered file duration (ffprobe): 59.416667s
+[4/4] Done. Final video: output/LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short.mp4
+      Platform-specific captions saved: output/LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short_captions.txt
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/thumbnail.png
+      [OK] Thumbnail text added: VELCRO SURPRISE
+      [OK] Thumbnail generated: output/tmp_LISTICLE_Things_in_Your_Backpack_With_Surprising_Histories_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=V0wIxPuaIp0
+      [OK] Thumbnail set for V0wIxPuaIp0
+      [OK] First comment posted for V0wIxPuaIp0
       Logged to video_manifest.json for performance tracking.
