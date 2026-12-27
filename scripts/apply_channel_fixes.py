@@ -1,15 +1,17 @@
-"""Apply the viral-playbook fixes to the Accidental Genius YouTube channel.
+"""Apply the viral-playbook + all-ages-strategy fixes to the Accidental Genius channel.
 
 Automated (all idempotent, safe to re-run):
-  1. Channel branding: description + keywords.
-  2. Eight long-form/Short videos: title + description (playbook titles).
+  1. Channel branding: description + keywords (all-ages wording).
+  2. Eight long-form/Short videos: title + description (all-ages titles).
   3. Create themed playlists ("Silly Wars" populated; others created empty).
+  4. Delete age-coded "Funny Finance Roasts" playlist if present.
 
 Manual (YouTube Studio): banner, thumbnails, hooks in first 15s, end screens,
 pinned comments, deleting old clips.
 
 Dry run by default (DRY_RUN=1). Set DRY_RUN=0 to write.
-Env flags: CREATE_PLAYLISTS (default 1), UNLIST_FINANCE (default 0).
+Env flags: CREATE_PLAYLISTS (default 1), UNLIST_FINANCE (default 0),
+DELETE_FINANCE_PLAYLIST (default 1).
 """
 import json
 import os
@@ -28,51 +30,50 @@ TOKEN_URI = "https://oauth2.googleapis.com/token"
 DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
 CREATE_PLAYLISTS = os.getenv("CREATE_PLAYLISTS", "1").strip().lower() in ("1", "true", "yes")
 UNLIST_FINANCE = os.getenv("UNLIST_FINANCE", "0").strip().lower() in ("1", "true", "yes")
+DELETE_FINANCE_PLAYLIST = os.getenv("DELETE_FINANCE_PLAYLIST", "1").strip().lower() in ("1", "true", "yes")
 
+# All-ages strategy (companion to viral playbook): younger door, same depth.
 NEW_CHANNEL_DESCRIPTION = (
-    "Accidental Genius tells the true stories of history's most brilliant "
-    "mistakes -- the wars fought over honey, the inventions born from spills, "
-    "the accidents that changed the world. New history story every week. "
-    "#History #Inventions #DidYouKnow"
+    "The true stories of history's dumbest mistakes. New story every week."
 )
 NEW_CHANNEL_KEYWORDS = (
-    '"history" "accidental inventions" "history documentary" "did you know" '
-    '"inventions" "funny history" "war history" "accidental genius"'
+    '"history" "accidental inventions" "did you know" "funny history" '
+    '"weird history" "inventions"'
 )
 
 # (video_id, new_title, description_opening)  -- playbook titles
 VIDEO_REWRITES = [
     ("vOw2lqQOkDg",
-     "The War of the Oranges: A 3-Day War Fought Over Fruit",
+     "A 3-Day War Fought Over Oranges",
      "In 1801, two countries went to war over... oranges. Here's how a fruit "
      "dispute redrew the map of Portugal."),
     ("Sj-cRW8d46c",
-     "The Pig War: One Pig Almost Started a US-Canada War",
+     "One Pig Almost Started a US-Canada War",
      "In 1859, a pig ate a potato. That pig almost started a war between "
      "Britain and the United States. Here's how one farmer's garden nearly "
      "redrew the map of North America."),
     ("lJsT3vuyJY8",
-     "The Cod War: A Russian Warship Fired on British Fishermen",
+     "A Warship Fired on Fishing Boats by Mistake",
      "In 1904, a Russian warship opened fire on a fleet of British fishing "
      "boats. The fishermen were not the target. The Russians thought they were "
      "Japanese torpedo boats."),
     ("nihW4vDCfJs",
-     "The Oyster Wars: Armed Poachers vs. Lawmen Over 2 Million Oysters",
+     "Armed Poachers vs. Lawmen Over 2 Million Oysters",
      "For 50 years, armed poachers and lawmen fought over the Chesapeake's "
      "oysters."),
     ("cF074dM-elg",
-     "The Scotch War: Two Nations Fought Over a Bottle of Whisky",
+     "Two Countries Fought Over a Bottle of Whisky",
      "A bottle of Scotch, a tiny island, and a 300-year dispute between "
      "Denmark and Canada."),
     ("lzsuep7jUU4",
-     "The Rum Rebellion: Australia's Only Coup Was About Booze",
+     "Australia's Only Coup Was About Rum",
      "Australia's first and only military coup was sparked by a rum monopoly."),
     ("oz7vO8tHI5U",
-     "The Honey War: Two States Called Up Their Militias Over Beehives",
+     "Two States Called Up Their Militias Over Honey",
      "Two US states called up their militias over a pot of honey. Nobody fired "
      "a shot -- but the border they argued about is still wrong today."),
     ("Z7i8d8bPUEQ",
-     "The Stray Dog War: A Dog Started a Border Dispute",
+     "A Stray Dog Started a Border Dispute",
      "A dog started a border dispute between two countries."),
 ]
 
@@ -216,6 +217,23 @@ def main():
                             print(f"      failed: {e}", file=sys.stderr)
                     else:
                         print("      [DRY RUN] NOT added.")
+
+    # --- 3b. Delete age-coded finance playlist (all-ages strategy) ---
+    if DELETE_FINANCE_PLAYLIST:
+        print("\n== Delete age-coded finance playlist ==")
+        search = youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        for pl in search.get("items", []):
+            if pl["snippet"].get("title") == "Funny Finance Roasts":
+                pid = pl["id"]
+                print(f"  delete 'Funny Finance Roasts' ({pid})")
+                if not DRY_RUN:
+                    try:
+                        youtube.playlists().delete(id=pid).execute()
+                        print("    -> deleted")
+                    except Exception as e:
+                        print(f"    failed: {e}", file=sys.stderr)
+                else:
+                    print("    [DRY RUN] NOT deleted.")
 
     # --- 4. Optional unlist finance videos ---
     print("\n== Finance-era videos (unlist) ==")
