@@ -1,11 +1,15 @@
-"""Apply the growth-audit fixes to the Accidental Genius YouTube channel.
+"""Apply the viral-playbook fixes to the Accidental Genius YouTube channel.
 
-What it does (all idempotent, safe to re-run):
-  1. Channel branding: rewrite the channel description and keywords.
-  2. Seven long-form videos: rewrite title + description per the audit table.
+Automated (all idempotent, safe to re-run):
+  1. Channel branding: description + keywords.
+  2. Eight long-form/Short videos: title + description (playbook titles).
+  3. Create themed playlists ("Silly Wars" populated; others created empty).
 
-Dry run by default (DRY_RUN=1). Set DRY_RUN=0 to write. Never touches
-thumbnails, banners, or playlists -- those need YouTube Studio.
+Manual (YouTube Studio): banner, thumbnails, hooks in first 15s, end screens,
+pinned comments, deleting old clips.
+
+Dry run by default (DRY_RUN=1). Set DRY_RUN=0 to write.
+Env flags: CREATE_PLAYLISTS (default 1), UNLIST_FINANCE (default 0).
 """
 import json
 import os
@@ -22,6 +26,8 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
+CREATE_PLAYLISTS = os.getenv("CREATE_PLAYLISTS", "1").strip().lower() in ("1", "true", "yes")
+UNLIST_FINANCE = os.getenv("UNLIST_FINANCE", "0").strip().lower() in ("1", "true", "yes")
 
 NEW_CHANNEL_DESCRIPTION = (
     "Accidental Genius tells the true stories of history's most brilliant "
@@ -34,39 +40,55 @@ NEW_CHANNEL_KEYWORDS = (
     '"inventions" "funny history" "war history" "accidental genius"'
 )
 
-# (video_id, new_title, description_opening)
+# (video_id, new_title, description_opening)  -- playbook titles
 VIDEO_REWRITES = [
     ("vOw2lqQOkDg",
-     "The War of the Oranges: A 3-Day War That Redrew Europe",
+     "The War of the Oranges: A 3-Day War Fought Over Fruit",
      "In 1801, two countries went to war over... oranges. Here's how a fruit "
      "dispute redrew the map of Portugal."),
     ("Sj-cRW8d46c",
-     "The Pig War: How One Pig Almost Started a US-Canada War",
-     "A single pig on a shared island nearly triggered a war between Britain "
-     "and the United States."),
+     "The Pig War: One Pig Almost Started a US-Canada War",
+     "In 1859, a pig ate a potato. That pig almost started a war between "
+     "Britain and the United States. Here's how one farmer's garden nearly "
+     "redrew the map of North America."),
     ("lJsT3vuyJY8",
-     "The Cod War: When a Russian Warship Fired on British Fishermen",
-     "In 1904, a Russian fleet mistook British trawlers for Japanese torpedo "
-     "boats. It did not end well."),
+     "The Cod War: A Russian Warship Fired on British Fishermen",
+     "In 1904, a Russian warship opened fire on a fleet of British fishing "
+     "boats. The fishermen were not the target. The Russians thought they were "
+     "Japanese torpedo boats."),
     ("nihW4vDCfJs",
-     "The Oyster Wars: Lawmen vs. Poachers Over 2 Million Oysters",
+     "The Oyster Wars: Armed Poachers vs. Lawmen Over 2 Million Oysters",
      "For 50 years, armed poachers and lawmen fought over the Chesapeake's "
      "oysters."),
     ("cF074dM-elg",
-     "The Scotch War: Two Nations Fought Over a Tiny Island and a Bottle of Whisky",
+     "The Scotch War: Two Nations Fought Over a Bottle of Whisky",
      "A bottle of Scotch, a tiny island, and a 300-year dispute between "
      "Denmark and Canada."),
     ("lzsuep7jUU4",
-     "The Rum Rebellion: Australia's First Coup Was About Booze",
+     "The Rum Rebellion: Australia's Only Coup Was About Booze",
      "Australia's first and only military coup was sparked by a rum monopoly."),
     ("oz7vO8tHI5U",
-     "The Honey War: A Border Dispute Fought Over Beehives",
-     "A pot of honey and a disputed border line led two US states to call up "
-     "their militias."),
+     "The Honey War: Two States Called Up Their Militias Over Beehives",
+     "Two US states called up their militias over a pot of honey. Nobody fired "
+     "a shot -- but the border they argued about is still wrong today."),
+    ("Z7i8d8bPUEQ",
+     "The Stray Dog War: A Dog Started a Border Dispute",
+     "A dog started a border dispute between two countries."),
 ]
 
 BRAND_LINE = "Accidental Genius -- the true stories behind history's most brilliant mistakes."
 TAGS = ["accidental genius", "history", "inventions", "did you know", "history facts"]
+
+# 4 finance-era videos the playbook says to unlist.
+FINANCE_VIDEO_IDS = ["nUQcvYjirO8", "IHmSRnxmiJs", "sMyRMgdOEtA", "yns2wq_sLnw"]
+
+# Playlists to create (title -> description). Silly Wars gets populated.
+PLAYLISTS = {
+    "Silly Wars": "The wars fought over pigs, honey, oysters, rum, Scotch and oranges. Accidental Genius.",
+    "Accidental Inventions": "The accidents that became Teflon, Post-it, Velcro, penicillin, the microwave and more.",
+    "You Use This Every Day": "The everyday objects you use without knowing their accidental origin.",
+}
+SILLY_WARS_IDS = [r[0] for r in VIDEO_REWRITES]
 
 
 def _creds():
@@ -118,8 +140,8 @@ def main():
     else:
         print("  [DRY RUN] channel branding NOT changed.")
 
-    # --- 2. Seven long-form videos ---
-    print("\n== Long-form title/description rewrites ==")
+    # --- 2. Video rewrites ---
+    print("\n== Long-form/Short title+description rewrites ==")
     ids = [r[0] for r in VIDEO_REWRITES]
     v_resp = youtube.videos().list(part="snippet", id=",".join(ids)).execute()
     by_id = {v["id"]: v for v in v_resp.get("items", [])}
@@ -137,13 +159,10 @@ def main():
         print(f"\n  {vid}")
         print(f"    old title: {snip.get('title')!r}")
         print(f"    new title: {new_title!r}")
-        print(f"    old desc : {snip.get('description', '')[:80]!r}")
-        print(f"    new desc : {desc[:80]!r}")
 
         if not DRY_RUN:
             snip["title"] = new_title[:100]
             snip["description"] = desc[:5000]
-            # keep tags/category consistent with history positioning
             snip["tags"] = TAGS
             snip["categoryId"] = "27"
             youtube.videos().update(
@@ -152,6 +171,72 @@ def main():
             print("    -> updated.")
         else:
             print("    [DRY RUN] NOT changed.")
+
+    # --- 3. Playlists ---
+    if CREATE_PLAYLISTS:
+        print("\n== Playlists ==")
+        for title, desc in PLAYLISTS.items():
+            # check if exists
+            found = None
+            search = youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+            for pl in search.get("items", []):
+                if pl["snippet"].get("title") == title:
+                    found = pl["id"]
+                    break
+            if found:
+                print(f"  '{title}' already exists ({found})")
+                playlist_id = found
+            else:
+                print(f"  create '{title}'")
+                if not DRY_RUN:
+                    resp = youtube.playlists().insert(
+                        part="snippet,status",
+                        body={"snippet": {"title": title, "description": desc},
+                              "status": {"privacyStatus": "public"}},
+                    ).execute()
+                    playlist_id = resp["id"]
+                    print(f"    -> created {playlist_id}")
+                else:
+                    playlist_id = None
+                    print("    [DRY RUN] NOT created.")
+
+            # populate Silly Wars
+            if title == "Silly Wars" and playlist_id:
+                for vid in SILLY_WARS_IDS:
+                    print(f"    add {vid} to '{title}'")
+                    if not DRY_RUN:
+                        try:
+                            youtube.playlistItems().insert(
+                                part="snippet",
+                                body={"snippet": {"playlistId": playlist_id,
+                                                  "resourceId": {"kind": "youtube#video",
+                                                                 "videoId": vid}}},
+                            ).execute()
+                        except Exception as e:
+                            print(f"      failed: {e}", file=sys.stderr)
+                    else:
+                        print("      [DRY RUN] NOT added.")
+
+    # --- 4. Optional unlist finance videos ---
+    print("\n== Finance-era videos (unlist) ==")
+    print(f"UNLIST_FINANCE={UNLIST_FINANCE}")
+    for vid in FINANCE_VIDEO_IDS:
+        if UNLIST_FINANCE:
+            print(f"  unlist {vid}")
+            if not DRY_RUN:
+                try:
+                    v = youtube.videos().list(part="status", id=vid).execute().get("items", [])
+                    if v:
+                        st = v[0]["status"]
+                        st["privacyStatus"] = "unlisted"
+                        youtube.videos().update(part="status", body={"id": vid, "status": st}).execute()
+                        print("    -> unlisted")
+                except Exception as e:
+                    print(f"    failed: {e}", file=sys.stderr)
+            else:
+                print("    [DRY RUN] NOT unlisted.")
+        else:
+            print(f"  {vid}: skipped (UNLIST_FINANCE=0)")
 
     print("\nDone.")
 
