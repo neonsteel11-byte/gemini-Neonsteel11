@@ -1,13 +1,31 @@
 {
-  "checked_at": "2026-12-26T15:23:31.288788+00:00",
+  "checked_at": "2026-12-27T15:46:14.329580+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
   "subscribers_text": "21 subscribers",
-  "total_views_text": "8,345 views",
+  "total_views_text": "8,379 views",
   "videos": [
+    {
+      "video_id": "3xz6m5Z2qiQ",
+      "title": "You Use Gunpowder Every Day Without Knowing It",
+      "views": 14,
+      "published": "2026-12-26T23:19:06+00:00"
+    },
+    {
+      "video_id": "ULAMeHOMjT4",
+      "title": "Nike Air Force 1: The Sneaker That Accidentally Went Street",
+      "views": 46,
+      "published": "2026-12-26T20:05:22+00:00"
+    },
+    {
+      "video_id": "pfd3OcWG7To",
+      "title": "Dyson Bagless Vacuum: The Accidental Revolution",
+      "views": 12,
+      "published": "2026-12-26T17:41:11+00:00"
+    },
     {
       "video_id": "Iwn1BC2qYLE",
       "title": "Teflon\u2019s Accidental Birth Changed Everything",
-      "views": 10,
+      "views": 11,
       "published": "2026-12-25T23:44:44+00:00"
     },
     {
@@ -42,19 +60,19 @@
     },
     {
       "video_id": "vOw2lqQOkDg",
-      "title": "The 1801 War of the Oranges Changed Portugal Forever",
+      "title": "The War of the Oranges: A 3-Day War Fought Over Fruit",
       "views": 1,
       "published": "2026-12-24T05:03:55+00:00"
     },
     {
       "video_id": "s7d-3767Ja8",
-      "title": "5 Everyday Objects With Hidden Histories You\u2019ll Love",
+      "title": "What Secrets Do Your Daily Items Hold?",
       "views": 5,
       "published": "2026-12-23T23:59:45+00:00"
     },
     {
       "video_id": "IZ2AsNCzt7s",
-      "title": "5 Everyday Inventions You Didn't Plan To Use",
+      "title": "Ever Wonder Why These Accidental Inventions Exist?",
       "views": 18,
       "published": "2026-12-23T21:14:50+00:00"
     },
@@ -73,26 +91,8 @@
     {
       "video_id": "axGxpOcDQc4",
       "title": "You Use Velcro Every Day and Never Knew Its Burr Origin",
-      "views": 34,
+      "views": 36,
       "published": "2026-12-23T11:36:48+00:00"
-    },
-    {
-      "video_id": "be8b6pGbRZc",
-      "title": "You Use Super Glue Daily and Never Knew Its 1942 Origin",
-      "views": 98,
-      "published": "2026-12-23T11:25:42+00:00"
-    },
-    {
-      "video_id": "2axH3hT62Ic",
-      "title": "You Play with Super Soakers Daily\u2014Know Its Origin",
-      "views": 5,
-      "published": "2026-12-23T11:12:18+00:00"
-    },
-    {
-      "video_id": "Z7i8d8bPUEQ",
-      "title": "You Walk Past Borders Every Day\u2014Meet the Stray Dog War",
-      "views": 3,
-      "published": "2026-12-23T10:20:24+00:00"
     }
   ]
 }
