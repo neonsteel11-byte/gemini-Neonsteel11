@@ -15,7 +15,7 @@ from scripts.script_gen import generate_script
 from scripts.tts_gen import generate_voiceover
 from scripts.image_gen import generate_image
 from scripts.video_builder import build_video
-from scripts.all_ages_tags import merge_tags
+from scripts.tag_sets import classify, hashtags_for, tags_for
 from config import LONGFORM_SIZE, SHORTS_SIZE, OUTPUT_DIR
 
 MANIFEST_PATH = "video_manifest.json"
@@ -443,7 +443,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     title = script['title_variants'][0]
     if video_type == "short" and "#shorts" not in title.lower():
         title = title + " #shorts #accidentalgenius"
-    tiktok_caption = f"{title} | Accidental Genius\n" + " ".join(hashtags_list[:5]) + " #fyp #foryou #AccidentalGenius"
+    tiktok_caption = f"{title} | Accidental Genius\n" + " ".join(hashtags_list[:5]) + " #AccidentalGenius"
     instagram_caption = f"{title} | Accidental Genius\n.\n.\n.\n" + " ".join(hashtags_list[:3]) + " #reels #AccidentalGenius"
     facebook_caption = f"{title} | Accidental Genius"
     caption_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}_captions.txt")
@@ -493,7 +493,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
 
     if upload:
         from scripts.youtube_upload import upload_video
-        hashtags = " ".join(script.get("hashtags", []))
+        # 3 hashtags for the video type (tags_hashtags.md). No #fyp/#foryou.
+        hashtags = hashtags_for(classify(script["title_variants"][0]))
         body = script.get("description", "").strip()
         if not body:
             body = f"A surprising true story: {company}."
@@ -504,14 +505,15 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day."
         if chapters_text:
             description += f"\n\nChapters:\n{chapters_text}"
-        description += f"\n\n{hashtags} #AccidentalGenius"
+        if hashtags:
+            description += f"\n\n{hashtags}"
         if video_type == "short":
             first_comment = "Which fact surprised you the most? Tell me below. Subscribe for a new accidental invention every day."
         else:
             first_comment = "What was your favorite part of this story? Let me know below."
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
-            tags=merge_tags(script.get("seo_tags", []) + [company]),
+            tags=tags_for(script["title_variants"][0]),
             is_short=(video_type == "short"),
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,

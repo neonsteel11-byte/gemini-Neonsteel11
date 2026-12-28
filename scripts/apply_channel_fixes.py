@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
-from scripts.all_ages_tags import ALL_AGES_TAGS, CHANNEL_KEYWORDS
+from scripts.tag_sets import CHANNEL_KEYWORDS, tags_for
 
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -77,7 +77,6 @@ VIDEO_REWRITES = [
 ]
 
 BRAND_LINE = "Accidental Genius -- the true stories behind history's most brilliant mistakes."
-TAGS = list(ALL_AGES_TAGS)
 
 # 4 finance-era videos the playbook says to unlist.
 FINANCE_VIDEO_IDS = ["nUQcvYjirO8", "IHmSRnxmiJs", "sMyRMgdOEtA", "yns2wq_sLnw"]
@@ -163,7 +162,7 @@ def main():
         if not DRY_RUN:
             snip["title"] = new_title[:100]
             snip["description"] = desc[:5000]
-            snip["tags"] = TAGS
+            snip["tags"] = tags_for(new_title)
             snip["categoryId"] = "27"
             youtube.videos().update(
                 part="snippet", body={"id": vid, "snippet": snip}
