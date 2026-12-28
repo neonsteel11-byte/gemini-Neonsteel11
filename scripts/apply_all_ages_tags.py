@@ -176,6 +176,24 @@ def main():
                         print("YouTube API quota reached -- stop here and run again tomorrow.")
                         quota_hit = True
                         break
+                    print(f"    old tags were: {old_tags}", file=sys.stderr)
+                    if "invalidTags" in str(e):
+                        # Old tags may hold something YouTube now refuses. Try with
+                        # only the all-ages tags, so the video still gets them.
+                        try:
+                            fresh = merge_tags([])
+                            snip["tags"] = fresh
+                            youtube.videos().update(
+                                part="snippet", body={"id": vid, "snippet": snip}
+                            ).execute()
+                            done.add(vid)
+                            _save_state(done)
+                            updated += 1
+                            print("    -> updated (old tags replaced).")
+                            scanned += 1
+                            continue
+                        except HttpError as e2:
+                            print(f"    retry with all-ages tags only FAILED: {e2}", file=sys.stderr)
                     failed += 1
                     print(f"    FAILED: {e}", file=sys.stderr)
             else:
