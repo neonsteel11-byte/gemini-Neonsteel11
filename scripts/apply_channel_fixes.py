@@ -20,6 +20,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
+from scripts.all_ages_tags import ALL_AGES_TAGS, CHANNEL_KEYWORDS
+
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
@@ -36,10 +38,7 @@ DELETE_FINANCE_PLAYLIST = os.getenv("DELETE_FINANCE_PLAYLIST", "1").strip().lowe
 NEW_CHANNEL_DESCRIPTION = (
     "The true stories of history's dumbest mistakes. New story every week."
 )
-NEW_CHANNEL_KEYWORDS = (
-    '"history" "accidental inventions" "did you know" "funny history" '
-    '"weird history" "inventions"'
-)
+NEW_CHANNEL_KEYWORDS = CHANNEL_KEYWORDS
 
 # (video_id, new_title, description_opening)  -- playbook titles
 VIDEO_REWRITES = [
@@ -78,7 +77,7 @@ VIDEO_REWRITES = [
 ]
 
 BRAND_LINE = "Accidental Genius -- the true stories behind history's most brilliant mistakes."
-TAGS = ["accidental genius", "history", "inventions", "did you know", "history facts"]
+TAGS = list(ALL_AGES_TAGS)
 
 # 4 finance-era videos the playbook says to unlist.
 FINANCE_VIDEO_IDS = ["nUQcvYjirO8", "IHmSRnxmiJs", "sMyRMgdOEtA", "yns2wq_sLnw"]

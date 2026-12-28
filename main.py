@@ -15,6 +15,7 @@ from scripts.script_gen import generate_script
 from scripts.tts_gen import generate_voiceover
 from scripts.image_gen import generate_image
 from scripts.video_builder import build_video
+from scripts.all_ages_tags import merge_tags
 from config import LONGFORM_SIZE, SHORTS_SIZE, OUTPUT_DIR
 
 MANIFEST_PATH = "video_manifest.json"
@@ -510,7 +511,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             first_comment = "What was your favorite part of this story? Let me know below."
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
-            tags=script.get("seo_tags", []) + [company, "accidental invention", "invention history", "history facts"],
+            tags=merge_tags(script.get("seo_tags", []) + [company]),
             is_short=(video_type == "short"),
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,
