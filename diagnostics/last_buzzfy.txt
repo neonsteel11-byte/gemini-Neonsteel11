@@ -1,0 +1,16 @@
+      Buzzfy loop for Accidental Genius Shorts (dry run: True)
+      Next variant: parent FImYds4jDUE 'The Mistake That Turned Into Slinky' -> generation 1
+      Topic arg: INVENTION:Slinky:Richard James
+      Sticker: "How did that become a slinky?"
+      [dry run] Would render and upload this Short now. No upload made.
+      ---- Buzzfy report ----
+      Parents in pool: 56 | Variants: 0
+      FImYds4jDUE |   841 views | pace 52.17/7d | next g1 | The Mistake That Turned Into Slinky
+      mBPv5QVLgrc |   636 views | pace 49.59/7d | next g1 | The Mistake That Turned Into Super Glue
+      VSGwD8xq6OY |   347 views | pace 30.83/7d | next g1 | The Mistake That Turned Into Chewing Gum
+      T_t3kHqYpyQ |   271 views | pace 69.3/7d | next g1 | You Use This Every Day and Never Knew This
+      D2Y4ebPUbC8 |   261 views | pace 18.12/7d | next g1 | You Use This Every Day And Never Knew Its Origin
+      Ng-bpipYiEw |   244 views | pace 10.3/7d | next g1 | The Zipper's Shocking Origin
+      Oc6u6GfNRfA |   235 views | pace 31.78/7d | next g1 | The Mistake That Turned Into Potato Chips
+      PExmHk7zDuk |   213 views | pace 13.1/7d | next g1 | You Use This Every Day and Never Knew Its Prison O
+      Dry run: no state saved, nothing uploaded.
