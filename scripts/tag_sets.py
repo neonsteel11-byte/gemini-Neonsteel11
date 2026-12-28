@@ -25,6 +25,7 @@ HASHTAGS = {
     "silly_wars": "#history #sillywars #didyouknow",
     "everyday": "#inventions #didyouknow #history",
     "inventions": "#inventions #didyouknow #history",
+    "history": "#history #weirdhistory #didyouknow",
     "finance": "",
 }
 
@@ -72,6 +73,12 @@ INVENTIONS_TAGS = [
     "science history", "history facts",
 ]
 
+# ---- Other history stories (no invention link in the title) ----
+HISTORY_TAGS = [
+    "weird history", "history documentary", "funny history", "history facts",
+    "did you know", "story time", "accidental genius",
+]
+
 # ---- Older finance-era videos ----
 FINANCE_TAGS = [
     "tech history", "business history", "stock market history",
@@ -88,18 +95,19 @@ _FINANCE_RE = re.compile(
     r"\b(stock|stocks|invest|investing|investment|investor|money|finance|financial|"
     r"microsoft|google|amazon|apple|bitcoin|crypto|dividend|bankrupt|bankruptcy|ipo|"
     r"ceo|revenue|profit|market cap|wall street|billionaire|business|company|companies|"
-    r"tesla|nvidia|spice route|economy|economic)\b"
+    r"tesla|nvidia|spice route|economy|economic|banks?|depression|tech showdown)\b"
 )
 _EVERYDAY_RE = re.compile(
-    r"\byou (use|cook|touch|wear|eat|drink|hold|see)\b|\b(daily|every day|everyday)\b"
+    r"\byou (use|cook|touch|wear|eat|drink|hold|see|carry|brew|play|drive|walk|consume)\b"
+    r"|\b(daily|every day|everyday)\b"
 )
 _INVENTION_RE = re.compile(
     r"\b(invention|inventions|invented|inventor|accidental|accidentally|mistake|origin|originally|"
     r"born|created|discovered|discovery|first)\b"
 )
 _OBJECT_RE = re.compile(
-    r"\byou (?:use|cook with|touch|wear|eat|drink|hold|see) (?:this |the )?(.+?)"
-    r"(?: every day| daily| and | without | never | to |\b for \b|$)"
+    r"\byou (?:use|cook with|touch|wear|eat|drink|hold|see|carry|brew with|play with|drive|walk past|consume) "
+    r"(?:this |the )?(.+?)(?: every day| everyday| daily| and | without | never | to |\b for \b|$)"
 )
 
 
@@ -119,7 +127,7 @@ def classify(title):
             return "everyday"
     if _INVENTION_RE.search(t):
         return "inventions"
-    return "inventions"
+    return "history"
 
 
 def _everyday_object(t):
@@ -151,6 +159,8 @@ def tags_for(title, kind=None):
         return list(EVERYDAY_REST)
     if kind == "finance":
         return list(FINANCE_TAGS)
+    if kind == "history":
+        return list(HISTORY_TAGS)
     return list(INVENTIONS_TAGS)
 
 
