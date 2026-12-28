@@ -5041,5 +5041,28 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "Velcro"
+  },
+  {
+    "video_id": "sa-2sDFqmTo",
+    "company": "Slinky",
+    "video_type": "short",
+    "uploaded_at": "2026-12-28T18:19:11.541121+00:00",
+    "title_variants": [
+      "You Use Slinky Every Day Without Knowing Its History",
+      "The Accidental Birth of the Slinky Toy",
+      "How a Naval Engineer\u2019s Mistake Created the Slinky"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history",
+    "variant_of": "FImYds4jDUE",
+    "buzzfy_generation": 1,
+    "sticker": "\"How did a mistake become a slinky?\""
   }
 ]
