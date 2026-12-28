@@ -102,8 +102,8 @@ _EVERYDAY_RE = re.compile(
     r"|\b(daily|every day|everyday)\b"
 )
 _INVENTION_RE = re.compile(
-    r"\b(invention|inventions|invented|inventor|accidental|accidentally|mistake|origin|originally|"
-    r"born|created|discovered|discovery|first)\b"
+    r"\b(inventions?|invented|inventing|inventor|accidental|accidentally|mistakes?|origins?|originally|"
+    r"born|creat(e|ed|ion|ions)|discover(y|ed|ies)|first|game.changers?|changed|gadgets?)\b"
 )
 _OBJECT_RE = re.compile(
     r"\byou (?:use|cook with|touch|wear|eat|drink|hold|see|carry|brew with|play with|drive|walk past|consume) "
