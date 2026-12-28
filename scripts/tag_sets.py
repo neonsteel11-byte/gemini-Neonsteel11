@@ -134,7 +134,8 @@ def _everyday_object(t):
     m = _OBJECT_RE.search(t)
     if m:
         obj = m.group(1).strip(" .,'\"")
-        if obj not in ("this", "every day", "daily", "this every day"):
+        bad = obj in ("this", "every day", "daily", "this every day") or obj.startswith(("in ", "every "))
+        if obj and not bad:
             return obj
     head = re.split(r"'s|’s|:", t, 1)[0].strip()
     return head if 0 < len(head) <= 30 else ""
