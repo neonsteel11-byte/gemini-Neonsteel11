@@ -59,6 +59,19 @@ def list_upload_ids(youtube):
     return ids
 
 
+def clean_old_tags(tags):
+    """YouTube rejects a write if any tag has '<', '>', a comma or a control
+    character. Older uploads can still hold such tags. Split on commas, strip
+    and drop the bad parts so the video can be saved."""
+    out = []
+    for tag in tags or []:
+        for part in str(tag).replace("<", " ").replace(">", " ").split(","):
+            part = " ".join(part.split())
+            if part and all(ch.isprintable() for ch in part):
+                out.append(part)
+    return out
+
+
 def update_channel_keywords(youtube):
     print("== Channel keywords ==")
     ch = youtube.channels().list(part="id,brandingSettings", mine=True).execute()
@@ -132,9 +145,13 @@ def main():
                 scanned += 1
                 continue
             snip = v.get("snippet", {})
-            old_tags = snip.get("tags", []) or []
+            raw_tags = snip.get("tags", []) or []
+            old_tags = clean_old_tags(raw_tags)
+            bad = [t for t in raw_tags if str(t) not in old_tags]
+            if bad:
+                print(f"\n  {vid}: drop bad old tags: {bad}")
             new_tags = merge_tags(old_tags)
-            if len(new_tags) == len(old_tags) and all(t in old_tags for t in new_tags):
+            if not bad and len(new_tags) == len(old_tags) and all(t in old_tags for t in new_tags):
                 if not DRY_RUN:
                     done.add(vid)
                     _save_state(done)
