@@ -89,6 +89,46 @@ def _render_caption_overlay(text, size, out_path):
     return out_path
 
 
+def _render_sticker_overlay(text, size, out_path):
+    """Draw a viewer-comment bubble at the top of the frame (the Buzzfy-style
+    "reply sticker"). Returns None if there is no text."""
+    text = " ".join(str(text or "").split())
+    if not text:
+        return None
+    width, height = size
+    is_vertical = height > width
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font_size = int(width * 0.040) if is_vertical else int(height * 0.048)
+    min_size = max(14, int(font_size * 0.6))
+    max_text_width = int(width * (0.70 if is_vertical else 0.52))
+    while True:
+        font = _load_font(font_size)
+        lines = _wrap_text(draw, text, font, max_text_width)
+        if len(lines) <= 3 or font_size <= min_size:
+            break
+        font_size -= 2
+    lines = lines[:3]
+    line_h = int(font_size * 1.18)
+    pad_x = int(font_size * 0.9)
+    pad_y = int(font_size * 0.65)
+    text_w = max(draw.textbbox((0, 0), line, font=font)[2] for line in lines)
+    box_w = min(width - 40, text_w + 2 * pad_x)
+    box_h = line_h * len(lines) + 2 * pad_y
+    x0 = (width - box_w) // 2
+    y0 = int(height * (0.075 if is_vertical else 0.05))
+    radius = int(font_size * 0.9)
+    draw.rounded_rectangle((x0, y0, x0 + box_w, y0 + box_h), radius=radius,
+                           fill=(255, 255, 255, 240), outline=(255, 150, 30, 255), width=4)
+    y = y0 + pad_y
+    for line in lines:
+        w = draw.textbbox((0, 0), line, font=font)[2]
+        draw.text(((width - w) // 2, y), line, font=font, fill=(24, 24, 34, 255))
+        y += line_h
+    img.save(out_path, "PNG")
+    return {"top": y0, "bottom": y0 + box_h, "lines": lines}
+
+
 def add_captions_to_clip(clip, words, video_width, video_height, overlay_dir=None, key="", hide=False):
     """Overlay timed caption chunks on top of a scene clip. Set hide=True for
     scenes that already show their own text (infographic recap, end screen)."""
@@ -242,6 +282,19 @@ def build_video(scene_data, size, output_path, tmp_dir):
             print(f"      [OK] Scene {idx+1}: captions hidden (starts at {elapsed:.2f}s, {dur:.2f}s long)")
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
                                     hide=hide)
+        sticker = scene.get("sticker")
+        if sticker:
+            try:
+                sticker_path = os.path.join(tmp_dir, f"sticker_{idx}.png")
+                if _render_sticker_overlay(sticker, size, sticker_path):
+                    st = (ImageClip(sticker_path, transparent=True)
+                          .set_start(0.25)
+                          .set_duration(max(0.3, clip.duration - 0.25))
+                          .set_position(("center", "center")))
+                    clip = CompositeVideoClip([clip, st]).set_duration(clip.duration)
+                    print(f"      [OK] Comment sticker drawn on scene {idx+1}")
+            except Exception as e:
+                print(f"      [!] Comment sticker failed (non-fatal): {e}", file=sys.stderr)
         clips.append(clip)
         elapsed += dur
 

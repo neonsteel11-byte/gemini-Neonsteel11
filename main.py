@@ -139,6 +139,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     os.makedirs(tmp_dir, exist_ok=True)
     size = SHORTS_SIZE if video_type == "short" else LONGFORM_SIZE
 
+    # Buzzfy variant mode: a re-edited Short of an earlier winner. scripts/buzzfy.py sets these.
+    variant_of = (os.getenv("BUZZFY_VARIANT_OF") or "").strip()
+    sticker_text = (os.getenv("BUZZFY_STICKER") or "").strip()
+
     print(f"[1/4] Generating script for '{company}' ({video_type})...")
     
     from scripts.fetch_news import fetch_recent_headlines
@@ -161,7 +165,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         topic = company.split(":", 1)[1]
         print(f"      Listicle mode: {topic}")
         from scripts.script_gen import generate_listicle_script
-        script = generate_listicle_script(topic, video_type)
+        script = generate_listicle_script(topic, video_type, force_subject=os.getenv("BUZZFY_FORCE_SUBJECT") or None)
         company = topic
         
     elif company.startswith("WIDE:"):
@@ -333,6 +337,13 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             })
             # Hook plays first, then entry 1 (same image, opposite camera move).
             scene_data[-2], scene_data[-1] = scene_data[-1], scene_data[-2]
+
+    # Buzzfy comment sticker ("reply sticker"): show the viewer comment at the
+    # top of the opening hook scene and the first story scene.
+    if variant_of and sticker_text:
+        for _sd in scene_data[:2]:
+            _sd["sticker"] = sticker_text
+        print(f"      [Buzzfy] Variant of {variant_of} (generation {os.getenv('BUZZFY_GENERATION', '1')}); sticker: {sticker_text}")
 
     recap_scene = None
     if infographic_recap_path and os.path.exists(infographic_recap_path):
@@ -511,6 +522,9 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             first_comment = "Which fact surprised you the most? Tell me below. Subscribe for a new accidental invention every day."
         else:
             first_comment = "What was your favorite part of this story? Let me know below."
+        if variant_of and sticker_text:
+            # The pinned comment repeats the sticker, so viewers can reply to it.
+            first_comment = sticker_text
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
             tags=tags_for(script["title_variants"][0]),
@@ -537,6 +551,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         # picked again by a later Short.
         if script.get("subject"):
             manifest_entry["subject"] = script["subject"]
+        if variant_of:
+            manifest_entry["variant_of"] = variant_of
+            manifest_entry["buzzfy_generation"] = int(os.getenv("BUZZFY_GENERATION", "1") or 1)
+            manifest_entry["sticker"] = sticker_text
         manifest.append(manifest_entry)
         _save_manifest(manifest)
         print(f"      Logged to {MANIFEST_PATH} for performance tracking.")

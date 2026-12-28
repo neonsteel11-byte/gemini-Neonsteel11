@@ -436,18 +436,28 @@ def generate_comparison_script(a, b, video_type="short", **kwargs):
 SINGLE_STORY_SCENES = 5
 
 
-def _generate_short_story_script(topic):
+def _generate_short_story_script(topic, force_subject=None):
     """Shorts explain ONE real, famous example that fits the topic -- not a
     numbered list of five. The model picks the example and tells its full
-    story in 5 scenes (what it is, the accident, how it works, use today)."""
+    story in 5 scenes (what it is, the accident, how it works, use today).
+
+    force_subject: explain this exact example again (used by the Buzzfy
+    variant loop to make a fresh version of a Short that already worked)."""
     num_scenes = SINGLE_STORY_SCENES
+    force = str(force_subject or "").strip()
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     past_subjects = _existing_subjects()
     avoid_subjects = "; ".join(past_subjects[-60:]) or "none yet"
-    prompt = f"""Pick ONE real, famous example that fits this topic: {topic}.
-Do not write a list and do not mention other examples. Explain ONLY that one item in full: what it is, who made it and when, the accident or surprise behind it, how it works, and how people use it today.
+    pick_line = (f"Pick ONE real, famous example that fits this topic: {topic}.\n"
+                 f"You MUST explain this exact example: {force}. Do not pick a different one.\n"
+                 if force else
+                 f"Pick ONE real, famous example that fits this topic: {topic}.\n")
+    fresh_line = ("This is a fresh re-edit of an earlier video about the same example: "
+                  "use a new opening line and new wording, keep the same real example.\n"
+                  if force else "")
+    prompt = f"""{pick_line}Do not write a list and do not mention other examples. Explain ONLY that one item in full: what it is, who made it and when, the accident or surprise behind it, how it works, and how people use it today.
 Recently explained examples (never pick these again, or a very close one): {avoid_subjects}
-Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
+{fresh_line}Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
 Structure: 1) In the very first sentence, name the ONE item and say plainly what it is, who made it and when 2) How it was made by accident: who, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) One plain factual closing sentence about why it matters.
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
 Accuracy rule: use ONLY real dates, names and numbers. If you are not sure of a detail, leave it out. Never invent a year or a number.
@@ -488,9 +498,9 @@ Include exactly {num_scenes} scenes. Every scene MUST include narration, image_p
             resp_data = resp.json()
             if "choices" in resp_data and len(resp_data["choices"]) > 0:
                 data = json.loads(resp_data["choices"][0]["message"]["content"])
-                subject = str(data.get("subject") or "").strip() or topic
+                subject = force or str(data.get("subject") or "").strip() or topic
                 already = {_norm_title(x) for x in past_subjects}
-                if subject and _norm_title(subject) in already and attempt == 0:
+                if not force and subject and _norm_title(subject) in already and attempt == 0:
                     print(f"      [!] Already explained example '{subject}' - asking for a new one")
                     continue
                 data["subject"] = subject
@@ -564,12 +574,12 @@ Include exactly {num_scenes} scenes. Every scene MUST include narration, image_p
     return result
 
 
-def generate_listicle_script(topic, video_type="short"):
+def generate_listicle_script(topic, video_type="short", force_subject=None):
     """Generates a numbered listicle script for long videos: each entry becomes
     one scene (a real name, their key contribution, a portrait-style image).
     Shorts do not show a list -- they explain ONE real example from the topic."""
     if video_type != "long":
-        return _generate_short_story_script(topic)
+        return _generate_short_story_script(topic, force_subject=force_subject)
     num_entries = 8
 
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
