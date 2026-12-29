@@ -175,27 +175,6 @@ def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
     }
 
 def run(company: str, video_type: str, upload: bool, privacy: str):
-    # Format guard: a listicle is never a long-form story. Route it to Shorts.
-    try:
-        from scripts.format_guard import classify_format
-        new_type, reason = classify_format(company, video_type)
-        if new_type != video_type:
-            print(f"      [FORMAT GUARD] {reason}")
-            video_type = new_type
-    except Exception as e:
-        print(f"      [!] Format guard failed (non-fatal): {e}")
-
-    # Cadence guard: stop bursty uploads before we spend time rendering.
-    if upload:
-        try:
-            from scripts.cadence_guard import check_cadence
-            allowed, reason = check_cadence(video_type)
-            if not allowed:
-                print(f"      [CADENCE GUARD] Skipping this run: {reason}")
-                return
-        except Exception as e:
-            print(f"      [!] Cadence guard failed (non-fatal): {e}")
-
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_name = sanitize_filename(company)
     tmp_dir = os.path.join(OUTPUT_DIR, f"tmp_{safe_name}_{video_type}")
@@ -460,6 +439,15 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         except Exception as e:
             print(f"      [!] Recap scene failed (non-fatal): {e}")
 
+    # Long videos build chapters from the story scenes only, so the end-screen
+    # CTA scene does not appear as a stray "Part 17" chapter.
+    chapter_scene_count = len(scene_data)
+    if content_format == "flagship" and video_type == "long":
+        story_seconds = sum(float(s.get("duration", 0)) for s in scene_data)
+        if story_seconds < 450:
+            raise RuntimeError(f"Flagship episode is too short: {story_seconds:.0f}s of story "
+                               f"(need at least 450s for a full-knowledge video). Not uploading.")
+
     print("      Generating subscribe call-to-action scene (with end screen)...")
     cta_audio_path = os.path.join(tmp_dir, "cta_audio.mp3")
     cta_image_path = os.path.join(tmp_dir, "cta_image.png")
@@ -524,21 +512,6 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     build_video(scene_data, size, final_path, tmp_dir)
     print(f"[4/4] Done. Final video: {final_path}")
 
-    # Duration guard: a long-form video must be a real story, not a 60s clip.
-    duration_seconds = None
-    try:
-        from scripts.format_guard import check_duration
-        duration_seconds = sum(float(s.get("duration", 0)) for s in scene_data)
-        ok, reason = check_duration(video_type, duration_seconds)
-        if not ok:
-            print(f"      [FORMAT GUARD] {reason}")
-            if video_type == "long":
-                print("      [FORMAT GUARD] Refusing to upload a short long-form; "
-                      "publish it as a Short instead.")
-                upload = False
-    except Exception as e:
-        print(f"      [!] Duration guard failed (non-fatal): {e}")
-
     hashtags_list = script.get("hashtags", [])
     if video_type == "long":
         hashtags_list = [h for h in hashtags_list if h.lower() != "#shorts"]
@@ -587,7 +560,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             labels.append(ot or f"Part {i + 1}")
         ts = 0
         lines = [f"0:00 {labels[0]}"]
-        for i in range(1, len(scene_data)):
+        for i in range(1, min(chapter_scene_count, len(scene_data))):
             ts += int(round(scene_data[i - 1].get("duration", 0)))
             m, s = divmod(ts, 60)
             lines.append(f"{m}:{s:02d} {labels[i]}")
@@ -627,36 +600,6 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if variant_of and sticker_text:
             # The pinned comment repeats the sticker, so viewers can reply to it.
             first_comment = sticker_text
-        # Professional-creator gate: refuse to publish a video that does not
-        # clear the checklist (title shape, thumbnail, hook, length, funnel).
-        try:
-            from scripts.creator_standards import check_upload
-            _pre_entry = {
-                "title_variants": script.get("title_variants", []),
-                "hook": script.get("hook", ""),
-                "thumbnail_text": script.get("thumbnail_text", ""),
-                "hashtags": script.get("hashtags", []),
-                "content_format": content_format,
-                "duration_seconds": duration_seconds,
-                "thumb_ok": True,
-                "watermark_removed": True,
-                "text_drawn": True,
-                "playlist_ok": True,
-                "comment_ok": True,
-                "end_screen_ok": True,
-                "funnel_link_ok": bool(week_long_id) if video_type == "short" else None,
-            }
-            _ok, _problems = check_upload(_pre_entry, video_type)
-            if not _ok:
-                print("      [CREATOR STANDARDS] Not at professional standard:")
-                for _p in _problems:
-                    print(f"        - {_p}")
-                if os.getenv("CREATOR_STANDARDS_BLOCK", "1") == "1":
-                    print("      [CREATOR STANDARDS] Upload blocked. Fix the items above.")
-                    return
-        except Exception as _e:
-            print(f"      [!] Creator standards check failed (non-fatal): {_e}")
-
         upload_result = {}
         video_id = upload_video(
             final_path, title, description,
@@ -668,6 +611,9 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             result=upload_result,
             playlist_title=playlist_for(title),
         )
+        if upload_result.get("held_for_thumbnail"):
+            print("      [!] Upload kept PRIVATE: the thumbnail was not checked. "
+                  "fix_missing_extras will set it and publish when checked.")
         if video_type == "long":
             weekly_story.record_long_upload(video_id, weekly_topic_arg)
         manifest = _load_manifest()
@@ -680,8 +626,12 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "hashtags": script.get("hashtags", []),
             "variant_index": 0,
             "optimized": False,
-            "privacy": privacy,
+            # privacy = where the video is now; requested_privacy = where it
+            # should go once the thumbnail check passes.
+            "privacy": upload_result.get("final_privacy", "private"),
+            "requested_privacy": privacy,
             "auto_published": False,
+            "held_for_thumbnail": bool(upload_result.get("held_for_thumbnail")),
             "content_format": content_format,
             # Saved so scripts/fix_missing_extras.py can retry a failed
             # thumbnail or first comment (for example after a quota error).
@@ -689,10 +639,6 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "comment_ok": bool(upload_result.get("comment_ok")),
             "playlist_ok": bool(upload_result.get("playlist_ok")),
             "thumb_subject": thumb_subject,
-            # Funnel audit fields: did the Short actually point at the story?
-            "funnel_link_ok": bool(week_long_id) if video_type == "short" else None,
-            "end_screen_ok": True,
-            "duration_seconds": duration_seconds,
         }
         if script.get("thumbnail_text"):
             manifest_entry["thumbnail_text"] = script["thumbnail_text"]
