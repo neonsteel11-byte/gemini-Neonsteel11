@@ -1,0 +1,94 @@
+{
+  "title_variants": [
+    "7 Real Wars That Started Over Almost Nothing",
+    "When an Army Lost to Birds: History's Strangest Wars",
+    "A Pig, a Bucket and 5 Other Wars That Sound Fake"
+  ],
+  "description": "Seven true stories of history's strangest conflicts, from a bucket and a pig to a war against birds. A calm, fact-filled look for viewers of every age, with sources from Wikipedia.",
+  "thumbnail_text": "7 DUMB WARS",
+  "hook": "Seven dumb wars. Only one started with a pig.",
+  "hashtags": ["#history", "#facts", "#allages"],
+  "seo_tags": ["history", "wars", "true story", "all ages", "silly wars"],
+  "scenes": [
+    {
+      "narration": "Imagine a war that started over an oaken bucket. Or a war fought against a flock of birds. Or an invasion launched because a pastry chef's shop got damaged. Those are real stories. Today, we travel through seven of history's strangest conflicts: the War of the Oranges, the Pig War of 1859, the Honey War, the War of the Bucket, the Pastry War, the Emu War, and the Cod Wars. Several were settled without a single battle. One army gave up fighting birds, heh. And one is remembered because of a handful of oranges. Let's find out what really happened in each one.",
+      "image_prompt": "Realistic detailed illustration of seven small symbols in a row on an old wooden map: an orange, a pig, a honey pot, an oak bucket, a pastry, an emu, and a fishing boat near an island.",
+      "on_screen_text": "7 DUMB WARS"
+    },
+    {
+      "narration": "In 1801, Spain and France wanted Portugal to break its old alliance with Britain. When Portugal refused, Spanish troops under General Manuel de Godoy marched across the border, with French support behind them. The fighting was short and lopsided. The Spanish army besieged border towns, including Elvas, where the Portuguese garrison held firm and beat off an attack. Godoy did not push deeper into Portugal. Instead, he picked oranges from the trees outside Elvas and sent them to the Queen of Spain as a joke, claiming he would soon march on Lisbon. That is how this small conflict became the War of the Oranges.",
+      "image_prompt": "Realistic detailed illustration of a 19th century Spanish general in uniform picking bright oranges from a tree outside a stone fortress town, with soldiers and cannons in the background.",
+      "on_screen_text": "1801: Oranges"
+    },
+    {
+      "narration": "The war ended with the Treaty of Badajoz in 1801. Portugal gave up the border town of Olivenza to Spain. That small change still matters today. Portugal has never fully accepted the transfer, and Olivenza remains a quiet point of disagreement between the two neighbours. Six years later, Napoleon invaded both Portugal and Spain in the Peninsular War, using the same corridor and the same excuse of closing Portuguese ports to Britain. So this short burst of fighting, named after a basket of fruit, was a small preview of much larger wars to come.",
+      "image_prompt": "Realistic detailed illustration of two diplomats in 1801 attire signing a treaty at a wooden table, with a map showing a small border town between Portugal and Spain.",
+      "on_screen_text": "Badajoz and Olivenza"
+    },
+    {
+      "narration": "In 1859, the United States and Britain argued over the San Juan Islands, a small group of islands between Vancouver Island and the Washington Territory. The border line came from the Oregon Treaty of 1846, but the treaty said the line should run through the middle of the channel. There were two channels, Haro Strait and Rosario Strait, and nobody could agree which one the treaty meant. Tensions rose when an American farmer named Lyman Cutlar shot a stray pig he found in his garden. The pig belonged to a British employee of the Hudson's Bay Company. That one dead pig gave the Pig War its name and turned a paper dispute into an armed standoff.",
+      "image_prompt": "Realistic detailed illustration of a 1850s American farmer holding a rifle in a garden on a Pacific Northwest island, looking at a pig in a vegetable patch, with a wooden farmhouse and the sea behind him.",
+      "on_screen_text": "Pig War Begins"
+    },
+    {
+      "narration": "Both countries sent soldiers, but neither side wanted a real fight. American troops camped on San Juan Island under Captain George Pickett, and British ships landed sailors and marines nearby. The officers on the ground agreed to keep things calm, and no human was killed; only the pig. The dispute dragged on for years until it went to arbitration. In 1872, the German Kaiser Wilhelm I ruled in favour of the United States, and the islands stayed American. Today, the old British camp on San Juan Island is a national park, and the story is still told to visitors. A whole international quarrel that began in a vegetable garden.",
+      "image_prompt": "Realistic detailed illustration of two 19th century military camps facing each other across a green island meadow, with white canvas tents, soldiers, and a calm blue sea between islands.",
+      "on_screen_text": "Peace and 1872 Ruling"
+    },
+    {
+      "narration": "In 1839, Iowa Territory and the state of Missouri argued about their shared border. The trouble came from unclear wording in the Missouri Constitution and from an old survey of the Louisiana Purchase that put the line in the wrong place. The disagreement covered a strip of land about 9.5 miles wide that ran along the whole border. Both sides sent militia to stand guard. The dispute became known as the Honey War because Missouri officials, collecting taxes in the contested area, took honey and beeswax from three trees with beehives. A Missouri sheriff was also jailed for collecting taxes on the Iowa side.",
+      "image_prompt": "Realistic detailed illustration of two groups of 1830s militia men standing on opposite sides of a grassy border field, with a large tree holding wild beehives between them.",
+      "on_screen_text": "Honey War Standoff"
+    },
+    {
+      "narration": "No shots were fired, and nobody died. Federal officials urged both sides to calm down, and the case went to the United States Supreme Court. The court decided in Iowa's favour and confirmed a nearly 30-mile jog in the border near Keokuk, which is now Iowa's southernmost point. The ruling set a useful example: states should settle boundary fights in court, not with muskets. The Honey War is remembered as a funny footnote, a war fought with lawyers and honey, haha. It reminds us that a survey mistake can cause a real quarrel, even when nobody gets hurt.",
+      "image_prompt": "Realistic detailed illustration of a 19th century American courtroom with judges at a high bench and a large map of a straight state border with a sharp bend marked on it.",
+      "on_screen_text": "Supreme Court Ruling"
+    },
+    {
+      "narration": "In 1325, the Italian city-states of Bologna and Modena went to war. They were on opposite sides of a long struggle between the Guelphs, who backed the Pope, and the Ghibellines, who backed the Holy Roman Emperor. Modena was Ghibelline, and Bologna was Guelph. The fighting flared after Modena seized the Bolognese castle of Monteveglio. Later, people told a much stranger story about how the War of the Bucket started: that Modena stole an oak bucket from a well in Bologna. That story is mostly a myth. The bucket was more likely taken as a trophy after the battle, not before it. Still, the name stuck.",
+      "image_prompt": "Realistic detailed illustration of a medieval stone well in an Italian town square with an old oak bucket beside it, and soldiers in 14th century armor standing nearby.",
+      "on_screen_text": "The Bucket Myth"
+    },
+    {
+      "narration": "The only major battle was fought at Zappolino in November 1325. Modena won, and the battle was unusually large for the time. After that, the conflict wound down without any great conquest. Modena kept the bucket as a trophy, and it is still on display in the city today. Bologna never got it back. The story lived on in poems and plays, which turned a small medieval quarrel into one of history's most famous silly wars. The real lesson is less funny: old border rivalries, mixed with big politics, could turn almost anything into a reason to fight.",
+      "image_prompt": "Realistic detailed illustration of a medieval battle at the foot of a hill in Italy, with knights on horseback carrying banners and city flags of Bologna and Modena.",
+      "on_screen_text": "Battle of Zappolino"
+    },
+    {
+      "narration": "In November 1838, France sent warships to blockade Mexican ports and captured the fortress of San Juan de Ulua at Veracruz. France said it was acting to protect its citizens. One complaint gave the Pastry War its name. A French pastry chef named Monsieur Remontel claimed that Mexican officers had looted his shop in Tacubaya and refused to pay for what they took. He asked for 60,000 pesos in damages, though his shop was worth far less. The French government enlarged the claim and demanded 600,000 pesos from Mexico. When Mexico did not pay, the fleet moved in.",
+      "image_prompt": "Realistic detailed illustration of 19th century French warships blockading a Mexican port with a stone island fortress in the background, and a small pastry shop on a street in the foreground.",
+      "on_screen_text": "Pastry War Blockade"
+    },
+    {
+      "narration": "The Pastry War was short. Under the agreement in March 1839, Mexico agreed to pay the 600,000 pesos, and French forces withdrew. The episode showed how exposed the young Mexican republic was to pressure from stronger countries. The pastry chef who gave the war its name remains a memorable figure, a cook remembered for a single complaint, heh. It also looks like a warning. In the 1860s, France intervened in Mexico again, on a far larger scale. One damaged shop was only the beginning.",
+      "image_prompt": "Realistic detailed illustration of a 19th century French and Mexican delegation signing a peace paper in a Mexican port town, with ships anchored in the harbor behind them.",
+      "on_screen_text": "Peace and a Small Shop"
+    },
+    {
+      "narration": "In late 1932, Australia sent soldiers with machine guns to fight birds. Farmers in the Campion district of Western Australia were losing crops to emus, large flightless birds that moved across the wheat belt in big flocks. A group of former soldiers asked the government for machine guns to deal with them. The army agreed. Royal Australian Artillery units went out with Lewis guns. This operation became known as the Emu War. It began in November 1932, and the soldiers expected it to be simple. The emus had other ideas. They were fast, alert, and quick to scatter.",
+      "image_prompt": "Realistic detailed illustration of 1930s Australian soldiers in slouch hats aiming a Lewis machine gun in a wide golden wheat field, with tall emus running away in the distance.",
+      "on_screen_text": "Emu War Begins"
+    },
+    {
+      "narration": "The emus split into small, mobile groups that were hard to hit. The birds proved tough and surprisingly difficult to kill, and the commander compared them to tanks. After two attempts, the army gave up, calling the operation uneconomic and pointless. In the end, the soldiers killed far fewer birds than the farmers hoped, and the emus kept coming. The press loved it, and the whole affair became a joke about the military fighting wildlife. Today, the Emu War is still a favourite story in Australia. It is a funny reminder that an army can have all the firepower, and still lose a fight against nature, haha.",
+      "image_prompt": "Realistic detailed illustration of a group of emus scattering across a rural Australian farm road in the 1930s, with a dusty military truck and a few soldiers watching from behind a fence.",
+      "on_screen_text": "Army Gives Up"
+    },
+    {
+      "narration": "The Cod Wars were a series of disputes between Iceland and the United Kingdom over fishing in the North Atlantic. The modern trouble began in 1952, when Iceland widened its fishing limit from 3 to 4 nautical miles. Britain responded by banning Icelandic fish from British ports. In 1958, Iceland went further and declared a 12-mile limit. Britain refused to accept it. British trawlers kept fishing inside the new zone, and the Royal Navy escorted them. Iceland's small Coast Guard fleet tried to chase the trawlers away and cut their nets. The confrontations came in rounds, in 1958 to 1961, 1972 to 1973, and 1975 to 1976.",
+      "image_prompt": "Realistic detailed illustration of a small Icelandic Coast Guard patrol boat beside a larger British trawler in cold gray North Atlantic waters, with sailors on deck and fishing nets between the ships.",
+      "on_screen_text": "Cod Wars at Sea"
+    },
+    {
+      "narration": "Ships on both sides were damaged in collisions, and one Icelandic engineer died during repairs in 1973. Each round ended with an agreement that favoured Iceland. In 1976, Britain accepted Iceland's 200-mile fishing zone. Iceland's fish stocks got protection, and the idea of a 200-mile exclusive economic zone spread around the world. Today, that limit is normal for coastal countries under international law. The Cod Wars show how a small nation can win a long argument with a larger power, using patience, law, and a few small patrol boats. The Cod Wars are still remembered in Iceland as a defining victory.",
+      "image_prompt": "Realistic detailed illustration of Icelandic and British officials signing an agreement at a long table with flags, while a map of the North Atlantic with a 200-mile zone around Iceland hangs behind them.",
+      "on_screen_text": "The 200-Mile Win"
+    },
+    {
+      "narration": "Seven wars, and so little gained. A bucket, a pig, a bit of honey, a pastry, a few birds, oranges, and cod. These stories are funny, but they also show something serious. A small mistake or a small insult can grow into a conflict if people stop listening. Clear borders, quiet talks, and patience are worth more than armies. History is full of odd little wars like these.",
+      "image_prompt": "Realistic detailed illustration of a quiet museum room with a wooden display case holding a small oak bucket, a map of Europe, and a sign about history's strangest conflicts.",
+      "on_screen_text": "What They Teach"
+    }
+  ]
+}
