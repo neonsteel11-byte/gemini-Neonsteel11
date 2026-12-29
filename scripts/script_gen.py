@@ -158,7 +158,7 @@ def generate_invention_script(invention, inventor, facts, info, video_type="shor
     prompt = f"""Write an educational short-video script about {invention}, invented by {inventor}.
 Length: {length}.
 Structure: 1) In the very first sentence, name {invention} and say plainly what it is and who invented it 2) How it was invented by accident: who, when, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) What it could be used for in the future. End with one plain factual closing sentence.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
 Facts to include (inventor): {facts or "(none available)"}
 Facts to include (invention): {info or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
@@ -316,7 +316,7 @@ def generate_money_story_script(topic, facts, video_type="short"):
     prompt = f"""Write an educational short-video script telling the true story of: {topic}.
 Length: {length}.
 Structure: 1) In the very first sentence, say plainly what happened, where and when 2) How the events unfolded step by step, with names, dates and numbers 3) The outcome and its consequences, stated directly 4) Why it still matters today. End with one plain factual closing sentence.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
 Facts to include: {facts or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
@@ -459,7 +459,7 @@ def _generate_short_story_script(topic, force_subject=None):
 Recently explained examples (never pick these again, or a very close one): {avoid_subjects}
 {fresh_line}Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
 Structure: 1) In the very first sentence, name the ONE item and say plainly what it is, who made it and when 2) How it was made by accident: who, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) One plain factual closing sentence about why it matters.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
 Accuracy rule: use ONLY real dates, names and numbers. If you are not sure of a detail, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title curious and talk to the viewer.
@@ -586,7 +586,7 @@ def generate_listicle_script(topic, video_type="short", force_subject=None):
     prompt = f"""Create a numbered listicle video script about: {topic}.
 Pick {num_entries} real, specific, well-known entries (people, places, or things depending on the topic).
 For each entry, write ONE short spoken narration sentence (18 words or less) with the single most surprising
-concrete detail (a name, year, number or odd fact). Natural spoken style, no scene numbers spoken aloud.
+concrete detail (a name, year, number or odd fact). Natural spoken style, warm and friendly like a human talking to a friend, an occasional small 'haha' or 'heh' only when genuinely funny, no scene numbers spoken aloud.
 Order the entries from good to best: the biggest surprise comes LAST, so viewers stay to the end.
 Write a separate spoken HOOK line (6-9 words) that opens the video and makes the viewer stop scrolling.
 Also give a short 2-4 word on-screen label for each entry, and an image_prompt describing that specific
@@ -671,12 +671,52 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
     return result
 
 
+def _flagship_issues(data, parts, num_scenes, min_body_words=75, min_close_words=40, min_total_words=1200):
+    """List what is wrong with a flagship script, or [] when it is full length
+    and covers every part. The old prompt let the model return a 6:57 video
+    with no intro and a 7-word duplicate last scene, so the result is checked
+    before it is used."""
+    scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
+    if len(scenes) != num_scenes:
+        return [f"has {len(scenes)} scenes, need exactly {num_scenes}"]
+    narr = [re.sub(r"\s+", " ", str(s.get("narration") or "")).strip() for s in scenes]
+    issues = []
+    empty = [i + 1 for i, n in enumerate(narr) if not n]
+    if empty:
+        issues.append(f"empty narration in scenes {empty}")
+        return issues
+    words = [len(n.split()) for n in narr]
+    body_end = 1 + 2 * len(parts)
+    if words[0] < min_body_words:
+        issues.append(f"scene 1 (intro) has {words[0]} words, need at least {min_body_words}")
+    for i in range(1, body_end):
+        if words[i] < min_body_words:
+            issues.append(f"scene {i + 1} has {words[i]} words, need at least {min_body_words}")
+    if words[-1] < min_close_words:
+        issues.append(f"last scene (close) has {words[-1]} words, need at least {min_close_words}")
+    low_scenes = [n.lower() for n in narr]
+    for j, part in enumerate(parts):
+        key = re.sub(r"\s*\(.*?\)", "", str(part)).strip().lower()
+        a, b = 1 + 2 * j, 2 + 2 * j
+        if key and not any(key in low_scenes[i] for i in (a, b) if i < len(low_scenes)):
+            issues.append(f"part '{part}' is never named in its own two scenes")
+    if len(set(n.lower() for n in narr)) != len(narr):
+        issues.append("two scenes have the same narration")
+    total = sum(words)
+    if total < min_total_words:
+        issues.append(f"total narration is {total} words, need at least {min_total_words} for an 8-minute episode")
+    return issues
+
+
 def generate_flagship_script(topic, parts, facts, video_type="long"):
     """One long full-knowledge flagship script: intro, two scenes per part, close."""
     parts = [str(p).strip() for p in (parts or []) if str(p).strip()]
     if not parts:
         parts = [str(topic)]
+    # Scene 1 intro + 2 scenes per part + 1 close. The subscribe line and the end
+    # screen come from main.py's extra CTA scene, so the script must not repeat it.
     num_scenes = 2 + 2 * len(parts)
+    body_end = 1 + 2 * len(parts)
     part_lines = "\n".join(f"{i + 1}. {p}" for i, p in enumerate(parts))
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     prompt = f"""Write one long, complete YouTube video script for a flagship episode about: {topic}.
@@ -688,15 +728,17 @@ Events, in order:
 Real facts (use ONLY dates, names, places and numbers that appear in these facts; leave out anything not in them):
 {facts or "(none available)"}
 
-Length: EXACTLY {num_scenes} scenes. Each scene must have 85-110 words of spoken narration.
+Length: EXACTLY {num_scenes} scenes. Scenes 1 to {body_end} must each have 80-100 words of spoken narration.
+The last scene must have 50-70 words. The whole script must be at least 1300 words.
 Structure:
-- Scene 1: open at once on the single most absurd fact from the whole list. Say what the video covers. No greeting, no question.
-- Next: exactly 2 scenes for each event above, in the same order.
+- Scene 1 (intro): open at once on the single most absurd fact from the whole list. Name the topic and say that the video covers all {len(parts)} events, naming them quickly. No greeting, no question.
+- Scenes 2 to {body_end}: exactly 2 scenes for each event above, in the same order.
   Scene A: what happened, where and when, with real names, dates and numbers.
   Scene B: how it grew, how it ended, and the strange result or legacy today.
-- Last scene: a short, plain close on what these stories show. Ask once, with a reason: "If you want next week's story, subscribe."
+- Scene {num_scenes} (close): a plain close on what these stories show. Do NOT ask viewers to subscribe or say 'subscribe' anywhere: a separate closing card asks once after this scene.
 
-Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a clear link between facts.
+Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a clear link between facts. Write like a warm, friendly human talking to a friend: use contractions and an occasional small 'haha' or 'heh' only when something is genuinely funny.
+Accuracy rules: use ONLY dates, names, places and numbers that appear in the facts. Copy every name exactly as the facts spell it. If the facts do not support a detail (for example a decade), leave it out. Never invent a year, a name or a number.
 Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits. Keep each title at 65 characters or less. Make it curious and specific to THIS video and talk to the viewer.
@@ -711,15 +753,15 @@ Return ONLY valid JSON in EXACTLY this structure:
   "hashtags": ["#history", "#facts", "#allages"],
   "seo_tags": ["history", "true story"],
   "scenes": [
-    {{"narration": "85-110 words of spoken narration for this scene, no scene numbers", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short on-screen caption, 2-5 words"}}
+    {{"narration": "80-100 words of spoken narration for this scene (50-70 words for the last scene), no scene numbers", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short on-screen caption, 2-5 words"}}
   ]
 }}
 
-Do not skip any field. Do not speak scene numbers. Include all {len(parts)} events in order."""
+Do not skip any field. Do not speak scene numbers. Include all {len(parts)} events in order. Do not write the word 'subscribe' in any scene."""
 
-    for attempt in range(2):
+    for attempt in range(3):
         try:
-            print(f"      Calling Groq API for flagship script (attempt {attempt + 1}/2)...")
+            print(f"      Calling Groq API for flagship script (attempt {attempt + 1}/3)...")
             resp = _post_with_retry(
                 GROQ_URL,
                 headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
@@ -732,10 +774,11 @@ Do not skip any field. Do not speak scene numbers. Include all {len(parts)} even
                 continue
             data = json.loads(resp_data["choices"][0]["message"]["content"])
             scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
-            if len(scenes) < num_scenes:
-                print(f"      [!] Flagship script has {len(scenes)} scenes, need {num_scenes}; asking again.")
+            data["scenes"] = scenes
+            issues = _flagship_issues(data, parts, num_scenes)
+            if issues:
+                print(f"      [!] Flagship script rejected: {'; '.join(issues)}; asking again.")
                 continue
-            data["scenes"] = scenes[:num_scenes]
             for idx, scene in enumerate(data["scenes"]):
                 scene.setdefault("narration", f"Here is another key detail about {topic}.")
                 scene.setdefault("image_prompt", f"realistic detailed illustration related to {topic}")
@@ -752,7 +795,8 @@ Do not skip any field. Do not speak scene numbers. Include all {len(parts)} even
                 f"{len(parts)} Wars Fought Over Almost Nothing"[:80],
                 "Strange Wars That Really Happened"[:80],
             ])
-            print(f"      [OK] Flagship script generated: {len(data['scenes'])} scenes")
+            total_words = sum(len(str(s.get("narration") or "").split()) for s in data["scenes"])
+            print(f"      [OK] Flagship script generated: {len(data['scenes'])} scenes, {total_words} words")
             return data
         except Exception as e:
             print(f"      [!] Flagship API Error (attempt {attempt + 1}): {e}")
