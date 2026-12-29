@@ -1,4 +1,4 @@
-Custom thumbnails to upload: 10. Dry run: False
+Custom thumbnails to upload: 12. Dry run: False
 
   bEJlMFONzug | text: 'THE BLUE MISTAKE' | file: custom_thumbnails/bEJlMFONzug.png
     -> thumbnail set.
@@ -40,4 +40,12 @@ Custom thumbnails to upload: 10. Dry run: False
     -> thumbnail set.
     -> manifest updated.
 
-[2026-12-29 10:30 UTC] Done. Set 10 thumbnail(s), failed 0, quota hit: False. Dry run: False
+  opAWPr-CjLM | text: '7 DUMB WARS' | file: custom_thumbnails/opAWPr-CjLM.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  odqMGsiLfFk | text: '7 DUMB WARS' | file: custom_thumbnails/odqMGsiLfFk.png
+    -> thumbnail set.
+    -> manifest updated.
+
+[2026-12-29 22:07 UTC] Done. Set 12 thumbnail(s), failed 0, quota hit: False. Dry run: False
