@@ -3,6 +3,7 @@ Recent videos (last 14 days) with a missing thumbnail or first comment: 1. Dry r
   opAWPr-CjLM '7 Ridiculous Wars That Changed Nothing' | thumbnail: missing | first comment: missing
     FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
     -> using checked custom thumbnail custom_thumbnails/opAWPr-CjLM.png
-    FAILED thumbnail check: thumbnail URL returned HTTP 404
+    -> thumbnail set and checked: live thumbnail matches ours (diff 0.2)
+    -> published as public after the thumbnail check.
 
-Done. Fixed 0 thumbnail(s) and 0 first comment(s), published 0 held video(s), failed 2. Still missing: 1. Dry run: False
+Done. Fixed 1 thumbnail(s) and 0 first comment(s), published 1 held video(s), failed 1. Still missing: 1. Dry run: False
