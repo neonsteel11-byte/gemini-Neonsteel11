@@ -1,1 +1,490 @@
-aW1wb3J0IHN5cywgdGltZSwgb3MsIGJhc2U2NCwgcmVxdWVzdHMsIHpsaWIsIHNodXRpbApmcm9tIGlvIGltcG9ydCBCeXRlc0lPCmZyb20gUElMIGltcG9ydCBJbWFnZQpmcm9tIHVybGxpYi5wYXJzZSBpbXBvcnQgcXVvdGUKClBFWEVMU19BUElfS0VZID0gb3MuZ2V0ZW52KCdQRVhFTFNfQVBJX0tFWScsICcnKQpSRVBMSUNBVEVfQVBJX1RPS0VOID0gb3MuZ2V0ZW52KCdSRVBMSUNBVEVfQVBJX1RPS0VOJywgJycpCkhGX0FQSV9UT0tFTiA9IG9zLmdldGVudignSEZfQVBJX1RPS0VOJywgJycpCkNMT1VERkxBUkVfQUNDT1VOVF9JRCA9IG9zLmdldGVudignQ0xPVURGTEFSRV9BQ0NPVU5UX0lEJywgJycpCkNMT1VERkxBUkVfQVBJX1RPS0VOID0gb3MuZ2V0ZW52KCdDTE9VREZMQVJFX0FQSV9UT0tFTicsICcnKQoKCmRlZiBfZml0X2FuZF9zYXZlKGltZ19ieXRlczogYnl0ZXMsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlKToKICAgICIiIkNlbnRlci1jcm9wIHRoZSBpbWFnZSB0byB0aGUgdGFyZ2V0IGFzcGVjdCByYXRpbywgdGhlbiByZXNpemUuCiAgICBUaGlzIGtlZXBzIGZhY2VzIGFuZCBzdWJqZWN0cyB1bmRpc3RvcnRlZCB3aGVuIHRoZSBzb3VyY2UgaXMgc3F1YXJlLiIiIgogICAgdHJ5OgogICAgICAgIGltZyA9IEltYWdlLm9wZW4oQnl0ZXNJTyhpbWdfYnl0ZXMpKS5jb252ZXJ0KCJSR0IiKQogICAgICAgIHRhcmdldF9yYXRpbyA9IHNpemVbMF0gLyBzaXplWzFdCiAgICAgICAgc3JjX3JhdGlvID0gaW1nLndpZHRoIC8gaW1nLmhlaWdodAogICAgICAgIGlmIHNyY19yYXRpbyA+IHRhcmdldF9yYXRpbzoKICAgICAgICAgICAgbmV3X3cgPSBtYXgoMSwgaW50KHJvdW5kKGltZy5oZWlnaHQgKiB0YXJnZXRfcmF0aW8pKSkKICAgICAgICAgICAgbGVmdCA9IChpbWcud2lkdGggLSBuZXdfdykgLy8gMgogICAgICAgICAgICBpbWcgPSBpbWcuY3JvcCgobGVmdCwgMCwgbGVmdCArIG5ld193LCBpbWcuaGVpZ2h0KSkKICAgICAgICBlbGlmIHNyY19yYXRpbyA8IHRhcmdldF9yYXRpbzoKICAgICAgICAgICAgbmV3X2ggPSBtYXgoMSwgaW50KHJvdW5kKGltZy53aWR0aCAvIHRhcmdldF9yYXRpbykpKQogICAgICAgICAgICB0b3AgPSAoaW1nLmhlaWdodCAtIG5ld19oKSAvLyAyCiAgICAgICAgICAgIGltZyA9IGltZy5jcm9wKCgwLCB0b3AsIGltZy53aWR0aCwgdG9wICsgbmV3X2gpKQogICAgICAgIGltZyA9IGltZy5yZXNpemUoc2l6ZSwgSW1hZ2UuUmVzYW1wbGluZy5MQU5DWk9TKQogICAgICAgIGltZy5zYXZlKG91dHB1dF9wYXRoLCAiUE5HIikKICAgICAgICByZXR1cm4gVHJ1ZQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgIHByaW50KGYiICAgICAgWyFdIEltYWdlIHNhdmUgZmFpbGVkOiB7ZX0iKQogICAgICAgIHJldHVybiBGYWxzZQoKCmRlZiBfZ2VuZXJhdGVfaW1hZ2VfY2xvdWRmbGFyZShmdWxsX3Byb21wdDogc3RyLCBvdXRwdXRfcGF0aDogc3RyLCBzaXplOiB0dXBsZSwgc2VlZDogaW50KToKICAgICIiIkNsb3VkZmxhcmUgV29ya2VycyBBSSAoRkxVWC4xIHNjaG5lbGwpLiBGcmVlIHBsYW46IDEwLDAwMCBuZXVyb25zIHBlciBkYXkKICAgIChhYm91dCAxNzAgaW1hZ2VzKSwgbm8gY3JlZGl0IGNhcmQuIE5lZWRzIENMT1VERkxBUkVfQUNDT1VOVF9JRCBhbmQKICAgIENMT1VERkxBUkVfQVBJX1RPS0VOIHNlY3JldHMuIiIiCiAgICBpZiBub3QgQ0xPVURGTEFSRV9BQ0NPVU5UX0lEIG9yIG5vdCBDTE9VREZMQVJFX0FQSV9UT0tFTjoKICAgICAgICBpZiBub3QgX1dBUk5FRC5nZXQoJ2NmJyk6CiAgICAgICAgICAgIHByaW50KCcgICAgICBbIV0gQ2xvdWRmbGFyZSBpbWFnZSBBUEkgaXMgbm90IHNldCAoQ0xPVURGTEFSRV9BQ0NPVU5UX0lEIC8gQ0xPVURGTEFSRV9BUElfVE9LRU4pIC0gc2tpcHBlZCcpCiAgICAgICAgICAgIF9XQVJORURbJ2NmJ10gPSBUcnVlCiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICBtb2RlbCA9IG9zLmdldGVudignQ0ZfSU1BR0VfTU9ERUwnLCAnQGNmL2JsYWNrLWZvcmVzdC1sYWJzL2ZsdXgtMS1zY2huZWxsJykKICAgIHVybCA9IGYnaHR0cHM6Ly9hcGkuY2xvdWRmbGFyZS5jb20vY2xpZW50L3Y0L2FjY291bnRzL3tDTE9VREZMQVJFX0FDQ09VTlRfSUR9L2FpL3J1bi97bW9kZWx9JwogICAgdHJ5OgogICAgICAgIHJlc3AgPSByZXF1ZXN0cy5wb3N0KAogICAgICAgICAgICB1cmwsCiAgICAgICAgICAgIGhlYWRlcnM9eydBdXRob3JpemF0aW9uJzogZidCZWFyZXIge0NMT1VERkxBUkVfQVBJX1RPS0VOfScsICdDb250ZW50LVR5cGUnOiAnYXBwbGljYXRpb24vanNvbid9LAogICAgICAgICAgICBqc29uPXsncHJvbXB0JzogZnVsbF9wcm9tcHRbOjIwNDhdLCAnc3RlcHMnOiA0fSwKICAgICAgICAgICAgdGltZW91dD05MCwKICAgICAgICApCiAgICAgICAgaWYgcmVzcC5zdGF0dXNfY29kZSAhPSAyMDA6CiAgICAgICAgICAgIHByaW50KGYnICAgICAgWyFdIENsb3VkZmxhcmUgSFRUUCB7cmVzcC5zdGF0dXNfY29kZX06IHtyZXNwLnRleHRbOjE2MF19JykKICAgICAgICAgICAgcmV0dXJuIEZhbHNlCiAgICAgICAgY3R5cGUgPSByZXNwLmhlYWRlcnMuZ2V0KCdjb250ZW50LXR5cGUnLCAnJykKICAgICAgICBpZiBjdHlwZS5zdGFydHN3aXRoKCdpbWFnZS8nKToKICAgICAgICAgICAgaW1nX2J5dGVzID0gcmVzcC5jb250ZW50CiAgICAgICAgZWxzZToKICAgICAgICAgICAgZGF0YSA9IHJlc3AuanNvbigpCiAgICAgICAgICAgIGI2NCA9ICgoZGF0YS5nZXQoJ3Jlc3VsdCcpIG9yIHt9KS5nZXQoJ2ltYWdlJykpIGlmIGlzaW5zdGFuY2UoZGF0YSwgZGljdCkgZWxzZSBOb25lCiAgICAgICAgICAgIGlmIG5vdCBiNjQ6CiAgICAgICAgICAgICAgICBwcmludChmJyAgICAgIFshXSBDbG91ZGZsYXJlIGdhdmUgbm8gaW1hZ2U6IHtzdHIoZGF0YSlbOjE2MF19JykKICAgICAgICAgICAgICAgIHJldHVybiBGYWxzZQogICAgICAgICAgICBpbWdfYnl0ZXMgPSBiYXNlNjQuYjY0ZGVjb2RlKGI2NCkKICAgICAgICBpZiBfZml0X2FuZF9zYXZlKGltZ19ieXRlcywgb3V0cHV0X3BhdGgsIHNpemUpOgogICAgICAgICAgICBwcmludChmJyAgICAgIFtPS10gQ2xvdWRmbGFyZSBGTFVYIGltYWdlIHNhdmVkOiB7b3V0cHV0X3BhdGh9JykKICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICByZXR1cm4gRmFsc2UKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmJyAgICAgIFshXSBDbG91ZGZsYXJlIGltYWdlIGZhaWxlZDoge3N0cihlKVs6MTYwXX0nKQogICAgICAgIHJldHVybiBGYWxzZQoKCmRlZiBfZ2VuZXJhdGVfaW1hZ2VfcmVwbGljYXRlKGZ1bGxfcHJvbXB0OiBzdHIsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlLCBzZWVkOiBpbnQpOgogICAgIiIiUmVwbGljYXRlIChGTFVYLjEgc2NobmVsbCkuIFBhaWQsIGFib3V0ICQwLjAwMyBwZXIgaW1hZ2UuIFVzZXMgdGhlCiAgICBSRVBMSUNBVEVfQVBJX1RPS0VOIHNlY3JldCB0aGF0IHdhcyBhbHJlYWR5IHdpcmVkIGludG8gdGhlIHdvcmtmbG93cy4iIiIKICAgIGlmIG5vdCBSRVBMSUNBVEVfQVBJX1RPS0VOOgogICAgICAgIHJldHVybiBGYWxzZQogICAgcmF0aW8gPSBzaXplWzBdIC8gc2l6ZVsxXQogICAgYXNwZWN0ID0gJzE6MScgaWYgYWJzKHJhdGlvIC0gMSkgPCAwLjA1IGVsc2UgKCcxNjo5JyBpZiByYXRpbyA+IDEgZWxzZSAnOToxNicpCiAgICBtb2RlbCA9IG9zLmdldGVudignUkVQTElDQVRFX0lNQUdFX01PREVMJywgJ2JsYWNrLWZvcmVzdC1sYWJzL2ZsdXgtc2NobmVsbCcpCiAgICB0cnk6CiAgICAgICAgcmVzcCA9IHJlcXVlc3RzLnBvc3QoCiAgICAgICAgICAgIGYnaHR0cHM6Ly9hcGkucmVwbGljYXRlLmNvbS92MS9tb2RlbHMve21vZGVsfS9wcmVkaWN0aW9ucycsCiAgICAgICAgICAgIGhlYWRlcnM9ewogICAgICAgICAgICAgICAgJ0F1dGhvcml6YXRpb24nOiBmJ0JlYXJlciB7UkVQTElDQVRFX0FQSV9UT0tFTn0nLAogICAgICAgICAgICAgICAgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJywKICAgICAgICAgICAgICAgICdQcmVmZXInOiAnd2FpdCcsCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIGpzb249eydpbnB1dCc6IHsKICAgICAgICAgICAgICAgICdwcm9tcHQnOiBmdWxsX3Byb21wdFs6MjAwMF0sCiAgICAgICAgICAgICAgICAnYXNwZWN0X3JhdGlvJzogYXNwZWN0LAogICAgICAgICAgICAgICAgJ291dHB1dF9mb3JtYXQnOiAncG5nJywKICAgICAgICAgICAgICAgICdvdXRwdXRfcXVhbGl0eSc6IDEwMCwKICAgICAgICAgICAgICAgICdudW1fb3V0cHV0cyc6IDEsCiAgICAgICAgICAgIH19LAogICAgICAgICAgICB0aW1lb3V0PTkwLAogICAgICAgICkKICAgICAgICBpZiByZXNwLnN0YXR1c19jb2RlIG5vdCBpbiAoMjAwLCAyMDEpOgogICAgICAgICAgICBwcmludChmJyAgICAgIFshXSBSZXBsaWNhdGUgSFRUUCB7cmVzcC5zdGF0dXNfY29kZX06IHtyZXNwLnRleHRbOjE2MF19JykKICAgICAgICAgICAgcmV0dXJuIEZhbHNlCiAgICAgICAgcHJlZCA9IHJlc3AuanNvbigpCiAgICAgICAgZm9yIF8gaW4gcmFuZ2UoMzApOgogICAgICAgICAgICBzdGF0dXMgPSBwcmVkLmdldCgnc3RhdHVzJykKICAgICAgICAgICAgaWYgc3RhdHVzIGluICgnc3VjY2VlZGVkJywgJ2ZhaWxlZCcsICdjYW5jZWxlZCcpOgogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgdGltZS5zbGVlcCgyKQogICAgICAgICAgICBwb2xsID0gcmVxdWVzdHMuZ2V0KAogICAgICAgICAgICAgICAgZiJodHRwczovL2FwaS5yZXBsaWNhdGUuY29tL3YxL3ByZWRpY3Rpb25zL3twcmVkLmdldCgnaWQnKX0iLAogICAgICAgICAgICAgICAgaGVhZGVycz17J0F1dGhvcml6YXRpb24nOiBmJ0JlYXJlciB7UkVQTElDQVRFX0FQSV9UT0tFTn0nfSwgdGltZW91dD0zMCwKICAgICAgICAgICAgKQogICAgICAgICAgICBwcmVkID0gcG9sbC5qc29uKCkKICAgICAgICBpZiBwcmVkLmdldCgnc3RhdHVzJykgIT0gJ3N1Y2NlZWRlZCc6CiAgICAgICAgICAgIHByaW50KGYiICAgICAgWyFdIFJlcGxpY2F0ZSBkaWQgbm90IGZpbmlzaDoge3ByZWQuZ2V0KCdzdGF0dXMnKX0ge3N0cihwcmVkLmdldCgnZXJyb3InKSlbOjEyMF19IikKICAgICAgICAgICAgcmV0dXJuIEZhbHNlCiAgICAgICAgb3V0ID0gcHJlZC5nZXQoJ291dHB1dCcpCiAgICAgICAgaWYgaXNpbnN0YW5jZShvdXQsIGxpc3QpOgogICAgICAgICAgICBvdXQgPSBvdXRbMF0gaWYgb3V0IGVsc2UgTm9uZQogICAgICAgIGlmIG5vdCBvdXQ6CiAgICAgICAgICAgIHByaW50KCcgICAgICBbIV0gUmVwbGljYXRlIGdhdmUgbm8gb3V0cHV0IFVSTCcpCiAgICAgICAgICAgIHJldHVybiBGYWxzZQogICAgICAgIGltZ19yZXNwID0gcmVxdWVzdHMuZ2V0KG91dCwgdGltZW91dD02MCkKICAgICAgICBpZiBpbWdfcmVzcC5zdGF0dXNfY29kZSAhPSAyMDA6CiAgICAgICAgICAgIHByaW50KGYnICAgICAgWyFdIFJlcGxpY2F0ZSBkb3dubG9hZCBIVFRQIHtpbWdfcmVzcC5zdGF0dXNfY29kZX0nKQogICAgICAgICAgICByZXR1cm4gRmFsc2UKICAgICAgICBpZiBfZml0X2FuZF9zYXZlKGltZ19yZXNwLmNvbnRlbnQsIG91dHB1dF9wYXRoLCBzaXplKToKICAgICAgICAgICAgcHJpbnQoZicgICAgICBbT0tdIFJlcGxpY2F0ZSBGTFVYIGltYWdlIHNhdmVkOiB7b3V0cHV0X3BhdGh9JykKICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICByZXR1cm4gRmFsc2UKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmJyAgICAgIFshXSBSZXBsaWNhdGUgaW1hZ2UgZmFpbGVkOiB7c3RyKGUpWzoxNjBdfScpCiAgICAgICAgcmV0dXJuIEZhbHNlCgoKZGVmIGZldGNoX3BleGVsc192aWRlbyhwcm9tcHQ6IHN0ciwgc3BlY2lmaWNfb2JqZWN0OiBzdHIsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlKToKICAgICIiIkRvd25sb2FkIGEgZnJlZSBzdG9jayB2aWRlbyBjbGlwIChCLXJvbGwpIGZyb20gUGV4ZWxzIHdpdGggdGhlIHNhbWUKICAgIFBFWEVMU19BUElfS0VZLiBSZXR1cm5zIFRydWUgd2hlbiBhIHVzYWJsZSBjbGlwIHdhcyBzYXZlZC4iIiIKICAgIGlmIG5vdCBQRVhFTFNfQVBJX0tFWToKICAgICAgICByZXR1cm4gRmFsc2UKICAgIHF1ZXJ5ID0gX3BleGVsc19xdWVyeShwcm9tcHQsIHNwZWNpZmljX29iamVjdCkKICAgIGlmIG5vdCBxdWVyeToKICAgICAgICByZXR1cm4gRmFsc2UKICAgIHRyeToKICAgICAgICByZXNwID0gcmVxdWVzdHMuZ2V0KAogICAgICAgICAgICAnaHR0cHM6Ly9hcGkucGV4ZWxzLmNvbS92aWRlb3Mvc2VhcmNoJywKICAgICAgICAgICAgaGVhZGVycz17J0F1dGhvcml6YXRpb24nOiBQRVhFTFNfQVBJX0tFWX0sCiAgICAgICAgICAgIHBhcmFtcz17J3F1ZXJ5JzogcXVlcnksICdwZXJfcGFnZSc6IDEwLCAnb3JpZW50YXRpb24nOiAncG9ydHJhaXQnIGlmIHNpemVbMV0gPiBzaXplWzBdIGVsc2UgJ2xhbmRzY2FwZSd9LAogICAgICAgICAgICB0aW1lb3V0PTIwLAogICAgICAgICkKICAgICAgICBpZiByZXNwLnN0YXR1c19jb2RlICE9IDIwMDoKICAgICAgICAgICAgcmV0dXJuIEZhbHNlCiAgICAgICAgdmlkZW9zID0gcmVzcC5qc29uKCkuZ2V0KCd2aWRlb3MnLCBbXSkKICAgICAgICBpZiBub3QgdmlkZW9zOgogICAgICAgICAgICByZXR1cm4gRmFsc2UKICAgICAgICB0YXJnZXRfcmF0aW8gPSBzaXplWzBdIC8gc2l6ZVsxXQogICAgICAgIHN0YXJ0ID0gemxpYi5jcmMzMihvdXRwdXRfcGF0aC5lbmNvZGUoKSkgJSBsZW4odmlkZW9zKQogICAgICAgIGZvciB2IGluIHZpZGVvc1tzdGFydDpdICsgdmlkZW9zWzpzdGFydF06CiAgICAgICAgICAgIHZ3LCB2aCA9IHYuZ2V0KCd3aWR0aCcpIG9yIDAsIHYuZ2V0KCdoZWlnaHQnKSBvciAwCiAgICAgICAgICAgIGlmIHZ3IDwgNjQwIG9yIHZoIDwgMzYwIG9yIHZoID09IDA6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBpZiBhYnMoKHZ3IC8gdmgpIC0gdGFyZ2V0X3JhdGlvKSA+IDAuMjU6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBpZiBub3QgKDMgPD0gKHYuZ2V0KCdkdXJhdGlvbicpIG9yIDApIDw9IDMwKToKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGZpbGVzID0gW2YgZm9yIGYgaW4gKHYuZ2V0KCd2aWRlb19maWxlcycpIG9yIFtdKSBpZiBmLmdldCgnbGluaycpIGFuZCBmLmdldCgnZmlsZV90eXBlJykgPT0gJ3ZpZGVvL21wNCddCiAgICAgICAgICAgIGlmIG5vdCBmaWxlczoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICMgUHJlZmVyIGEgZmlsZSBjbG9zZSB0byB0aGUgdGFyZ2V0IHdpZHRoIChub3QgdGhlIDRLIGZpbGUpLgogICAgICAgICAgICBmaWxlcy5zb3J0KGtleT1sYW1iZGEgZjogYWJzKChmLmdldCgnd2lkdGgnKSBvciAwKSAtIHNpemVbMF0pKQogICAgICAgICAgICBiZXN0ID0gTm9uZQogICAgICAgICAgICBmb3IgZiBpbiBmaWxlczoKICAgICAgICAgICAgICAgIGlmIChmLmdldCgnd2lkdGgnKSBvciAwKSA+PSBtaW4oc2l6ZVswXSwgMTI4MCk6CiAgICAgICAgICAgICAgICAgICAgYmVzdCA9IGYKICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICBiZXN0ID0gYmVzdCBvciBmaWxlc1swXQogICAgICAgICAgICBpZiAoYmVzdC5nZXQoJ3NpemUnKSBvciAwKSA+IDYwICogMTAyNCAqIDEwMjQ6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBkbCA9IHJlcXVlc3RzLmdldChiZXN0WydsaW5rJ10sIHRpbWVvdXQ9OTAsIHN0cmVhbT1UcnVlKQogICAgICAgICAgICBpZiBkbC5zdGF0dXNfY29kZSAhPSAyMDA6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICB0b3RhbCA9IDAKICAgICAgICAgICAgd2l0aCBvcGVuKG91dHB1dF9wYXRoLCAnd2InKSBhcyBmaDoKICAgICAgICAgICAgICAgIGZvciBjaHVuayBpbiBkbC5pdGVyX2NvbnRlbnQoMTAyNCAqIDI1Nik6CiAgICAgICAgICAgICAgICAgICAgaWYgY2h1bms6CiAgICAgICAgICAgICAgICAgICAgICAgIHRvdGFsICs9IGxlbihjaHVuaykKICAgICAgICAgICAgICAgICAgICAgICAgaWYgdG90YWwgPiA2MCAqIDEwMjQgKiAxMDI0OgogICAgICAgICAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgICAgICAgICAgICAgZmgud3JpdGUoY2h1bmspCiAgICAgICAgICAgIGlmIHRvdGFsID4gNTBfMDAwIGFuZCBvcy5wYXRoLmdldHNpemUob3V0cHV0X3BhdGgpID4gNTBfMDAwOgogICAgICAgICAgICAgICAgcHJpbnQoZicgICAgICBbT0tdIFJlYWwgUGV4ZWxzIHZpZGVvIHNhdmVkICh7cXVlcnl9KToge291dHB1dF9wYXRofScpCiAgICAgICAgICAgICAgICByZXR1cm4gVHJ1ZQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBvcy5yZW1vdmUob3V0cHV0X3BhdGgpCiAgICAgICAgICAgIGV4Y2VwdCBPU0Vycm9yOgogICAgICAgICAgICAgICAgcGFzcwogICAgICAgIHJldHVybiBGYWxzZQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgIHByaW50KGYnICAgICAgWyFdIFBleGVscyB2aWRlbyBsb29rdXAgZmFpbGVkOiB7ZX0nKQogICAgICAgIHJldHVybiBGYWxzZQoKCmRlZiBfZ2VuZXJhdGVfaW1hZ2VfcGV4ZWxzKHNlYXJjaF90ZXJtOiBzdHIsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlKToKICAgICIiIlRyeSBhIHJlYWwgcGhvdG8gb2YgdGhlIGFjdHVhbCBvYmplY3QvaW52ZW50aW9uIGZyb20gUGV4ZWxzLiBSZXR1cm5zIFRydWUgb24gc3VjY2Vzcy4iIiIKICAgIGlmIG5vdCBQRVhFTFNfQVBJX0tFWSBvciBub3Qgc2VhcmNoX3Rlcm06CiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICB0cnk6CiAgICAgICAgcmVzcCA9IHJlcXVlc3RzLmdldCgKICAgICAgICAgICAgJ2h0dHBzOi8vYXBpLnBleGVscy5jb20vdjEvc2VhcmNoJywKICAgICAgICAgICAgaGVhZGVycz17J0F1dGhvcml6YXRpb24nOiBQRVhFTFNfQVBJX0tFWX0sCiAgICAgICAgICAgIHBhcmFtcz17J3F1ZXJ5Jzogc2VhcmNoX3Rlcm0sICdwZXJfcGFnZSc6IDgsICdvcmllbnRhdGlvbic6ICdwb3J0cmFpdCcgaWYgc2l6ZVsxXSA+IHNpemVbMF0gZWxzZSAnbGFuZHNjYXBlJ30sCiAgICAgICAgICAgIHRpbWVvdXQ9MjAKICAgICAgICApCiAgICAgICAgaWYgcmVzcC5zdGF0dXNfY29kZSA9PSAyMDA6CiAgICAgICAgICAgIGRhdGEgPSByZXNwLmpzb24oKQogICAgICAgICAgICBwaG90b3MgPSBkYXRhLmdldCgncGhvdG9zJywgW10pCiAgICAgICAgICAgIGlmIHBob3RvczoKICAgICAgICAgICAgICAgIGltZ191cmwgPSBwaG90b3NbemxpYi5jcmMzMihvdXRwdXRfcGF0aC5lbmNvZGUoKSkgJSBsZW4ocGhvdG9zKV1bJ3NyYyddWydsYXJnZTJ4J10KICAgICAgICAgICAgICAgIGltZ19yZXNwID0gcmVxdWVzdHMuZ2V0KGltZ191cmwsIHRpbWVvdXQ9MjApCiAgICAgICAgICAgICAgICBpZiBpbWdfcmVzcC5zdGF0dXNfY29kZSA9PSAyMDA6CiAgICAgICAgICAgICAgICAgICAgaWYgX3ZhbGlkYXRlX2FuZF9zYXZlKGltZ19yZXNwLmNvbnRlbnQsIG91dHB1dF9wYXRoLCBzaXplKToKICAgICAgICAgICAgICAgICAgICAgICAgcHJpbnQoZicgICAgICBbT0tdIFJlYWwgUGV4ZWxzIHBob3RvIHNhdmVkOiB7b3V0cHV0X3BhdGh9JykKICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICByZXR1cm4gRmFsc2UKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmJyAgICAgIFshXSBQZXhlbHMgbG9va3VwIGZhaWxlZDoge2V9JykKICAgICAgICByZXR1cm4gRmFsc2UKCgpkZWYgX3ZhbGlkYXRlX2FuZF9zYXZlKGltZ19ieXRlczogYnl0ZXMsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlKToKICAgIHRyeToKICAgICAgICBpbWcgPSBJbWFnZS5vcGVuKEJ5dGVzSU8oaW1nX2J5dGVzKSkuY29udmVydCgiUkdCIikKICAgICAgICBpbWcgPSBpbWcucmVzaXplKHNpemUsIEltYWdlLlJlc2FtcGxpbmcuTEFOQ1pPUykKICAgICAgICBpbWcuc2F2ZShvdXRwdXRfcGF0aCwgIlBORyIpCiAgICAgICAgcmV0dXJuIFRydWUKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmIiAgICAgIFshXSBJbWFnZSBzYXZlIGZhaWxlZDoge2V9IikKICAgICAgICByZXR1cm4gRmFsc2UKCgpfV0FSTkVEID0ge30KCgpkZWYgX2dlbmVyYXRlX2ltYWdlX2h1Z2dpbmdmYWNlKGZ1bGxfcHJvbXB0OiBzdHIsIG91dHB1dF9wYXRoOiBzdHIsIHNpemU6IHR1cGxlKToKICAgIGlmIG5vdCBIRl9BUElfVE9LRU46CiAgICAgICAgaWYgbm90IF9XQVJORUQuZ2V0KCdoZicpOgogICAgICAgICAgICBwcmludCgnICAgICAgWyFdIEhGX0FQSV9UT0tFTiBpcyBub3Qgc2V0IC0gSHVnZ2luZyBGYWNlIGlzIGJlaW5nIHNraXBwZWQnKQogICAgICAgICAgICBfV0FSTkVEWydoZiddID0gVHJ1ZQogICAgICAgIHJldHVybiBGYWxzZQogICAgIyBIRiBubyBsb25nZXIgaGFzIGEgZnJlZSB0aWVyLCBhbmQgaGYtaW5mZXJlbmNlIGRvZXMgbm90IHNlcnZlIHRleHQtdG8taW1hZ2UgbW9kZWxzLgogICAgbW9kZWwgPSBvcy5nZXRlbnYoIkhGX0lNQUdFX01PREVMIiwgImJsYWNrLWZvcmVzdC1sYWJzL0ZMVVguMS1zY2huZWxsIikKICAgIHByb3ZpZGVycyA9IFtwLnN0cmlwKCkgZm9yIHAgaW4gb3MuZ2V0ZW52KCJIRl9JTUFHRV9QUk9WSURFUiIsICJhdXRvLGZhbC1haSIpLnNwbGl0KCIsIikgaWYgcC5zdHJpcCgpXQogICAgZm9yIHByb3ZpZGVyIGluIHByb3ZpZGVyczoKICAgICAgICB0cnk6CiAgICAgICAgICAgIGZyb20gaHVnZ2luZ2ZhY2VfaHViIGltcG9ydCBJbmZlcmVuY2VDbGllbnQKICAgICAgICAgICAgY2xpZW50ID0gSW5mZXJlbmNlQ2xpZW50KHByb3ZpZGVyPXByb3ZpZGVyLCBhcGlfa2V5PUhGX0FQSV9UT0tFTikKICAgICAgICAgICAgaW1nID0gY2xpZW50LnRleHRfdG9faW1hZ2UoZnVsbF9wcm9tcHQsIG1vZGVsPW1vZGVsKQogICAgICAgICAgICBpbWcgPSBpbWcuY29udmVydCgiUkdCIikucmVzaXplKHNpemUsIEltYWdlLlJlc2FtcGxpbmcuTEFOQ1pPUykKICAgICAgICAgICAgaW1nLnNhdmUob3V0cHV0X3BhdGgsICJQTkciKQogICAgICAgICAgICBwcmludChmIiAgICAgIFtPS10gSHVnZ2luZyBGYWNlIGltYWdlIHNhdmVkICh7cHJvdmlkZXJ9KToge291dHB1dF9wYXRofSIpCiAgICAgICAgICAgIHJldHVybiBUcnVlCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgICAgICBwcmludChmIiAgICAgIFshXSBIdWdnaW5nIEZhY2UgKHtwcm92aWRlcn0pIGZhaWxlZDoge3N0cihlKVs6MTYwXX0iKQogICAgcmV0dXJuIEZhbHNlCgoKX1BPTEwgPSB7InQiOiAwLjB9CgoKZGVmIF9nZW5lcmF0ZV9pbWFnZV9wb2xsaW5hdGlvbnMoZnVsbF9wcm9tcHQ6IHN0ciwgb3V0cHV0X3BhdGg6IHN0ciwgc2l6ZTogdHVwbGUsIHNlZWQ6IGludCk6CiAgICB1cmwgPSBmImh0dHBzOi8vaW1hZ2UucG9sbGluYXRpb25zLmFpL3Byb21wdC97cXVvdGUoZnVsbF9wcm9tcHQpfT93aWR0aD17c2l6ZVswXX0maGVpZ2h0PXtzaXplWzFdfSZtb2RlbD1mbHV4JnNlZWQ9e3NlZWR9Jm5vbG9nbz10cnVlIgogICAgIyBQb2xsaW5hdGlvbnMgZnJlZSB0aWVyIGFsbG93cyBhYm91dCAxIGltYWdlIHBlciA0NSBzLCBzbyB3YWl0IDQ2IHMgYnkgZGVmYXVsdC4KICAgIGdhcCA9IGZsb2F0KG9zLmdldGVudigiUE9MTElOQVRJT05TX0dBUCIsICI0NiIpKQogICAgZm9yIGF0dGVtcHQgaW4gcmFuZ2UoMyk6CiAgICAgICAgd2FpdCA9IGdhcCAtICh0aW1lLnRpbWUoKSAtIF9QT0xMWyJ0Il0pCiAgICAgICAgaWYgd2FpdCA+IDA6CiAgICAgICAgICAgIHRpbWUuc2xlZXAod2FpdCkKICAgICAgICB0cnk6CiAgICAgICAgICAgIHByaW50KGYiICAgICAgUG9sbGluYXRpb25zIGF0dGVtcHQge2F0dGVtcHQrMX0vMy4uLiIpCiAgICAgICAgICAgIHJlc3AgPSByZXF1ZXN0cy5nZXQodXJsLCB0aW1lb3V0PTEyMCkKICAgICAgICAgICAgX1BPTExbInQiXSA9IHRpbWUudGltZSgpCiAgICAgICAgICAgIGlmIHJlc3Auc3RhdHVzX2NvZGUgPT0gMjAwIGFuZCBsZW4ocmVzcC5jb250ZW50KSA+IDUwMDA6CiAgICAgICAgICAgICAgICBpZiBfdmFsaWRhdGVfYW5kX3NhdmUocmVzcC5jb250ZW50LCBvdXRwdXRfcGF0aCwgc2l6ZSk6CiAgICAgICAgICAgICAgICAgICAgcHJpbnQoZiIgICAgICBbT0tdIFBvbGxpbmF0aW9ucyBpbWFnZSBzYXZlZDoge291dHB1dF9wYXRofSIpCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIFRydWUKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIHByaW50KGYiICAgICAgWyFdIFBvbGxpbmF0aW9ucyBIVFRQIHtyZXNwLnN0YXR1c19jb2RlfSwge2xlbihyZXNwLmNvbnRlbnQpfSBieXRlczoge3Jlc3AudGV4dFs6MTIwXSFyfSIpCiAgICAgICAgICAgICAgICBpZiByZXNwLnN0YXR1c19jb2RlID09IDQwMjoKICAgICAgICAgICAgICAgICAgICB0aW1lLnNsZWVwKGdhcCkKICAgICAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICAgICAgdGltZS5zbGVlcCg1ICogKGF0dGVtcHQgKyAxKSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgICAgIF9QT0xMWyJ0Il0gPSB0aW1lLnRpbWUoKQogICAgICAgICAgICBwcmludChmIiAgICAgIFshXSBQb2xsaW5hdGlvbnMgYXR0ZW1wdCB7YXR0ZW1wdCsxfSBmYWlsZWQ6IHtlfSIpCiAgICAgICAgICAgIHRpbWUuc2xlZXAoMykKICAgIHJldHVybiBGYWxzZQoKCmRlZiBfZ2VuZXJhdGVfdGl0bGVfY2FyZChsYWJlbDogc3RyLCBvdXRwdXRfcGF0aDogc3RyLCBzaXplOiB0dXBsZSk6CiAgICBwcmludCgiICAgICAgW1dBUk5JTkddIEFsbCBpbWFnZSBnZW5lcmF0aW9uIGZhaWxlZC4gR2VuZXJhdGluZyB0ZXh0IHRpdGxlIGNhcmQgZmFsbGJhY2suIikKICAgIHRyeToKICAgICAgICBmcm9tIFBJTCBpbXBvcnQgSW1hZ2VEcmF3LCBJbWFnZUZvbnQKICAgICAgICBpbWcgPSBJbWFnZS5uZXcoIlJHQiIsIHNpemUsIGNvbG9yPSgzMCwgMzAsIDYwKSkKICAgICAgICBkcmF3ID0gSW1hZ2VEcmF3LkRyYXcoaW1nKQogICAgICAgIHRyeToKICAgICAgICAgICAgZm9udCA9IEltYWdlRm9udC50cnVldHlwZSgiYXNzZXRzL2ZvbnRzL2FyaWFsYmQudHRmIiwgOTApCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgZm9udCA9IEltYWdlRm9udC5sb2FkX2RlZmF1bHQoKQogICAgICAgIGJib3ggPSBkcmF3LnRleHRiYm94KCgwLCAwKSwgbGFiZWwsIGZvbnQ9Zm9udCkKICAgICAgICB0ZXh0X3csIHRleHRfaCA9IGJib3hbMl0gLSBiYm94WzBdLCBiYm94WzNdIC0gYmJveFsxXQogICAgICAgIGRyYXcudGV4dCgoKHNpemVbMF0tdGV4dF93KS8yLCAoc2l6ZVsxXS10ZXh0X2gpLzIpLCBsYWJlbCwgZm9udD1mb250LCBmaWxsPSgyNTUsIDI1NSwgMjU1KSkKICAgICAgICBpbWcuc2F2ZShvdXRwdXRfcGF0aCkKICAgICAgICBwcmludChmIiAgICAgIFtPS10gVGl0bGUgY2FyZCBmYWxsYmFjayBzYXZlZDoge291dHB1dF9wYXRofSIpCiAgICAgICAgcmV0dXJuIFRydWUKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmIiAgICAgIFshXSBUaXRsZSBjYXJkIGZhbGxiYWNrIGZhaWxlZDoge2V9IikKICAgICAgICByZXR1cm4gRmFsc2UKCgpfR0VORVJJQ19XT1JEUyA9IHsicmVhbGlzdGljIiwiZGV0YWlsZWQiLCJpbGx1c3RyYXRpb24iLCJjYXJ0b29uIiwicGhvdG8iLCJwaG90b2dyYXBoaWMiLCJzdHlsZSIsImltYWdlIiwiZHJhd2luZyIsImRyYW1hdGljIiwiY2xvc2luZyIsInNjZW5lIiwicmVsYXRlZCIsInRvIiwib2YiLCJ0aGUiLCJhIiwiYW4iLCJhbmQiLCJ3aXRoIiwic2hvd2luZyIsImRlcGljdGluZyIsImVhcmx5IiwiZXZlbnRzIiwia2V5IiwibW9tZW50IiwibW9kZXJuIiwiZGF5IiwiY29ubmVjdGlvbiJ9CgoKZGVmIF9wZXhlbHNfcXVlcnkocHJvbXB0LCBzcGVjaWZpY19vYmplY3Q9Tm9uZSk6CiAgICAiIiJTZWFyY2ggdGVybXMgZnJvbSB0aGUgY29uY3JldGUgc3ViamVjdCBvZiB0aGUgcHJvbXB0LCBza2lwcGluZyBnZW5lcmljCiAgICBzdHlsZSB3b3JkcyB0aGF0IHJldHVybiB1bnJlbGF0ZWQgc3RvY2sgYXJ0LiBTdG9jayBzZWFyY2ggb25seSB3b3JrcyB3ZWxsCiAgICBvbiBzaG9ydCBwbGFpbiBxdWVyaWVzLCBzbyB1c2UgdGhlIG9iamVjdCBuYW1lIGFsb25lIHdoZW4gd2UgaGF2ZSBpdCAobG9uZwogICAgc2NlbmUgcXVlcmllcyByZXR1cm5lZCB1bnJlbGF0ZWQgY2xpcHMsIGUuZy4gYSBqZXQgZm9yIFZhc2VsaW5lKS4iIiIKICAgIG9iaiA9IChzcGVjaWZpY19vYmplY3Qgb3IgIiIpLnN0cmlwKCkKICAgIGlmIG9iaiBhbmQgbGVuKG9iai5zcGxpdCgpKSA8PSA1OgogICAgICAgIHJldHVybiBvYmoKICAgIHdvcmRzID0gW10KICAgIGZvciBzZWcgaW4gKHByb21wdCBvciAiIikuc3BsaXQoIiwiKToKICAgICAgICB3cyA9IFt3LnN0cmlwKCIuOjshPygpXCInIikgZm9yIHcgaW4gc2VnLnNwbGl0KCldCiAgICAgICAgd3MgPSBbdyBmb3IgdyBpbiB3cyBpZiB3IGFuZCB3Lmxvd2VyKCkgbm90IGluIF9HRU5FUklDX1dPUkRTXQogICAgICAgIGlmIGxlbih3cykgPj0gMjoKICAgICAgICAgICAgd29yZHMgPSB3c1s6NV0KICAgICAgICAgICAgYnJlYWsKICAgIHJldHVybiAiICIuam9pbih3b3JkcykKCgpfU1RBVEUgPSB7Imxhc3RfZ29vZCI6IE5vbmUsICJmYWlscyI6IDB9CgoKZGVmIF9vayhwYXRoKToKICAgIF9TVEFURVsibGFzdF9nb29kIl0gPSBwYXRoCiAgICBfU1RBVEVbImZhaWxzIl0gPSAwCgoKZGVmIGdlbmVyYXRlX2ltYWdlKHByb21wdDogc3RyLCBvdXRwdXRfcGF0aDogc3RyLCBzaXplOiB0dXBsZSA9ICgxOTIwLCAxMDgwKSwgc2VlZDogaW50ID0gNDIsIHNwZWNpZmljX29iamVjdDogc3RyID0gTm9uZSwgYWxsb3dfcGV4ZWxzOiBib29sID0gVHJ1ZSk6CiAgICBpZiBub3QgcHJvbXB0OgogICAgICAgIHN5cy5leGl0KDEpCgogICAgaWYgc3BlY2lmaWNfb2JqZWN0OgogICAgICAgIGZ1bGwgPSBmIntwcm9tcHR9LCBmZWF0dXJpbmcge3NwZWNpZmljX29iamVjdH0sIHJlYWxpc3RpYyBkZXRhaWxlZCBpbGx1c3RyYXRpb24sIG5hdHVyYWwgbGlnaHRpbmcsIGhpZ2ggZGV0YWlsLCBubyBmYW50YXN5IG9yIHNjaS1maSBlbGVtZW50cywgbm8gdGV4dCIKICAgIGVsc2U6CiAgICAgICAgZnVsbCA9IHByb21wdCArICIsIHJlYWxpc3RpYyBwaG90b2dyYXBoeSBzdHlsZSwgbmF0dXJhbCBsaWdodGluZywgaGlnaCBkZXRhaWwsIG5vIGZhbnRhc3kgb3Igc2NpLWZpIGVsZW1lbnRzLCBubyB0ZXh0IgoKICAgIHBleGVsc19xdWVyeSA9IF9wZXhlbHNfcXVlcnkocHJvbXB0LCBzcGVjaWZpY19vYmplY3QpCiAgICBpZiBhbGxvd19wZXhlbHMgYW5kIHBleGVsc19xdWVyeSBhbmQgX2dlbmVyYXRlX2ltYWdlX3BleGVscyhwZXhlbHNfcXVlcnksIG91dHB1dF9wYXRoLCBzaXplKToKICAgICAgICByZXR1cm4gX29rKG91dHB1dF9wYXRoKQoKICAgIGlmIF9nZW5lcmF0ZV9pbWFnZV9jbG91ZGZsYXJlKGZ1bGwsIG91dHB1dF9wYXRoLCBzaXplLCBzZWVkKToKICAgICAgICByZXR1cm4gX29rKG91dHB1dF9wYXRoKQoKICAgIGlmIF9nZW5lcmF0ZV9pbWFnZV9yZXBsaWNhdGUoZnVsbCwgb3V0cHV0X3BhdGgsIHNpemUsIHNlZWQpOgogICAgICAgIHJldHVybiBfb2sob3V0cHV0X3BhdGgpCgogICAgaWYgX2dlbmVyYXRlX2ltYWdlX2h1Z2dpbmdmYWNlKGZ1bGwsIG91dHB1dF9wYXRoLCBzaXplKToKICAgICAgICByZXR1cm4gX29rKG91dHB1dF9wYXRoKQoKICAgIGlmIF9nZW5lcmF0ZV9pbWFnZV9wb2xsaW5hdGlvbnMoZnVsbCwgb3V0cHV0X3BhdGgsIHNpemUsIHNlZWQpOgogICAgICAgIHJldHVybiBfb2sob3V0cHV0X3BhdGgpCgogICAgIyBSYXRlIGxpbWl0cyBvZnRlbiBjbGVhciBhZnRlciBhIHBhdXNlOiBvbmUgbW9yZSBwYXNzIChza2lwcGVkIGFmdGVyIDIgZmFpbHVyZXMgaW4gYSByb3cpCiAgICBpZiBfU1RBVEVbImZhaWxzIl0gPCAyOgogICAgICAgIHByaW50KCIgICAgICBbIV0gQWxsIGltYWdlIHNvdXJjZXMgZmFpbGVkIC0gcGF1c2luZyAyMHMsIHRoZW4gb25lIG1vcmUgdHJ5Li4uIikKICAgICAgICB0aW1lLnNsZWVwKDIwKQogICAgICAgIGlmIChfZ2VuZXJhdGVfaW1hZ2VfY2xvdWRmbGFyZShmdWxsLCBvdXRwdXRfcGF0aCwgc2l6ZSwgc2VlZCArIDEpCiAgICAgICAgICAgICAgICBvciBfZ2VuZXJhdGVfaW1hZ2VfcmVwbGljYXRlKGZ1bGwsIG91dHB1dF9wYXRoLCBzaXplLCBzZWVkICsgMSkKICAgICAgICAgICAgICAgIG9yIF9nZW5lcmF0ZV9pbWFnZV9odWdnaW5nZmFjZShmdWxsLCBvdXRwdXRfcGF0aCwgc2l6ZSkKICAgICAgICAgICAgICAgIG9yIF9nZW5lcmF0ZV9pbWFnZV9wb2xsaW5hdGlvbnMoZnVsbCwgb3V0cHV0X3BhdGgsIHNpemUsIHNlZWQgKyAxKSk6CiAgICAgICAgICAgIHJldHVybiBfb2sob3V0cHV0X3BhdGgpCgogICAgX1NUQVRFWyJmYWlscyJdICs9IDEKICAgIGxhc3QgPSBfU1RBVEVbImxhc3RfZ29vZCJdCiAgICBpZiBsYXN0IGFuZCBvcy5wYXRoLmV4aXN0cyhsYXN0KSBhbmQgbGFzdCAhPSBvdXRwdXRfcGF0aDoKICAgICAgICBzaHV0aWwuY29weWZpbGUobGFzdCwgb3V0cHV0X3BhdGgpCiAgICAgICAgcHJpbnQoZiIgICAgICBbV0FSTklOR10gTm8gaW1hZ2Ugc291cmNlIHdvcmtlZCAtIHJldXNpbmcgdGhpcyB2aWRlbydzIHByZXZpb3VzIGltYWdlIGZvciB7b3V0cHV0X3BhdGh9IikKICAgICAgICByZXR1cm4KCiAgICBsYWJlbCA9IHNwZWNpZmljX29iamVjdCBvciBwcm9tcHQuc3BsaXQoIiwiKVswXVs6NDBdCiAgICBpZiBfZ2VuZXJhdGVfdGl0bGVfY2FyZChsYWJlbCwgb3V0cHV0X3BhdGgsIHNpemUpOgogICAgICAgIHJldHVybgoKICAgIHByaW50KCIgICAgICBbRkFUQUxdIEFsbCBpbWFnZSBtZXRob2RzIGZhaWxlZCIsIGZpbGU9c3lzLnN0ZGVycikKICAgIHN5cy5leGl0KDEpCgoKZGVmIGdlbmVyYXRlX25hcnJhdG9yKHBhdGgsIHNpemU9KDUwMCwgODAwKSk6CiAgICBnZW5lcmF0ZV9pbWFnZSgiY2FydG9vbiBtYXNjb3QsIGdyZWVuIGJhY2tncm91bmQiLCBwYXRoLCBzaXplKQoKCmRlZiBfZHJhd190aHVtYm5haWxfdGV4dChwYXRoLCB0ZXh0KToKICAgICIiIkRyYXcgYmlnIGJvbGQgeWVsbG93IHRleHQgd2l0aCBhIGJsYWNrIHN0cm9rZSBvbiB0aGUgdGh1bWJuYWlsLiIiIgogICAgaWYgbm90IHRleHQ6CiAgICAgICAgcmV0dXJuCiAgICB0cnk6CiAgICAgICAgZnJvbSBQSUwgaW1wb3J0IEltYWdlRHJhdywgSW1hZ2VGb250CiAgICAgICAgd29yZHMgPSBzdHIodGV4dCkucmVwbGFjZSgiXG4iLCAiICIpLnN0cmlwKCkudXBwZXIoKS5zcGxpdCgpWzo0XQogICAgICAgIGlmIG5vdCB3b3JkczoKICAgICAgICAgICAgcmV0dXJuCiAgICAgICAgaW1nID0gSW1hZ2Uub3BlbihwYXRoKS5jb252ZXJ0KCJSR0IiKQogICAgICAgIFcsIEggPSBpbWcuc2l6ZQogICAgICAgIGZvbnRfcGF0aCA9ICJhc3NldHMvZm9udHMvYXJpYWxiZC50dGYiCiAgICAgICAgbWF4X3cgPSBpbnQoVyAqIDAuOTIpCiAgICAgICAgY2hvc2VuID0gTm9uZQogICAgICAgIGZvciBmc2l6ZSBpbiAoMTUwLCAxMjgsIDEwOCwgOTAsIDc0LCA2MCk6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGZvbnQgPSBJbWFnZUZvbnQudHJ1ZXR5cGUoZm9udF9wYXRoLCBmc2l6ZSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIGZvbnQgPSBJbWFnZUZvbnQubG9hZF9kZWZhdWx0KCkKICAgICAgICAgICAgbGluZXMgPSBbIiAiLmpvaW4od29yZHMpXQogICAgICAgICAgICBpZiBsZW4od29yZHMpID4gMjoKICAgICAgICAgICAgICAgIHNwbGl0ID0gKGxlbih3b3JkcykgKyAxKSAvLyAyCiAgICAgICAgICAgICAgICBsaW5lcyA9IFsiICIuam9pbih3b3Jkc1s6c3BsaXRdKSwgIiAiLmpvaW4od29yZHNbc3BsaXQ6XSldCiAgICAgICAgICAgIHdpZGVzdCA9IDAKICAgICAgICAgICAgZm9yIGxuIGluIGxpbmVzOgogICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgIGIgPSBmb250LmdldGJib3gobG4pCiAgICAgICAgICAgICAgICAgICAgd2lkZXN0ID0gbWF4KHdpZGVzdCwgYlsyXSAtIGJbMF0pCiAgICAgICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgICAgIHdpZGVzdCA9IG1heCh3aWRlc3QsIGxlbihsbikgKiBmc2l6ZSAvLyAyKQogICAgICAgICAgICBpZiB3aWRlc3QgPD0gbWF4X3c6CiAgICAgICAgICAgICAgICBjaG9zZW4gPSAoZm9udCwgbGluZXMsIGZzaXplKQogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICBpZiBjaG9zZW4gaXMgTm9uZToKICAgICAgICAgICAgY2hvc2VuID0gKEltYWdlRm9udC50cnVldHlwZShmb250X3BhdGgsIDYwKSwgWyIgIi5qb2luKHdvcmRzKV0sIDYwKQogICAgICAgIGZvbnQsIGxpbmVzLCBmc2l6ZSA9IGNob3NlbgogICAgICAgIGxpbmVfaCA9IGludChmc2l6ZSAqIDEuMTIpCiAgICAgICAgdG9wID0gaW50KEggKiAwLjA1KQogICAgICAgIGJhbmRfdG9wID0gbWF4KDAsIHRvcCAtIGludChmc2l6ZSAqIDAuMTgpKQogICAgICAgIGJhbmRfYm90dG9tID0gbWluKEgsIHRvcCArIGxpbmVfaCAqIGxlbihsaW5lcykgKyBpbnQoZnNpemUgKiAwLjE4KSkKICAgICAgICBvdmVybGF5ID0gSW1hZ2UubmV3KCJSR0JBIiwgaW1nLnNpemUsICgwLCAwLCAwLCAwKSkKICAgICAgICBvZCA9IEltYWdlRHJhdy5EcmF3KG92ZXJsYXkpCiAgICAgICAgb2QucmVjdGFuZ2xlKFswLCBiYW5kX3RvcCwgVywgYmFuZF9ib3R0b21dLCBmaWxsPSgwLCAwLCAwLCAxNTApKQogICAgICAgIGltZyA9IEltYWdlLmFscGhhX2NvbXBvc2l0ZShpbWcuY29udmVydCgiUkdCQSIpLCBvdmVybGF5KS5jb252ZXJ0KCJSR0IiKQogICAgICAgIGRyYXcgPSBJbWFnZURyYXcuRHJhdyhpbWcpCiAgICAgICAgeSA9IHRvcAogICAgICAgIHN0cm9rZSA9IG1heCg0LCBmc2l6ZSAvLyAxMikKICAgICAgICBmb3IgbG4gaW4gbGluZXM6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGIgPSBkcmF3LnRleHRiYm94KCgwLCAwKSwgbG4sIGZvbnQ9Zm9udCwgc3Ryb2tlX3dpZHRoPXN0cm9rZSkKICAgICAgICAgICAgICAgIHcgPSBiWzJdIC0gYlswXQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgdyA9IGxlbihsbikgKiBmc2l6ZSAvLyAyCiAgICAgICAgICAgIHggPSAoVyAtIHcpIC8vIDIKICAgICAgICAgICAgZHJhdy50ZXh0KCh4LCB5KSwgbG4sIGZvbnQ9Zm9udCwgZmlsbD0oMjU1LCAyMjQsIDApLCBzdHJva2Vfd2lkdGg9c3Ryb2tlLCBzdHJva2VfZmlsbD0oMCwgMCwgMCkpCiAgICAgICAgICAgIHkgKz0gbGluZV9oCiAgICAgICAgaW1nLnNhdmUocGF0aCwgIlBORyIpCiAgICAgICAgcHJpbnQoZiIgICAgICBbT0tdIFRodW1ibmFpbCB0ZXh0IGFkZGVkOiB7JyAnLmpvaW4od29yZHMpfSIpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgcHJpbnQoZiIgICAgICBbIV0gVGh1bWJuYWlsIHRleHQgZmFpbGVkIChub24tZmF0YWwpOiB7ZX0iKQoKCmRlZiBnZW5lcmF0ZV90aHVtYm5haWwodGl0bGUsIHBhdGgsIHNpemU9KDEyODAsIDcyMCksIHNwZWNpZmljX29iamVjdD1Ob25lLCBhbGxvd19wZXhlbHM9RmFsc2UsIHRleHQ9Tm9uZSk6CiAgICBzdWJqZWN0ID0gc3BlY2lmaWNfb2JqZWN0IG9yIHRpdGxlCiAgICBwcm9tcHQgPSBmIllvdVR1YmUgdGh1bWJuYWlsIHN0eWxlLCByZWFsaXN0aWMgZGV0YWlsZWQgaWxsdXN0cmF0aW9uIG9mIHtzdWJqZWN0fSwgcHJvbWluZW50bHkgY2VudGVyZWQsIGJvbGQgZHJhbWF0aWMgbGlnaHRpbmcsIGhpZ2ggY29udHJhc3QsIGV5ZS1jYXRjaGluZywgbm8gdGV4dCBvdmVybGF5cyIKICAgIGdlbmVyYXRlX2ltYWdlKHByb21wdCwgcGF0aCwgc2l6ZSwgc3BlY2lmaWNfb2JqZWN0PXN1YmplY3QsIGFsbG93X3BleGVscz1hbGxvd19wZXhlbHMpCiAgICBfZHJhd190aHVtYm5haWxfdGV4dChwYXRoLCB0ZXh0IG9yICIgIi5qb2luKHN0cih0aXRsZSkuc3BsaXQoKVs6NF0pKQogICAgIyBUaGUgZnJlZSBpbWFnZSBzb3VyY2VzIHN0YW1wIGEgY29ybmVyIHdhdGVybWFyayBldmVuIHdoZW4gYXNrZWQgbm90IHRvLgogICAgIyBTdHJpcCBpdCwgYW5kIG1ha2Ugc3VyZSB0aGUgdGl0bGUgdGV4dCBpcyBhY3R1YWxseSByZWFkYWJsZS4KICAgIHRyeToKICAgICAgICBmcm9tIHNjcmlwdHMudGh1bWJuYWlsX2d1YXJkIGltcG9ydCBjbGVhbl90aHVtYm5haWwKICAgICAgICBjbGVhbl90aHVtYm5haWwocGF0aCwgdGV4dCBvciAiICIuam9pbihzdHIodGl0bGUpLnNwbGl0KClbOjRdKSkKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludChmIiAgICAgIFshXSBUaHVtYm5haWwgZ3VhcmQgZmFpbGVkIChub24tZmF0YWwpOiB7ZX0iKQoKCmRlZiBkb3dubG9hZF9yZWFsX2ltYWdlKHVybCwgcGF0aCwgc2l6ZSk6CiAgICB0cnk6CiAgICAgICAgcmVzcCA9IHJlcXVlc3RzLmdldCh1cmwsIHRpbWVvdXQ9MTUpCiAgICAgICAgaWYgcmVzcC5zdGF0dXNfY29kZSA9PSAyMDA6CiAgICAgICAgICAgIGltZyA9IEltYWdlLm9wZW4oQnl0ZXNJTyhyZXNwLmNvbnRlbnQpKS5jb252ZXJ0KCJSR0IiKQogICAgICAgICAgICBpbWcgPSBpbWcucmVzaXplKHNpemUsIEltYWdlLlJlc2FtcGxpbmcuTEFOQ1pPUykKICAgICAgICAgICAgaW1nLnNhdmUocGF0aCwgIlBORyIpCiAgICAgICAgICAgIHJldHVybiBUcnVlCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHBhc3MKICAgIHJldHVybiBGYWxzZQo=
+import sys, time, os, base64, requests, zlib, shutil
+from io import BytesIO
+from PIL import Image
+from urllib.parse import quote
+
+PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
+REPLICATE_API_TOKEN = os.getenv('REPLICATE_API_TOKEN', '')
+HF_API_TOKEN = os.getenv('HF_API_TOKEN', '')
+CLOUDFLARE_ACCOUNT_ID = os.getenv('CLOUDFLARE_ACCOUNT_ID', '')
+CLOUDFLARE_API_TOKEN = os.getenv('CLOUDFLARE_API_TOKEN', '')
+
+
+def _fit_and_save(img_bytes: bytes, output_path: str, size: tuple):
+    """Center-crop the image to the target aspect ratio, then resize.
+    This keeps faces and subjects undistorted when the source is square."""
+    try:
+        img = Image.open(BytesIO(img_bytes)).convert("RGB")
+        target_ratio = size[0] / size[1]
+        src_ratio = img.width / img.height
+        if src_ratio > target_ratio:
+            new_w = max(1, int(round(img.height * target_ratio)))
+            left = (img.width - new_w) // 2
+            img = img.crop((left, 0, left + new_w, img.height))
+        elif src_ratio < target_ratio:
+            new_h = max(1, int(round(img.width / target_ratio)))
+            top = (img.height - new_h) // 2
+            img = img.crop((0, top, img.width, top + new_h))
+        img = img.resize(size, Image.Resampling.LANCZOS)
+        img.save(output_path, "PNG")
+        return True
+    except Exception as e:
+        print(f"      [!] Image save failed: {e}")
+        return False
+
+
+def _generate_image_cloudflare(full_prompt: str, output_path: str, size: tuple, seed: int):
+    """Cloudflare Workers AI (FLUX.1 schnell). Free plan: 10,000 neurons per day
+    (about 170 images), no credit card. Needs CLOUDFLARE_ACCOUNT_ID and
+    CLOUDFLARE_API_TOKEN secrets."""
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        if not _WARNED.get('cf'):
+            print('      [!] Cloudflare image API is not set (CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN) - skipped')
+            _WARNED['cf'] = True
+        return False
+    model = os.getenv('CF_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell')
+    url = f'https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/{model}'
+    try:
+        resp = requests.post(
+            url,
+            headers={'Authorization': f'Bearer {CLOUDFLARE_API_TOKEN}', 'Content-Type': 'application/json'},
+            json={'prompt': full_prompt[:2048], 'steps': 4},
+            timeout=90,
+        )
+        if resp.status_code != 200:
+            print(f'      [!] Cloudflare HTTP {resp.status_code}: {resp.text[:160]}')
+            return False
+        ctype = resp.headers.get('content-type', '')
+        if ctype.startswith('image/'):
+            img_bytes = resp.content
+        else:
+            data = resp.json()
+            b64 = ((data.get('result') or {}).get('image')) if isinstance(data, dict) else None
+            if not b64:
+                print(f'      [!] Cloudflare gave no image: {str(data)[:160]}')
+                return False
+            img_bytes = base64.b64decode(b64)
+        if _fit_and_save(img_bytes, output_path, size):
+            print(f'      [OK] Cloudflare FLUX image saved: {output_path}')
+            return True
+        return False
+    except Exception as e:
+        print(f'      [!] Cloudflare image failed: {str(e)[:160]}')
+        return False
+
+
+def _generate_image_replicate(full_prompt: str, output_path: str, size: tuple, seed: int):
+    """Replicate (FLUX.1 schnell). Paid, about $0.003 per image. Uses the
+    REPLICATE_API_TOKEN secret that was already wired into the workflows."""
+    if not REPLICATE_API_TOKEN:
+        return False
+    ratio = size[0] / size[1]
+    aspect = '1:1' if abs(ratio - 1) < 0.05 else ('16:9' if ratio > 1 else '9:16')
+    model = os.getenv('REPLICATE_IMAGE_MODEL', 'black-forest-labs/flux-schnell')
+    try:
+        resp = requests.post(
+            f'https://api.replicate.com/v1/models/{model}/predictions',
+            headers={
+                'Authorization': f'Bearer {REPLICATE_API_TOKEN}',
+                'Content-Type': 'application/json',
+                'Prefer': 'wait',
+            },
+            json={'input': {
+                'prompt': full_prompt[:2000],
+                'aspect_ratio': aspect,
+                'output_format': 'png',
+                'output_quality': 100,
+                'num_outputs': 1,
+            }},
+            timeout=90,
+        )
+        if resp.status_code not in (200, 201):
+            print(f'      [!] Replicate HTTP {resp.status_code}: {resp.text[:160]}')
+            return False
+        pred = resp.json()
+        for _ in range(30):
+            status = pred.get('status')
+            if status in ('succeeded', 'failed', 'canceled'):
+                break
+            time.sleep(2)
+            poll = requests.get(
+                f"https://api.replicate.com/v1/predictions/{pred.get('id')}",
+                headers={'Authorization': f'Bearer {REPLICATE_API_TOKEN}'}, timeout=30,
+            )
+            pred = poll.json()
+        if pred.get('status') != 'succeeded':
+            print(f"      [!] Replicate did not finish: {pred.get('status')} {str(pred.get('error'))[:120]}")
+            return False
+        out = pred.get('output')
+        if isinstance(out, list):
+            out = out[0] if out else None
+        if not out:
+            print('      [!] Replicate gave no output URL')
+            return False
+        img_resp = requests.get(out, timeout=60)
+        if img_resp.status_code != 200:
+            print(f'      [!] Replicate download HTTP {img_resp.status_code}')
+            return False
+        if _fit_and_save(img_resp.content, output_path, size):
+            print(f'      [OK] Replicate FLUX image saved: {output_path}')
+            return True
+        return False
+    except Exception as e:
+        print(f'      [!] Replicate image failed: {str(e)[:160]}')
+        return False
+
+
+def fetch_pexels_video(prompt: str, specific_object: str, output_path: str, size: tuple):
+    """Download a free stock video clip (B-roll) from Pexels with the same
+    PEXELS_API_KEY. Returns True when a usable clip was saved."""
+    if not PEXELS_API_KEY:
+        return False
+    query = _pexels_query(prompt, specific_object)
+    if not query:
+        return False
+    try:
+        resp = requests.get(
+            'https://api.pexels.com/videos/search',
+            headers={'Authorization': PEXELS_API_KEY},
+            params={'query': query, 'per_page': 10, 'orientation': 'portrait' if size[1] > size[0] else 'landscape'},
+            timeout=20,
+        )
+        if resp.status_code != 200:
+            return False
+        videos = resp.json().get('videos', [])
+        if not videos:
+            return False
+        target_ratio = size[0] / size[1]
+        start = zlib.crc32(output_path.encode()) % len(videos)
+        for v in videos[start:] + videos[:start]:
+            vw, vh = v.get('width') or 0, v.get('height') or 0
+            if vw < 640 or vh < 360 or vh == 0:
+                continue
+            if abs((vw / vh) - target_ratio) > 0.25:
+                continue
+            if not (3 <= (v.get('duration') or 0) <= 30):
+                continue
+            files = [f for f in (v.get('video_files') or []) if f.get('link') and f.get('file_type') == 'video/mp4']
+            if not files:
+                continue
+            # Prefer a file close to the target width (not the 4K file).
+            files.sort(key=lambda f: abs((f.get('width') or 0) - size[0]))
+            best = None
+            for f in files:
+                if (f.get('width') or 0) >= min(size[0], 1280):
+                    best = f
+                    break
+            best = best or files[0]
+            if (best.get('size') or 0) > 60 * 1024 * 1024:
+                continue
+            dl = requests.get(best['link'], timeout=90, stream=True)
+            if dl.status_code != 200:
+                continue
+            total = 0
+            with open(output_path, 'wb') as fh:
+                for chunk in dl.iter_content(1024 * 256):
+                    if chunk:
+                        total += len(chunk)
+                        if total > 60 * 1024 * 1024:
+                            break
+                        fh.write(chunk)
+            if total > 50_000 and os.path.getsize(output_path) > 50_000:
+                print(f'      [OK] Real Pexels video saved ({query}): {output_path}')
+                return True
+            try:
+                os.remove(output_path)
+            except OSError:
+                pass
+        return False
+    except Exception as e:
+        print(f'      [!] Pexels video lookup failed: {e}')
+        return False
+
+
+def _generate_image_pexels(search_term: str, output_path: str, size: tuple):
+    """Try a real photo of the actual object/invention from Pexels. Returns True on success."""
+    if not PEXELS_API_KEY or not search_term:
+        return False
+    try:
+        resp = requests.get(
+            'https://api.pexels.com/v1/search',
+            headers={'Authorization': PEXELS_API_KEY},
+            params={'query': search_term, 'per_page': 8, 'orientation': 'portrait' if size[1] > size[0] else 'landscape'},
+            timeout=20
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            photos = data.get('photos', [])
+            if photos:
+                img_url = photos[zlib.crc32(output_path.encode()) % len(photos)]['src']['large2x']
+                img_resp = requests.get(img_url, timeout=20)
+                if img_resp.status_code == 200:
+                    if _validate_and_save(img_resp.content, output_path, size):
+                        print(f'      [OK] Real Pexels photo saved: {output_path}')
+                        return True
+        return False
+    except Exception as e:
+        print(f'      [!] Pexels lookup failed: {e}')
+        return False
+
+
+def _validate_and_save(img_bytes: bytes, output_path: str, size: tuple):
+    try:
+        img = Image.open(BytesIO(img_bytes)).convert("RGB")
+        img = img.resize(size, Image.Resampling.LANCZOS)
+        img.save(output_path, "PNG")
+        return True
+    except Exception as e:
+        print(f"      [!] Image save failed: {e}")
+        return False
+
+
+_WARNED = {}
+
+
+def _generate_image_huggingface(full_prompt: str, output_path: str, size: tuple):
+    if not HF_API_TOKEN:
+        if not _WARNED.get('hf'):
+            print('      [!] HF_API_TOKEN is not set - Hugging Face is being skipped')
+            _WARNED['hf'] = True
+        return False
+    # HF no longer has a free tier, and hf-inference does not serve text-to-image models.
+    model = os.getenv("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell")
+    providers = [p.strip() for p in os.getenv("HF_IMAGE_PROVIDER", "auto,fal-ai").split(",") if p.strip()]
+    for provider in providers:
+        try:
+            from huggingface_hub import InferenceClient
+            client = InferenceClient(provider=provider, api_key=HF_API_TOKEN)
+            img = client.text_to_image(full_prompt, model=model)
+            img = img.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+            img.save(output_path, "PNG")
+            print(f"      [OK] Hugging Face image saved ({provider}): {output_path}")
+            return True
+        except Exception as e:
+            print(f"      [!] Hugging Face ({provider}) failed: {str(e)[:160]}")
+    return False
+
+
+_POLL = {"t": 0.0}
+
+
+def _generate_image_pollinations(full_prompt: str, output_path: str, size: tuple, seed: int):
+    url = f"https://image.pollinations.ai/prompt/{quote(full_prompt)}?width={size[0]}&height={size[1]}&model=flux&seed={seed}&nologo=true"
+    # Pollinations free tier allows about 1 image per 45 s, so wait 46 s by default.
+    gap = float(os.getenv("POLLINATIONS_GAP", "46"))
+    for attempt in range(3):
+        wait = gap - (time.time() - _POLL["t"])
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            print(f"      Pollinations attempt {attempt+1}/3...")
+            resp = requests.get(url, timeout=120)
+            _POLL["t"] = time.time()
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                if _validate_and_save(resp.content, output_path, size):
+                    print(f"      [OK] Pollinations image saved: {output_path}")
+                    return True
+            else:
+                print(f"      [!] Pollinations HTTP {resp.status_code}, {len(resp.content)} bytes: {resp.text[:120]!r}")
+                if resp.status_code == 402:
+                    time.sleep(gap)
+                else:
+                    time.sleep(5 * (attempt + 1))
+        except Exception as e:
+            _POLL["t"] = time.time()
+            print(f"      [!] Pollinations attempt {attempt+1} failed: {e}")
+            time.sleep(3)
+    return False
+
+
+def _generate_title_card(label: str, output_path: str, size: tuple):
+    print("      [WARNING] All image generation failed. Generating text title card fallback.")
+    try:
+        from PIL import ImageDraw, ImageFont
+        img = Image.new("RGB", size, color=(30, 30, 60))
+        draw = ImageDraw.Draw(img)
+        try:
+            font = ImageFont.truetype("assets/fonts/arialbd.ttf", 90)
+        except Exception:
+            font = ImageFont.load_default()
+        bbox = draw.textbbox((0, 0), label, font=font)
+        text_w, text_h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        draw.text(((size[0]-text_w)/2, (size[1]-text_h)/2), label, font=font, fill=(255, 255, 255))
+        img.save(output_path)
+        print(f"      [OK] Title card fallback saved: {output_path}")
+        return True
+    except Exception as e:
+        print(f"      [!] Title card fallback failed: {e}")
+        return False
+
+
+_GENERIC_WORDS = {"realistic","detailed","illustration","cartoon","photo","photographic","style","image","drawing","dramatic","closing","scene","related","to","of","the","a","an","and","with","showing","depicting","early","events","key","moment","modern","day","connection"}
+
+
+def _pexels_query(prompt, specific_object=None):
+    """Search terms from the concrete subject of the prompt, skipping generic
+    style words that return unrelated stock art. Stock search only works well
+    on short plain queries, so use the object name alone when we have it (long
+    scene queries returned unrelated clips, e.g. a jet for Vaseline)."""
+    obj = (specific_object or "").strip()
+    if obj and len(obj.split()) <= 5:
+        return obj
+    words = []
+    for seg in (prompt or "").split(","):
+        ws = [w.strip(".:;!?()\"'") for w in seg.split()]
+        ws = [w for w in ws if w and w.lower() not in _GENERIC_WORDS]
+        if len(ws) >= 2:
+            words = ws[:5]
+            break
+    return " ".join(words)
+
+
+_STATE = {"last_good": None, "fails": 0}
+
+
+def _ok(path):
+    _STATE["last_good"] = path
+    _STATE["fails"] = 0
+
+
+def generate_image(prompt: str, output_path: str, size: tuple = (1920, 1080), seed: int = 42, specific_object: str = None, allow_pexels: bool = True):
+    if not prompt:
+        sys.exit(1)
+
+    if specific_object:
+        full = f"{prompt}, featuring {specific_object}, realistic detailed illustration, natural lighting, high detail, no fantasy or sci-fi elements, no text"
+    else:
+        full = prompt + ", realistic photography style, natural lighting, high detail, no fantasy or sci-fi elements, no text"
+
+    pexels_query = _pexels_query(prompt, specific_object)
+    if allow_pexels and pexels_query and _generate_image_pexels(pexels_query, output_path, size):
+        return _ok(output_path)
+
+    if _generate_image_cloudflare(full, output_path, size, seed):
+        return _ok(output_path)
+
+    if _generate_image_replicate(full, output_path, size, seed):
+        return _ok(output_path)
+
+    if _generate_image_huggingface(full, output_path, size):
+        return _ok(output_path)
+
+    if _generate_image_pollinations(full, output_path, size, seed):
+        return _ok(output_path)
+
+    # Rate limits often clear after a pause: one more pass (skipped after 2 failures in a row)
+    if _STATE["fails"] < 2:
+        print("      [!] All image sources failed - pausing 20s, then one more try...")
+        time.sleep(20)
+        if (_generate_image_cloudflare(full, output_path, size, seed + 1)
+                or _generate_image_replicate(full, output_path, size, seed + 1)
+                or _generate_image_huggingface(full, output_path, size)
+                or _generate_image_pollinations(full, output_path, size, seed + 1)):
+            return _ok(output_path)
+
+    _STATE["fails"] += 1
+    last = _STATE["last_good"]
+    if last and os.path.exists(last) and last != output_path:
+        shutil.copyfile(last, output_path)
+        print(f"      [WARNING] No image source worked - reusing this video's previous image for {output_path}")
+        return
+
+    label = specific_object or prompt.split(",")[0][:40]
+    if _generate_title_card(label, output_path, size):
+        return
+
+    print("      [FATAL] All image methods failed", file=sys.stderr)
+    sys.exit(1)
+
+
+def generate_narrator(path, size=(500, 800)):
+    generate_image("cartoon mascot, green background", path, size)
+
+
+def _draw_thumbnail_text(path, text):
+    """Draw big bold yellow text with a black stroke on the thumbnail."""
+    if not text:
+        return
+    try:
+        from PIL import ImageDraw, ImageFont
+        words = str(text).replace("\n", " ").strip().upper().split()[:4]
+        if not words:
+            return
+        img = Image.open(path).convert("RGB")
+        W, H = img.size
+        font_path = "assets/fonts/arialbd.ttf"
+        max_w = int(W * 0.92)
+        chosen = None
+        for fsize in (150, 128, 108, 90, 74, 60):
+            try:
+                font = ImageFont.truetype(font_path, fsize)
+            except Exception:
+                font = ImageFont.load_default()
+            lines = [" ".join(words)]
+            if len(words) > 2:
+                split = (len(words) + 1) // 2
+                lines = [" ".join(words[:split]), " ".join(words[split:])]
+            widest = 0
+            for ln in lines:
+                try:
+                    b = font.getbbox(ln)
+                    widest = max(widest, b[2] - b[0])
+                except Exception:
+                    widest = max(widest, len(ln) * fsize // 2)
+            if widest <= max_w:
+                chosen = (font, lines, fsize)
+                break
+        if chosen is None:
+            chosen = (ImageFont.truetype(font_path, 60), [" ".join(words)], 60)
+        font, lines, fsize = chosen
+        line_h = int(fsize * 1.12)
+        top = int(H * 0.05)
+        band_top = max(0, top - int(fsize * 0.18))
+        band_bottom = min(H, top + line_h * len(lines) + int(fsize * 0.18))
+        overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        od.rectangle([0, band_top, W, band_bottom], fill=(0, 0, 0, 150))
+        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        y = top
+        stroke = max(4, fsize // 12)
+        for ln in lines:
+            try:
+                b = draw.textbbox((0, 0), ln, font=font, stroke_width=stroke)
+                w = b[2] - b[0]
+            except Exception:
+                w = len(ln) * fsize // 2
+            x = (W - w) // 2
+            draw.text((x, y), ln, font=font, fill=(255, 224, 0), stroke_width=stroke, stroke_fill=(0, 0, 0))
+            y += line_h
+        img.save(path, "PNG")
+        print(f"      [OK] Thumbnail text added: {' '.join(words)}")
+    except Exception as e:
+        print(f"      [!] Thumbnail text failed (non-fatal): {e}")
+
+
+def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False, text=None):
+    subject = specific_object or title
+    prompt = f"YouTube thumbnail style, realistic detailed illustration of {subject}, prominently centered, bold dramatic lighting, high contrast, eye-catching, no text overlays"
+    generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
+    _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
+    # The free image sources stamp a corner watermark even when asked not to.
+    # Strip it, and make sure the title text is actually readable.
+    try:
+        from scripts.thumbnail_guard import clean_thumbnail
+        clean_thumbnail(path, text or " ".join(str(title).split()[:4]))
+    except Exception as e:
+        print(f"      [!] Thumbnail guard failed (non-fatal): {e}")
+
+
+def download_real_image(url, path, size):
+    try:
+        resp = requests.get(url, timeout=15)
+        if resp.status_code == 200:
+            img = Image.open(BytesIO(resp.content)).convert("RGB")
+            img = img.resize(size, Image.Resampling.LANCZOS)
+            img.save(path, "PNG")
+            return True
+    except Exception:
+        pass
+    return False
