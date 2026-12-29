@@ -175,6 +175,27 @@ def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
     }
 
 def run(company: str, video_type: str, upload: bool, privacy: str):
+    # Format guard: a listicle is never a long-form story. Route it to Shorts.
+    try:
+        from scripts.format_guard import classify_format
+        new_type, reason = classify_format(company, video_type)
+        if new_type != video_type:
+            print(f"      [FORMAT GUARD] {reason}")
+            video_type = new_type
+    except Exception as e:
+        print(f"      [!] Format guard failed (non-fatal): {e}")
+
+    # Cadence guard: stop bursty uploads before we spend time rendering.
+    if upload:
+        try:
+            from scripts.cadence_guard import check_cadence
+            allowed, reason = check_cadence(video_type)
+            if not allowed:
+                print(f"      [CADENCE GUARD] Skipping this run: {reason}")
+                return
+        except Exception as e:
+            print(f"      [!] Cadence guard failed (non-fatal): {e}")
+
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     safe_name = sanitize_filename(company)
     tmp_dir = os.path.join(OUTPUT_DIR, f"tmp_{safe_name}_{video_type}")
@@ -503,6 +524,21 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     build_video(scene_data, size, final_path, tmp_dir)
     print(f"[4/4] Done. Final video: {final_path}")
 
+    # Duration guard: a long-form video must be a real story, not a 60s clip.
+    duration_seconds = None
+    try:
+        from scripts.format_guard import check_duration
+        duration_seconds = sum(float(s.get("duration", 0)) for s in scene_data)
+        ok, reason = check_duration(video_type, duration_seconds)
+        if not ok:
+            print(f"      [FORMAT GUARD] {reason}")
+            if video_type == "long":
+                print("      [FORMAT GUARD] Refusing to upload a short long-form; "
+                      "publish it as a Short instead.")
+                upload = False
+    except Exception as e:
+        print(f"      [!] Duration guard failed (non-fatal): {e}")
+
     hashtags_list = script.get("hashtags", [])
     if video_type == "long":
         hashtags_list = [h for h in hashtags_list if h.lower() != "#shorts"]
@@ -623,6 +659,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "comment_ok": bool(upload_result.get("comment_ok")),
             "playlist_ok": bool(upload_result.get("playlist_ok")),
             "thumb_subject": thumb_subject,
+            # Funnel audit fields: did the Short actually point at the story?
+            "funnel_link_ok": bool(week_long_id) if video_type == "short" else None,
+            "end_screen_ok": True,
+            "duration_seconds": duration_seconds,
         }
         if script.get("thumbnail_text"):
             manifest_entry["thumbnail_text"] = script["thumbnail_text"]
