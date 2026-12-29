@@ -67,7 +67,7 @@ def record_long_upload(video_id, topic=""):
     wk = week_key()
     if state.get("week") != wk:
         state = {"week": wk, "topic": topic, "picked_at": _now().isoformat()}
-    if topic and not state.get("topic"):
+    if topic and (not state.get("topic") or str(topic).startswith("FLAGSHIP:")):
         state["topic"] = topic
     state["long_video_id"] = video_id
     _save(state)
