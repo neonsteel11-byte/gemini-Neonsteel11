@@ -5224,7 +5224,7 @@
     ],
     "variant_index": 0,
     "optimized": false,
-    "privacy": "public",
+    "privacy": "unlisted",
     "requested_privacy": "public",
     "auto_published": false,
     "held_for_thumbnail": false,
@@ -5234,7 +5234,9 @@
     "playlist_ok": true,
     "thumb_subject": "History's Dumbest Wars",
     "thumbnail_text": "ABSURD WARS",
-    "published_after_fix": true
+    "published_after_fix": true,
+    "replaced_by": "odqMGsiLfFk",
+    "replaced_at": "2026-12-29T22:06:18.491581+00:00"
   },
   {
     "video_id": "odqMGsiLfFk",
