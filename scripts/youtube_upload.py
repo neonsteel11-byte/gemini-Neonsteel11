@@ -74,14 +74,37 @@ def wait_for_processed(youtube, video_id, max_wait=300, interval=10):
     return False
 
 
-def verify_live_thumbnail(video_id, local_path, attempts=8, delay=8):
+def _api_thumbnail_url(youtube, video_id):
+    """Current thumbnail URL from the Data API. For private or fresh uploads
+    the plain i.ytimg.com/vi/<id>/maxresdefault.jpg path returns HTTP 404; the
+    signed URL in snippet.thumbnails works."""
+    resp = youtube.videos().list(part="snippet", id=video_id).execute()
+    items = resp.get("items") or []
+    if not items:
+        return None
+    thumbs = (items[0].get("snippet") or {}).get("thumbnails") or {}
+    for key in ("maxres", "standard", "high", "medium", "default"):
+        url = (thumbs.get(key) or {}).get("url")
+        if url:
+            return url
+    return None
+
+
+def verify_live_thumbnail(video_id, local_path, attempts=8, delay=8, youtube=None):
     """Confirm that the image YouTube shows for the video is our thumbnail
     (not the default frame it picks). Returns (ok, message)."""
-    url = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
+    plain_url = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
     last = "no reply from the thumbnail server"
     for i in range(attempts):
         try:
             from PIL import Image
+            url = None
+            if youtube is not None:
+                try:
+                    url = _api_thumbnail_url(youtube, video_id)
+                except Exception:
+                    url = None
+            url = url or plain_url
             r = requests.get(url, params={"cb": int(time.time() * 1000)}, timeout=15,
                              headers={"User-Agent": "Mozilla/5.0"})
             if r.status_code == 200 and len(r.content) > 5000:
@@ -221,7 +244,7 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
                 print(f"      [OK] Thumbnail set for {video_id}")
                 if not wait_for_processed(youtube, video_id):
                     print("      [!] YouTube is still processing the upload after 5 minutes.")
-                ok, msg = verify_live_thumbnail(video_id, thumbnail_path)
+                ok, msg = verify_live_thumbnail(video_id, thumbnail_path, youtube=youtube)
                 if ok:
                     print(f"      [OK] Thumbnail check: {msg}")
                     result["thumb_ok"] = True
