@@ -708,43 +708,112 @@ def _flagship_issues(data, parts, num_scenes, min_body_words=75, min_close_words
     return issues
 
 
+def _flagship_issues(data, parts, num_scenes, min_body_words=75, min_close_words=40, min_total_words=1150):
+    """List what is wrong with a flagship script, or [] when it is full length
+    and covers every part. The old prompt let the model return a 6:57 video
+    with no intro and a 7-word duplicate last scene, so the result is checked
+    before it is used."""
+    scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
+    if len(scenes) != num_scenes:
+        return [f"has {len(scenes)} scenes, need exactly {num_scenes}"]
+    narr = [re.sub(r"\s+", " ", str(s.get("narration") or "")).strip() for s in scenes]
+    issues = []
+    empty = [i + 1 for i, n in enumerate(narr) if not n]
+    if empty:
+        issues.append(f"empty narration in scenes {empty}")
+        return issues
+    words = [len(n.split()) for n in narr]
+    body_end = 1 + 2 * len(parts)
+    if words[0] < min_body_words:
+        issues.append(f"scene 1 (intro) has {words[0]} words, need at least {min_body_words}")
+    for i in range(1, body_end):
+        if words[i] < min_body_words:
+            issues.append(f"scene {i + 1} has {words[i]} words, need at least {min_body_words}")
+    if words[-1] < min_close_words:
+        issues.append(f"last scene (close) has {words[-1]} words, need at least {min_close_words}")
+    low_scenes = [n.lower() for n in narr]
+    for j, part in enumerate(parts):
+        key = re.sub(r"\s*\(.*?\)", "", str(part)).strip().lower()
+        a, b = 1 + 2 * j, 2 + 2 * j
+        if key and not any(key in low_scenes[i] for i in (a, b) if i < len(low_scenes)):
+            issues.append(f"part '{part}' is never named in its own two scenes")
+    if len(set(n.lower() for n in narr)) != len(narr):
+        issues.append("two scenes have the same narration")
+    total = sum(words)
+    if total < min_total_words:
+        issues.append(f"total narration is {total} words, need at least {min_total_words} for an 8-minute episode")
+    return issues
+
+
+def _flagship_json(prompt, temperature=0.7, timeout=180):
+    """One Groq call that must return a JSON object."""
+    resp = _post_with_retry(
+        GROQ_URL,
+        headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+        json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
+              "temperature": temperature, "response_format": {"type": "json_object"}},
+        timeout=timeout,
+    )
+    resp_data = resp.json()
+    if not resp_data.get("choices"):
+        raise RuntimeError("Groq reply had no choices")
+    return json.loads(resp_data["choices"][0]["message"]["content"])
+
+
+def _facts_for_part(part, facts):
+    """The fact block for one part (main.py sends 'Name: text' lines)."""
+    for block in str(facts or "").split("\n"):
+        if block.strip().lower().startswith(str(part).strip().lower() + ":"):
+            return block.strip()
+    return str(facts or "").strip() or "(none available)"
+
+
 def generate_flagship_script(topic, parts, facts, video_type="long"):
-    """One long full-knowledge flagship script: intro, two scenes per part, close."""
+    """One long full-knowledge flagship script: intro, two scenes per part, close.
+
+    Groq's free tier answers in short scenes when asked for all 16 at once, so
+    the script is written in small calls: one for the intro + close + metadata,
+    then one call per part (2 scenes, 85-105 words each). Each part is length
+    checked and asked again if it is short. main.py's extra CTA scene carries
+    the single subscribe ask and the end screen, so no scene says 'subscribe'.
+    """
     parts = [str(p).strip() for p in (parts or []) if str(p).strip()]
     if not parts:
         parts = [str(topic)]
-    # Scene 1 intro + 2 scenes per part + 1 close. The subscribe line and the end
-    # screen come from main.py's extra CTA scene, so the script must not repeat it.
     num_scenes = 2 + 2 * len(parts)
-    body_end = 1 + 2 * len(parts)
-    part_lines = "\n".join(f"{i + 1}. {p}" for i, p in enumerate(parts))
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
-    prompt = f"""Write one long, complete YouTube video script for a flagship episode about: {topic}.
-This is the channel's full-knowledge video for viewers of all ages. It must cover every event below in full.
+    part_list = "; ".join(parts)
+    style_rules = (
+        "Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, "
+        "no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a "
+        "clear link between facts. Write like a warm, friendly human talking to a friend: use contractions "
+        "and an occasional small 'haha' or 'heh' only when something is genuinely funny.\n"
+        "Accuracy rules: use ONLY dates, names, places and numbers that appear in the facts. Copy every name "
+        "exactly as the facts spell it. If the facts do not support a detail (for example a decade), leave it "
+        "out. Never invent a year, a name or a number.\n"
+        "All ages: safe for children and adults."
+    )
 
-Events, in order:
-{part_lines}
+    # ---------- Step 1: metadata + intro + close ----------
+    meta_prompt = f"""Write the opening and closing of one long YouTube video script for a flagship episode about: {topic}.
+The episode covers {len(parts)} events, in this order: {part_list}.
 
-Real facts (use ONLY dates, names, places and numbers that appear in these facts; leave out anything not in them):
+Real facts for the episode (use ONLY what is here):
 {facts or "(none available)"}
 
-Length: EXACTLY {num_scenes} scenes. Scenes 1 to {body_end} must each have 80-100 words of spoken narration.
-The last scene must have 50-70 words. The whole script must be at least 1300 words.
-Structure:
-- Scene 1 (intro): open at once on the single most absurd fact from the whole list. Name the topic and say that the video covers all {len(parts)} events, naming them quickly. No greeting, no question.
-- Scenes 2 to {body_end}: exactly 2 scenes for each event above, in the same order.
-  Scene A: what happened, where and when, with real names, dates and numbers.
-  Scene B: how it grew, how it ended, and the strange result or legacy today.
-- Scene {num_scenes} (close): a plain close on what these stories show. Do NOT ask viewers to subscribe or say 'subscribe' anywhere: a separate closing card asks once after this scene.
+Write:
+1. "intro": ONE scene, 90-110 words of spoken narration. Open at once on the single most absurd fact from
+   the whole list. Say what the episode covers and name all {len(parts)} events quickly. No greeting, no question.
+2. "close": ONE scene, 50-70 words. A plain close on what these stories show. Do NOT ask viewers to subscribe
+   and do NOT use the word 'subscribe' anywhere: a separate closing card asks once after this scene.
 
-Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a clear link between facts. Write like a warm, friendly human talking to a friend: use contractions and an occasional small 'haha' or 'heh' only when something is genuinely funny.
-Accuracy rules: use ONLY dates, names, places and numbers that appear in the facts. Copy every name exactly as the facts spell it. If the facts do not support a detail (for example a decade), leave it out. Never invent a year, a name or a number.
+{style_rules}
 Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits. Keep each title at 65 characters or less. Make it curious and specific to THIS video and talk to the viewer.
 Hook rules: the spoken hook works in the first 2 seconds. 6-9 words. No greeting, no question.
 
-Return ONLY valid JSON in EXACTLY this structure:
+Return ONLY valid JSON with EXACTLY this shape:
 {{
   "title_variants": ["curiosity title for THIS video, max 65 characters", "title built on a surprising fact from THIS video, max 65 characters", "title built on a contradiction or surprise, max 65 characters"],
   "description": "short video description",
@@ -752,53 +821,139 @@ Return ONLY valid JSON in EXACTLY this structure:
   "hook": "spoken opening line, 6-9 words, no greeting, no question",
   "hashtags": ["#history", "#facts", "#allages"],
   "seo_tags": ["history", "true story"],
-  "scenes": [
-    {{"narration": "80-100 words of spoken narration for this scene (50-70 words for the last scene), no scene numbers", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short on-screen caption, 2-5 words"}}
-  ]
+  "intro": {{"narration": "90-110 words", "image_prompt": "specific realistic visual", "on_screen_text": "short caption, 2-5 words"}},
+  "close": {{"narration": "50-70 words", "image_prompt": "specific realistic visual", "on_screen_text": "short caption, 2-5 words"}}
 }}
+Do not use the word 'subscribe' in the intro or close."""
 
-Do not skip any field. Do not speak scene numbers. Include all {len(parts)} events in order. Do not write the word 'subscribe' in any scene."""
-
+    meta = None
     for attempt in range(3):
         try:
-            print(f"      Calling Groq API for flagship script (attempt {attempt + 1}/3)...")
-            resp = _post_with_retry(
-                GROQ_URL,
-                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
-                json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
-                      "temperature": 0.7, "response_format": {"type": "json_object"}},
-                timeout=180,
-            )
-            resp_data = resp.json()
-            if not resp_data.get("choices"):
-                continue
-            data = json.loads(resp_data["choices"][0]["message"]["content"])
-            scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
-            data["scenes"] = scenes
-            issues = _flagship_issues(data, parts, num_scenes)
+            print(f"      Calling Groq API for flagship intro + close (attempt {attempt + 1}/3)...")
+            data = _flagship_json(meta_prompt)
+            intro = data.get("intro") if isinstance(data.get("intro"), dict) else {}
+            close = data.get("close") if isinstance(data.get("close"), dict) else {}
+            inar = re.sub(r"\s+", " ", str(intro.get("narration") or "")).strip()
+            cnar = re.sub(r"\s+", " ", str(close.get("narration") or "")).strip()
+            issues = []
+            if len(inar.split()) < 80:
+                issues.append(f"intro has {len(inar.split())} words, need 90-110")
+            if len(cnar.split()) < 45:
+                issues.append(f"close has {len(cnar.split())} words, need 50-70")
+            if "subscribe" in (inar + " " + cnar).lower():
+                issues.append("intro or close says 'subscribe'")
             if issues:
-                print(f"      [!] Flagship script rejected: {'; '.join(issues)}; asking again.")
+                print(f"      [!] Flagship intro/close rejected: {'; '.join(issues)}; asking again.")
+                time.sleep(4)
                 continue
-            for idx, scene in enumerate(data["scenes"]):
-                scene.setdefault("narration", f"Here is another key detail about {topic}.")
-                scene.setdefault("image_prompt", f"realistic detailed illustration related to {topic}")
-                scene.setdefault("on_screen_text", "")
-            data.setdefault("title_variants", [f"{len(parts)} True Stories That Sound Made Up"])
-            data.setdefault("description", f"The full story: {topic}.")
-            data.setdefault("thumbnail_text", f"{len(parts)} DUMB WARS")
-            data.setdefault("hook", f"{len(parts)} real conflicts started over nothing.")
-            data.setdefault("company", topic)
-            data.setdefault("hashtags", ["#history", "#facts", "#allages"])
-            data.setdefault("seo_tags", ["history", "true story", "all ages"])
-            _clean_title_variants(data, [
-                f"{len(parts)} Dumb Conflicts That Really Happened"[:80],
-                f"{len(parts)} Wars Fought Over Almost Nothing"[:80],
-                "Strange Wars That Really Happened"[:80],
-            ])
-            total_words = sum(len(str(s.get("narration") or "").split()) for s in data["scenes"])
-            print(f"      [OK] Flagship script generated: {len(data['scenes'])} scenes, {total_words} words")
-            return data
+            intro["narration"] = inar
+            close["narration"] = cnar
+            meta = data
+            break
         except Exception as e:
-            print(f"      [!] Flagship API Error (attempt {attempt + 1}): {e}")
+            print(f"      [!] Flagship intro/close error (attempt {attempt + 1}): {e}")
+            time.sleep(4)
 
-    _refuse_fallback()
+    if meta is None:
+        _refuse_fallback()
+
+    intro = meta.get("intro") or {}
+    close = meta.get("close") or {}
+    scenes = [{
+        "narration": intro["narration"],
+        "image_prompt": intro.get("image_prompt") or f"realistic detailed illustration of the title scene for {topic}",
+        "on_screen_text": intro.get("on_screen_text") or topic,
+    }]
+
+    # ---------- Step 2: two scenes per part, one call per part ----------
+    for j, part in enumerate(parts):
+        key = re.sub(r"\s*\(.*?\)", "", str(part)).strip().lower()
+        part_prompt = f"""Write exactly 2 scenes of a long YouTube video script about: {topic}.
+This is part {j + 1} of {len(parts)}: {part}.
+
+Scene 1 (what happened): where and when it happened, with the real names, dates and numbers.
+Scene 2 (how it grew and ended): how it grew, how it ended, and the strange result or legacy today.
+Each scene must have 85-105 words of spoken narration. Do not write fewer than 85 words in a scene.
+Say the name '{part}' plainly in the narration. Never say 'subscribe'. Never speak scene numbers.
+
+Real facts for this part (use ONLY dates, names, places and numbers that appear here):
+{_facts_for_part(part, facts)}
+
+{style_rules}
+Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
+
+Return ONLY valid JSON with EXACTLY this shape:
+{{
+  "scenes": [
+    {{"narration": "85-105 words of spoken narration, first scene", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short caption, 2-5 words"}},
+    {{"narration": "85-105 words of spoken narration, second scene", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short caption, 2-5 words"}}
+  ]
+}}"""
+        got = None
+        for attempt in range(3):
+            try:
+                print(f"      Calling Groq API for flagship part {j + 1}/{len(parts)} ({part}) (attempt {attempt + 1}/3)...")
+                pd = _flagship_json(part_prompt + ("\nWrite longer scenes: each scene must have 85-105 words." if attempt else ""))
+                psc = [s for s in (pd.get("scenes") or []) if isinstance(s, dict)]
+                issues = []
+                if len(psc) != 2:
+                    issues.append(f"has {len(psc)} scenes, need exactly 2")
+                else:
+                    nn = [re.sub(r"\s+", " ", str(s.get("narration") or "")).strip() for s in psc]
+                    for k, n in enumerate(nn):
+                        if len(n.split()) < 75:
+                            issues.append(f"scene {k + 1} has {len(n.split())} words, need 85-105")
+                    if key and key not in " ".join(nn).lower():
+                        issues.append(f"the part name '{part}' is never said")
+                    if any("subscribe" in n.lower() for n in nn):
+                        issues.append("a scene says 'subscribe'")
+                if issues:
+                    print(f"      [!] Flagship part {j + 1} ({part}) rejected: {'; '.join(issues)}; asking again.")
+                    time.sleep(4)
+                    continue
+                for k, s in enumerate(psc):
+                    s["narration"] = re.sub(r"\s+", " ", str(s.get("narration") or "")).strip()
+                    s.setdefault("image_prompt", f"realistic detailed illustration related to {part}")
+                    s.setdefault("on_screen_text", part if k == 0 else "Legacy")
+                got = psc
+                print(f"      [OK] Flagship part {j + 1}/{len(parts)} ({part}): "
+                      f"{sum(len(s['narration'].split()) for s in got)} words")
+                break
+            except Exception as e:
+                print(f"      [!] Flagship part {j + 1} error (attempt {attempt + 1}): {e}")
+                time.sleep(4)
+        if got is None:
+            _refuse_fallback()
+        scenes.extend(got)
+        time.sleep(3)  # stay under Groq's tokens-per-minute limit
+
+    scenes.append({
+        "narration": close["narration"],
+        "image_prompt": close.get("image_prompt") or f"realistic detailed illustration of the closing thought for {topic}",
+        "on_screen_text": close.get("on_screen_text") or "What They Teach",
+    })
+
+    data = meta
+    data["scenes"] = scenes
+    issues = _flagship_issues(data, parts, num_scenes)
+    if issues:
+        print(f"      [!] Flagship script failed the final check: {'; '.join(issues)}")
+        _refuse_fallback()
+    for idx, scene in enumerate(data["scenes"]):
+        scene.setdefault("image_prompt", f"realistic detailed illustration related to {topic}")
+        scene.setdefault("on_screen_text", "")
+    data.setdefault("title_variants", [f"{len(parts)} True Stories That Sound Made Up"])
+    data.setdefault("description", f"The full story: {topic}.")
+    data.setdefault("thumbnail_text", f"{len(parts)} DUMB WARS")
+    data.setdefault("hook", f"{len(parts)} real conflicts started over nothing.")
+    data.setdefault("company", topic)
+    data.setdefault("hashtags", ["#history", "#facts", "#allages"])
+    data.setdefault("seo_tags", ["history", "true story", "all ages"])
+    _clean_title_variants(data, [
+        f"{len(parts)} Dumb Conflicts That Really Happened"[:80],
+        f"{len(parts)} Wars Fought Over Almost Nothing"[:80],
+        "Strange Wars That Really Happened"[:80],
+    ])
+    total_words = sum(len(str(s.get("narration") or "").split()) for s in data["scenes"])
+    print(f"      [OK] Flagship script generated: {len(data['scenes'])} scenes, {total_words} words")
+    return data
