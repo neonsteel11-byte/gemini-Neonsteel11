@@ -50,6 +50,11 @@ def main():
         # burned YouTube quota on every run and blocked uploads).
         if entry.get("auto_published") or entry.get("privacy", "private") != "private":
             continue
+        # A video held because its thumbnail was not checked must never go
+        # public on the review timer. fix_missing_extras publishes it instead.
+        if entry.get("thumb_ok") is False:
+            print(f"      {entry['video_id']}: held -- thumbnail not checked yet, skipping.")
+            continue
 
         uploaded_at = datetime.fromisoformat(entry["uploaded_at"])
         age_hours = (now - uploaded_at).total_seconds() / 3600
