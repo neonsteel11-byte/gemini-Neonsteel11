@@ -14,7 +14,7 @@ on:
         options: ["true", "false"]
         default: "true"
   schedule:
-    - cron: '20 8 * * *'  # 08:20 UTC daily
+    - cron: "20 8 * * *"  # 08:20 UTC daily
 
 jobs:
   fix-extras:
