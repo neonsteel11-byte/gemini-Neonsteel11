@@ -1,0 +1,15 @@
+Recent videos (last 14 days) with a missing thumbnail or first comment: 4. Dry run: False
+
+  sa-2sDFqmTo 'You Use Slinky Every Day Without Knowing Its History' | thumbnail: ok | first comment: missing
+    -> first comment posted.
+
+  wUkykqnhXZU "Electric guitar pickup: teen's accidental sound boost" | thumbnail: ok | first comment: missing
+    -> first comment posted.
+
+  1c6aCaVDiqA 'Microwave Oven: The Accidental Kitchen Revolution' | thumbnail: ok | first comment: missing
+    -> first comment posted.
+
+  bEJlMFONzug 'You Use Prussian Blue Every Day Without Knowing It' | thumbnail: ok | first comment: missing
+    -> first comment posted.
+
+Done. Fixed 0 thumbnail(s) and 4 first comment(s), failed 0. Still missing: 0. Dry run: False

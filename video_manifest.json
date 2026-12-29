@@ -5073,7 +5073,7 @@
     "buzzfy_generation": 1,
     "sticker": "\"How did a mistake become a slinky?\"",
     "thumb_ok": true,
-    "comment_ok": false,
+    "comment_ok": true,
     "thumb_subject": "Richard James holding or next to Slinky",
     "thumbnail_text": "THE SLINKY MISTAKE"
   },
@@ -5098,7 +5098,7 @@
     "content_format": "listicle",
     "subject": "electric guitar pickup",
     "thumb_ok": true,
-    "comment_ok": false,
+    "comment_ok": true,
     "thumb_subject": "electric guitar pickup",
     "thumbnail_text": "THE GUITAR MISTAKE"
   },
@@ -5123,7 +5123,7 @@
     "content_format": "listicle",
     "subject": "microwave oven",
     "thumb_ok": true,
-    "comment_ok": false,
+    "comment_ok": true,
     "thumb_subject": "microwave oven",
     "thumbnail_text": "MELTED CANDY BAR"
   },
@@ -5147,7 +5147,7 @@
     "auto_published": false,
     "content_format": "invention_history",
     "thumb_ok": true,
-    "comment_ok": false,
+    "comment_ok": true,
     "thumb_subject": "Prussian Blue",
     "thumbnail_text": "THE BLUE MISTAKE"
   },
