@@ -1,62 +1,57 @@
-[1/4] Generating script for 'LISTICLE:Everyday Things That Were Invented by Teenagers' (short)...
-      Listicle mode: Everyday Things That Were Invented by Teenagers
+[1/4] Generating script for 'LISTICLE:Things You Touch Every Day With Insane Backstories' (short)...
+      Listicle mode: Things You Touch Every Day With Insane Backstories
       Calling Groq API for single-story short (attempt 1/2)...
-      [OK] Single-story script generated: electric guitar pickup (5 scenes)
-      Title: Electric guitar pickup: teen's accidental sound boost
-      Visual seed: 253500
+      [OK] Single-story script generated: microwave oven (5 scenes)
+      Title: Microwave Oven: The Accidental Kitchen Revolution
+      Visual seed: 903099
       Scenes: 5
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 8 word timings captured
-      hook audio duration: 3.74s: Electric guitar pickup born from a teen's accident
+      Voice: Edge TTS, 9 word timings captured
+      hook audio duration: 4.25s: Microwave oven emerged from a melted candy bar accident
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 1 audio duration: 9.72s
+      Voice: Edge TTS, 18 word timings captured
+      scene 1 audio duration: 10.39s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 29 word timings captured
-      scene 2 audio duration: 10.58s
+      Voice: Edge TTS, 18 word timings captured
+      scene 2 audio duration: 10.49s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 20 word timings captured
-      scene 3 audio duration: 9.72s
+      scene 3 audio duration: 9.74s
       scene 3: generating images...
-      [!] Cloudflare HTTP 400: {"errors":[{"message":"AiError: AiError: Input prompt contains NSFW content. (20c2fb55-97d8-4aa4-8d53-90ea068ce670)","code":8007}],"success":false,"result":{},"
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b32e033-2589ecf21b699252164dc246;239
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b32e033-39b7aea95c1a39a377401a13;80d
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 21 word timings captured
-      scene 4 audio duration: 11.28s
+      scene 4 audio duration: 9.38s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 5 audio duration: 7.66s
+      Voice: Edge TTS, 15 word timings captured
+      scene 5 audio duration: 7.99s
       scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
@@ -64,16 +59,16 @@
       Voice: Edge TTS, 6 word timings captured
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1404).
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 53.60s, 3.22s long)
+      [OK] Scene 7: captions hidden (starts at 53.14s, 3.22s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 56.82s
-      [CHECK] Actual rendered file duration (ffprobe): 56.833333s
-[4/4] Done. Final video: output/LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short.mp4
-      Platform-specific captions saved: output/LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short_captions.txt
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/thumbnail.png
-      [OK] Thumbnail text added: ELECTRIC PICKUP
-      [OK] Thumbnail generated: output/tmp_LISTICLE_Everyday_Things_That_Were_Invented_by_Teenagers_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=wUkykqnhXZU
-      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=wUkykqnhXZU&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
+      Expected final duration before render: 56.36s
+      [CHECK] Actual rendered file duration (ffprobe): 56.375000s
+[4/4] Done. Final video: output/LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short.mp4
+      Platform-specific captions saved: output/LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short_captions.txt
+      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/thumbnail.png
+      [OK] Thumbnail text added: MICROWAVE SURPRISE
+      [OK] Thumbnail generated: output/tmp_LISTICLE_Things_You_Touch_Every_Day_With_Insane_Backstories_short/thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=1c6aCaVDiqA
+      [!] Thumbnail upload failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=1c6aCaVDiqA&alt=json&uploadType=media returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       [!] First comment failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.". Details: "[{'message': 'The request cannot be completed because you have exceeded your <a href="/youtube/data/getting-started#quota">quota</a>.', 'domain': 'youtube.quota', 'reason': 'quotaExceeded'}]">
       Logged to video_manifest.json for performance tracking.
