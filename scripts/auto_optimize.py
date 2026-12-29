@@ -118,6 +118,12 @@ def generate_new_thumbnail(company, output_path):
         if resp.status_code == 200:
             with open(output_path, "wb") as f:
                 f.write(resp.content)
+            # Pollinations stamps a corner watermark even with nologo=true.
+            try:
+                from scripts.thumbnail_guard import clean_thumbnail
+                clean_thumbnail(output_path, company)
+            except Exception:
+                pass
             return True
     except:
         pass

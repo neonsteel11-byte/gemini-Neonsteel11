@@ -468,6 +468,13 @@ def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allo
     prompt = f"YouTube thumbnail style, realistic detailed illustration of {subject}, prominently centered, bold dramatic lighting, high contrast, eye-catching, no text overlays"
     generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
     _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
+    # The free image sources stamp a corner watermark even when asked not to.
+    # Strip it, and make sure the title text is actually readable.
+    try:
+        from scripts.thumbnail_guard import clean_thumbnail
+        clean_thumbnail(path, text or " ".join(str(title).split()[:4]))
+    except Exception as e:
+        print(f"      [!] Thumbnail guard failed (non-fatal): {e}")
 
 
 def download_real_image(url, path, size):

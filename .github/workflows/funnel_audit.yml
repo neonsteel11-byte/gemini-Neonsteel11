@@ -1,0 +1,20 @@
+name: Funnel audit
+
+# Weekly check that every Short points at the long-form story, and that no
+# listicle or sub-5-minute clip is sitting in the long-form slot.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 14 * * 0'   # Sunday 14:00 UTC
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Run funnel audit
+        run: python -u -m scripts.funnel_audit
