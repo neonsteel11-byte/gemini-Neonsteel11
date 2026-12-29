@@ -1,11 +1,52 @@
 [
-  {"video_id": "bEJlMFONzug", "file": "bEJlMFONzug.png", "text": "THE BLUE MISTAKE"},
-  {"video_id": "1c6aCaVDiqA", "file": "1c6aCaVDiqA.png", "text": "MELTED CANDY BAR"},
-  {"video_id": "wUkykqnhXZU", "file": "wUkykqnhXZU.png", "text": "THE GUITAR MISTAKE"},
-  {"video_id": "sa-2sDFqmTo", "file": "sa-2sDFqmTo.png", "text": "THE SLINKY MISTAKE"},
-  {"video_id": "V0wIxPuaIp0", "file": "V0wIxPuaIp0.png", "text": "THE BURR MISTAKE"},
-  {"video_id": "VKx1ydfAIBA", "file": "VKx1ydfAIBA.png", "text": "THE MOLD MISTAKE"},
-  {"video_id": "Fevz6aQ2lLk", "file": "Fevz6aQ2lLk.png", "text": "ACCIDENTAL CURE"},
-  {"video_id": "XJSguwbH8HA", "file": "XJSguwbH8HA.png", "text": "8 MISTAKES THAT WORKED"},
-  {"video_id": "3xz6m5Z2qiQ", "file": "3xz6m5Z2qiQ.png", "text": "THE ELIXIR MISTAKE"}
+  {
+    "video_id": "bEJlMFONzug",
+    "file": "bEJlMFONzug.png",
+    "text": "THE BLUE MISTAKE"
+  },
+  {
+    "video_id": "1c6aCaVDiqA",
+    "file": "1c6aCaVDiqA.png",
+    "text": "MELTED CANDY BAR"
+  },
+  {
+    "video_id": "wUkykqnhXZU",
+    "file": "wUkykqnhXZU.png",
+    "text": "THE GUITAR MISTAKE"
+  },
+  {
+    "video_id": "sa-2sDFqmTo",
+    "file": "sa-2sDFqmTo.png",
+    "text": "THE SLINKY MISTAKE"
+  },
+  {
+    "video_id": "V0wIxPuaIp0",
+    "file": "V0wIxPuaIp0.png",
+    "text": "THE BURR MISTAKE"
+  },
+  {
+    "video_id": "VKx1ydfAIBA",
+    "file": "VKx1ydfAIBA.png",
+    "text": "THE MOLD MISTAKE"
+  },
+  {
+    "video_id": "Fevz6aQ2lLk",
+    "file": "Fevz6aQ2lLk.png",
+    "text": "ACCIDENTAL CURE"
+  },
+  {
+    "video_id": "XJSguwbH8HA",
+    "file": "XJSguwbH8HA.png",
+    "text": "8 MISTAKES THAT WORKED"
+  },
+  {
+    "video_id": "3xz6m5Z2qiQ",
+    "file": "3xz6m5Z2qiQ.png",
+    "text": "THE ELIXIR MISTAKE"
+  },
+  {
+    "video_id": "Ro7u8Con3Ms",
+    "file": "Ro7u8Con3Ms.png",
+    "text": "7 DUMB WARS"
+  }
 ]

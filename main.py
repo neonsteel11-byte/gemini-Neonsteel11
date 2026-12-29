@@ -184,6 +184,9 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     # Buzzfy variant mode: a re-edited Short of an earlier winner. scripts/buzzfy.py sets these.
     variant_of = (os.getenv("BUZZFY_VARIANT_OF") or "").strip()
     sticker_text = (os.getenv("BUZZFY_STICKER") or "").strip()
+    # Keep the full topic string (FLAGSHIP:title|part|...) for the weekly state,
+    # so this week's Shorts can reuse it after company is shortened below.
+    weekly_topic_arg = company
 
     print(f"[1/4] Generating script for '{company}' ({video_type})...")
     
@@ -600,7 +603,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             playlist_title=playlist_for(title),
         )
         if video_type == "long":
-            weekly_story.record_long_upload(video_id, company)
+            weekly_story.record_long_upload(video_id, weekly_topic_arg)
         manifest = _load_manifest()
         manifest_entry = {
             "video_id": video_id,
