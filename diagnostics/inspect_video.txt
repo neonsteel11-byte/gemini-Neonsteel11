@@ -1,42 +1,42 @@
-Inspect video opAWPr-CjLM
-Title: 7 Ridiculous Wars That Changed Nothing
-Channel: Accidental Genius  Published: 2026-12-29T20:51:02Z
+Inspect video odqMGsiLfFk
+Title: 7 Real Wars That Started Over Almost Nothing
+Channel: Accidental Genius  Published: 2026-12-29T22:04:31Z
 Privacy: public  Upload: processed
-Duration ISO: PT10M42S  = 642 seconds
+Duration ISO: PT11M18S  = 678 seconds
 Captions: false  Definition: hd
 Statistics: {'viewCount': '0', 'likeCount': '0', 'dislikeCount': '0', 'favoriteCount': '0', 'commentCount': '1'}
-Thumbnails: {"default": {"url": "https://i.ytimg.com/vi/opAWPr-CjLM/default.jpg", "width": 120, "height": 90}, "medium": {"url": "https://i.ytimg.com/vi/opAWPr-CjLM/mqdefault.jpg", "width": 320, "height": 180}, "high": {"url": "https://i.ytimg.com/vi/opAWPr-CjLM/hqdefault.jpg", "width": 480, "height": 360}, "standard": {"url": "https://i.ytimg.com/vi/opAWPr-CjLM/sddefault.jpg", "width": 640, "height": 480}, "maxres": {"url": "https://i.ytimg.com/vi/opAWPr-CjLM/maxresdefault.jpg", "width": 1280, "height": 720}}
+Thumbnails: {"default": {"url": "https://i.ytimg.com/vi/odqMGsiLfFk/default.jpg", "width": 120, "height": 90}, "medium": {"url": "https://i.ytimg.com/vi/odqMGsiLfFk/mqdefault.jpg", "width": 320, "height": 180}, "high": {"url": "https://i.ytimg.com/vi/odqMGsiLfFk/hqdefault.jpg", "width": 480, "height": 360}, "standard": {"url": "https://i.ytimg.com/vi/odqMGsiLfFk/sddefault.jpg", "width": 640, "height": 480}, "maxres": {"url": "https://i.ytimg.com/vi/odqMGsiLfFk/maxresdefault.jpg", "width": 1280, "height": 720}}
 
 === DESCRIPTION ===
-7 Ridiculous Wars That Changed Nothing
-Explore seven of history's most pointless wars, from the War of the Oranges to the Cod Wars, and see why they make great lessons in absurdity.
+7 Real Wars That Started Over Almost Nothing
+Seven true stories of history's strangest conflicts, from a bucket and a pig to a war against birds. A calm, fact-filled look for viewers of every age, with sources from Wikipedia.
 Accidental Genius -- the true stories of history's dumbest mistakes. New story every Tuesday.
 If you want next week's story, subscribe.
 
 Chapters:
-0:00 THE BUCKET WAR
-0:40 1801 Conflict
-1:18 Lasting Legacy
-2:01 Pig War sparks
-2:45 Peace settled
-3:27 Border Standoff
-4:07 Peaceful End
-4:46 1325 Battle
-5:31 Historic Bucket
-6:12 Blockade Begins
-6:52 Peace Brokered
-7:26 Emu War Begins
-8:09 War Ends
-8:45 Fishing Clash
-9:29 Legacy Zone
-10:13 LESSONS LEARNED
+0:00 7 DUMB WARS
+0:43 1801: Oranges
+1:28 Badajoz and Olivenza
+2:07 Pig War Begins
+2:51 Peace and 1872 Ruling
+3:36 Honey War Standoff
+4:18 Supreme Court Ruling
+4:58 The Bucket Myth
+5:42 Battle of Zappolino
+6:23 Pastry War Blockade
+7:06 Peace and a Small Shop
+7:43 Emu War Begins
+8:25 Army Gives Up
+9:08 Cod Wars at Sea
+10:00 The 200-Mile Win
+10:46 What They Teach
 
 #history #sillywars #didyouknow
 === END DESCRIPTION ===
 
 Caption tracks: 1
-  - id=AUieDablToFE8epgDvXX9f3RIBryppQHb-Pt_pa7eIV_O_jCSlU lang=en kind=asr name=
-Downloaded caption track AUieDablToFE8epgDvXX9f3RIBryppQHb-Pt_pa7eIV_O_jCSlU to diagnostics/transcript.vtt (79169 chars)
+  - id=AUieDaZe0dPmK4mqRiuNMySMK527zMyzwqILVGT48Zkkcaa8l7s lang=en kind=asr name=
+Downloaded caption track AUieDaZe0dPmK4mqRiuNMySMK527zMyzwqILVGT48Zkkcaa8l7s to diagnostics/transcript.vtt (83159 chars)
 
 === yt-dlp ===
-metadata rc=1:  ERROR: [youtube] opAWPr-CjLM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://git
+metadata rc=1:  ERROR: [youtube] odqMGsiLfFk: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://git
