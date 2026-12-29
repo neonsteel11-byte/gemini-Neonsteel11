@@ -1,0 +1,43 @@
+Inspect video Ro7u8Con3Ms
+Title: The Most Ridiculous Wars in History Explained
+Channel: Accidental Genius  Published: 2026-12-29T10:25:11Z
+Privacy: public  Upload: processed
+Duration ISO: PT6M57S  = 417 seconds
+Captions: false  Definition: hd
+Statistics: {'viewCount': '0', 'likeCount': '0', 'dislikeCount': '0', 'favoriteCount': '0', 'commentCount': '1'}
+Thumbnails: {"default": {"url": "https://i.ytimg.com/vi/Ro7u8Con3Ms/default.jpg", "width": 120, "height": 90}, "medium": {"url": "https://i.ytimg.com/vi/Ro7u8Con3Ms/mqdefault.jpg", "width": 320, "height": 180}, "high": {"url": "https://i.ytimg.com/vi/Ro7u8Con3Ms/hqdefault.jpg", "width": 480, "height": 360}, "standard": {"url": "https://i.ytimg.com/vi/Ro7u8Con3Ms/sddefault.jpg", "width": 640, "height": 480}, "maxres": {"url": "https://i.ytimg.com/vi/Ro7u8Con3Ms/maxresdefault.jpg", "width": 1280, "height": 720}}
+
+=== DESCRIPTION ===
+The Most Ridiculous Wars in History Explained
+A calm, fact‑filled look at seven of history's most absurd wars, from the War of the Oranges to the Cod Wars.
+Accidental Genius -- the true stories of history's dumbest mistakes. New story every Tuesday.
+If you want next week's story, subscribe.
+
+Chapters:
+0:00 War of the Bucket
+0:35 Legacy
+1:01 War of the Oranges
+1:35 Result
+1:59 Pig War
+2:28 Resolution
+2:52 Honey War
+3:22 Supreme Court
+3:44 Pastry War
+4:11 Aftermath
+4:34 Emu War
+5:03 Legacy
+5:28 Cod Wars
+6:00 Outcome
+6:21 What they teach
+6:46 Subscribe
+6:49 Part 17
+
+#history #sillywars #didyouknow
+=== END DESCRIPTION ===
+
+Caption tracks: 1
+  - id=AUieDaaoiaxCX3LKOZWgVSWlAOM9PNxxdRJSU_-9L0nDqHGbYzU lang=en kind=asr name=
+Downloaded caption track AUieDaaoiaxCX3LKOZWgVSWlAOM9PNxxdRJSU_-9L0nDqHGbYzU to diagnostics/transcript.vtt (50724 chars)
+
+=== yt-dlp ===
+metadata rc=1:  ERROR: [youtube] Ro7u8Con3Ms: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://git
