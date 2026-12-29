@@ -7,8 +7,9 @@
     nothing (#fyp, #foryou, #viral, ...) are removed.
 
 Each videos.update costs 50 of the 10,000 daily API units, so each run is
-limited (TAG_LIMIT, default 100). Run again on later days until it reports
-nothing left to change.
+limited (TAG_LIMIT, default 50 = about 2,500 units, so it fits beside the
+daily Shorts uploads). Run again on later days until it reports nothing
+left to change.
 
 DRY_RUN=1 (the default) only lists what it would change.
 """
@@ -26,7 +27,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
-LIMIT = int(os.getenv("TAG_LIMIT", "100"))
+LIMIT = int(os.getenv("TAG_LIMIT", "50"))
 STATE_PATH = "tag_plan.json"
 
 

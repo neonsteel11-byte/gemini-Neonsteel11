@@ -5063,7 +5063,11 @@
     "content_format": "invention_history",
     "variant_of": "FImYds4jDUE",
     "buzzfy_generation": 1,
-    "sticker": "\"How did a mistake become a slinky?\""
+    "sticker": "\"How did a mistake become a slinky?\"",
+    "thumb_ok": true,
+    "comment_ok": false,
+    "thumb_subject": "Richard James holding or next to Slinky",
+    "thumbnail_text": "SLINKY FACTS"
   },
   {
     "video_id": "wUkykqnhXZU",
@@ -5084,7 +5088,11 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle",
-    "subject": "electric guitar pickup"
+    "subject": "electric guitar pickup",
+    "thumb_ok": false,
+    "comment_ok": false,
+    "thumb_subject": "electric guitar pickup",
+    "thumbnail_text": "ELECTRIC PICKUP"
   },
   {
     "video_id": "1c6aCaVDiqA",
@@ -5105,7 +5113,11 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle",
-    "subject": "microwave oven"
+    "subject": "microwave oven",
+    "thumb_ok": false,
+    "comment_ok": false,
+    "thumb_subject": "microwave oven",
+    "thumbnail_text": "MICROWAVE SURPRISE"
   },
   {
     "video_id": "bEJlMFONzug",
@@ -5125,6 +5137,10 @@
     "optimized": false,
     "privacy": "public",
     "auto_published": false,
-    "content_format": "invention_history"
+    "content_format": "invention_history",
+    "thumb_ok": false,
+    "comment_ok": false,
+    "thumb_subject": "Prussian Blue",
+    "thumbnail_text": "PRUSSIAN BLUE"
   }
 ]

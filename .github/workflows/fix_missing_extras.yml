@@ -1,0 +1,62 @@
+name: Fix missing thumbnails and first comments
+
+# Uploads save thumb_ok / comment_ok in video_manifest.json. When the daily
+# YouTube quota runs out during an upload, the video is still public but has
+# no custom thumbnail and no pinned first comment. This job fills them in.
+# It runs daily at 08:20 UTC (before the tag plan at 09:00) and only touches
+# recent videos with a missing item, so most days it costs no API quota.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the missing items, do not change YouTube"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
+  schedule:
+    - cron: '20 8 * * *'  # 08:20 UTC daily
+
+jobs:
+  fix-extras:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Fix missing thumbnails and first comments
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GEMINI_IMAGE_MODE: "false"
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run || 'true' }}
+        run: |
+          set -o pipefail
+          RC=0
+          python -u -m scripts.fix_missing_extras 2>&1 | tee fix_extras.log || RC=$?
+          mkdir -p diagnostics
+          tail -n 200 fix_extras.log > diagnostics/last_fix_extras.txt || true
+          exit $RC
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in video_manifest.json diagnostics/last_fix_extras.txt; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --staged --quiet || git commit -m "Fix missing thumbnails and first comments"
+          git checkout -- . 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done

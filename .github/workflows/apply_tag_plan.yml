@@ -11,8 +11,8 @@ on:
         options: ["true", "false"]
         default: "true"
       limit:
-        description: "How many videos to scan/update in this run (100 uses about 5,000 API units)"
-        default: "100"
+        description: "How many videos to scan/update in this run (50 uses about 2,500 API units)"
+        default: "50"
 
 jobs:
   tags:
@@ -32,7 +32,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run || 'true' }}
-          TAG_LIMIT: ${{ inputs.limit || '100' }}
+          TAG_LIMIT: ${{ inputs.limit || '50' }}
         run: python -u -m scripts.apply_tag_plan | tee tag_plan_run.log
       - name: Turn off the daily schedule when all videos are done
         if: always()

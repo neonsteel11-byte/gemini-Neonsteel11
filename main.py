@@ -473,13 +473,13 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             print(f"      [!] Infographic generation failed (non-fatal): {e}")
 
     thumbnail_path = os.path.join(tmp_dir, "thumbnail.png")
+    thumb_inventor = locals().get("inventor")
+    if thumb_inventor and thumb_inventor != "Unknown":
+        thumb_subject = f"{thumb_inventor} holding or next to {company}"
+    else:
+        thumb_subject = company
     try:
         from scripts.image_gen import generate_thumbnail
-        thumb_inventor = locals().get("inventor")
-        if thumb_inventor and thumb_inventor != "Unknown":
-            thumb_subject = f"{thumb_inventor} holding or next to {company}"
-        else:
-            thumb_subject = company
         generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
         print(f"      [OK] Thumbnail generated: {thumbnail_path}")
     except Exception as e:
@@ -525,6 +525,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if variant_of and sticker_text:
             # The pinned comment repeats the sticker, so viewers can reply to it.
             first_comment = sticker_text
+        upload_result = {}
         video_id = upload_video(
             final_path, script["title_variants"][0], description,
             tags=tags_for(script["title_variants"][0]),
@@ -532,6 +533,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,
             first_comment=first_comment,
+            result=upload_result,
         )
         manifest = _load_manifest()
         manifest_entry = {
@@ -546,7 +548,14 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "privacy": privacy,
             "auto_published": False,
             "content_format": content_format,
+            # Saved so scripts/fix_missing_extras.py can retry a failed
+            # thumbnail or first comment (for example after a quota error).
+            "thumb_ok": bool(upload_result.get("thumb_ok")),
+            "comment_ok": bool(upload_result.get("comment_ok")),
+            "thumb_subject": thumb_subject,
         }
+        if script.get("thumbnail_text"):
+            manifest_entry["thumbnail_text"] = script["thumbnail_text"]
         # Remember the ONE example a listicle Short explained, so it is not
         # picked again by a later Short.
         if script.get("subject"):

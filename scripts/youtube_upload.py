@@ -30,7 +30,13 @@ def _get_credentials():
         sys.exit(1)
     return creds
 
-def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None):
+def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None, result: dict = None):
+    # result (optional dict) receives thumb_ok / comment_ok, so the caller can
+    # save which extras failed and need a retry (video_manifest.json).
+    if result is None:
+        result = {}
+    result["thumb_ok"] = False
+    result["comment_ok"] = False
     if not os.path.exists(video_path):
         print(f"FATAL: video file {video_path} does not exist, cannot upload.", file=sys.stderr)
         sys.exit(1)
@@ -77,6 +83,7 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
         try:
             youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumbnail_path)).execute()
             print(f"      [OK] Thumbnail set for {video_id}")
+            result["thumb_ok"] = True
         except Exception as e:
             print(f"      [!] Thumbnail upload failed (non-fatal): {e}")
 
@@ -87,6 +94,7 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
                 body={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": first_comment[:10000]}}}},
             ).execute()
             print(f"      [OK] First comment posted for {video_id}")
+            result["comment_ok"] = True
         except Exception as e:
             print(f"      [!] First comment failed (non-fatal): {e}")
 
