@@ -2,7 +2,7 @@ name: Apply tags and hashtags plan
 on:
   schedule:
     # Daily at 09:00 UTC, after the YouTube API quota resets (~08:00 UTC).
-    - cron: "0 9 * * *"
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
