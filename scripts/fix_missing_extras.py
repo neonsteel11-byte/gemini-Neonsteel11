@@ -23,7 +23,8 @@ import tempfile
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.youtube_upload import _get_credentials, check_thumbnail_file, verify_live_thumbnail, set_video_privacy
+from scripts.youtube_upload import (_get_credentials, check_thumbnail_file, verify_live_thumbnail,
+                                    set_video_privacy, wait_for_processed)
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -103,7 +104,28 @@ def _channel_commented(youtube, video_id, channel_id):
             return False
 
 
-def _make_thumbnail(entry, out_path):
+def _custom_thumbnail(vid):
+    """Path of a hand-checked thumbnail for this video, if one was made."""
+    try:
+        with open("custom_thumbnails/manifest.json", "r", encoding="utf-8") as f:
+            jobs = json.load(f)
+        for job in jobs:
+            if job.get("video_id") == vid:
+                path = os.path.join("custom_thumbnails", job.get("file", ""))
+                if job.get("file") and os.path.exists(path):
+                    return path
+    except Exception:
+        pass
+    return None
+
+
+def _make_thumbnail(entry, out_path, vid=None):
+    """Copy the hand-checked thumbnail when one exists, else draw a new one."""
+    custom = _custom_thumbnail(vid or entry.get("video_id"))
+    if custom:
+        shutil.copyfile(custom, out_path)
+        print(f"    -> using checked custom thumbnail {custom}")
+        return os.path.exists(out_path) and os.path.getsize(out_path) > 0
     from scripts.image_gen import generate_thumbnail
     titles = entry.get("title_variants") or []
     title = titles[0] if titles else (entry.get("company") or "video")
@@ -209,7 +231,7 @@ def main():
             tmpdir = tempfile.mkdtemp(prefix="fixthumb_")
             path = os.path.join(tmpdir, "thumbnail.png")
             try:
-                if not _make_thumbnail(e, path):
+                if not _make_thumbnail(e, path, vid):
                     failed += 1
                     print("    FAILED: no thumbnail image was made.")
                 else:
@@ -221,6 +243,7 @@ def main():
                         youtube.thumbnails().set(
                             videoId=vid, media_body=MediaFileUpload(path)
                         ).execute()
+                        wait_for_processed(youtube, vid, max_wait=120, interval=10)
                         ok, msg = verify_live_thumbnail(vid, path)
                         if ok:
                             print(f"    -> thumbnail set and checked: {msg}")
