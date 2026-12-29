@@ -1,10 +1,13 @@
 """Fill in thumbnails and pinned first comments for recent uploads that failed
 on the YouTube API quota during upload.
 
-upload_video() records thumb_ok / comment_ok in video_manifest.json. This job
-looks for recent videos with a False flag and repairs them:
+upload_video() records thumb_ok / comment_ok in video_manifest.json. It uploads
+new videos PRIVATE and publishes them only after the thumbnail check passes,
+so a video whose thumbnail failed stays private with held_for_thumbnail=True.
+This job looks for recent videos with a False flag and repairs them:
   - posts the first comment again (skipped if the channel already commented)
-  - makes the thumbnail again and uploads it
+  - makes the thumbnail again, uploads it, and checks the live image
+  - when the thumbnail passes, moves a held video to requested_privacy
 
 Flags are saved after each success, so later runs skip finished videos.
 On a quota error the job stops and tries again the next day.
@@ -20,7 +23,7 @@ import tempfile
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.youtube_upload import _get_credentials
+from scripts.youtube_upload import _get_credentials, check_thumbnail_file, verify_live_thumbnail, set_video_privacy
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -55,7 +58,12 @@ def _is_recent(entry):
 
 
 def _needs_fix(entry):
-    return entry.get("thumb_ok") is False or entry.get("comment_ok") is False
+    if entry.get("thumb_ok") is False or entry.get("comment_ok") is False:
+        return True
+    # Held private for the thumbnail check, or the publish step failed.
+    return (entry.get("privacy") == "private"
+            and entry.get("requested_privacy") in ("public", "unlisted")
+            and not entry.get("auto_published"))
 
 
 def _comment_text(entry):
@@ -106,6 +114,20 @@ def _make_thumbnail(entry, out_path):
     return os.path.exists(out_path) and os.path.getsize(out_path) > 0
 
 
+def _publish_held(youtube, entry, vid):
+    """Publish a video that was held private for the thumbnail check."""
+    req = entry.get("requested_privacy")
+    if req not in ("public", "unlisted") or entry.get("privacy") != "private":
+        return False
+    if not entry.get("thumb_ok") or entry.get("auto_published"):
+        return False
+    set_video_privacy(youtube, vid, req)
+    entry["privacy"] = req
+    entry["held_for_thumbnail"] = False
+    entry["published_after_fix"] = True
+    return True
+
+
 def main():
     manifest = _load_manifest()
     todo = [e for e in manifest if _is_recent(e) and _needs_fix(e)]
@@ -121,6 +143,7 @@ def main():
 
     fixed_thumbs = 0
     fixed_comments = 0
+    published = 0
     failed = 0
     quota = False
     channel_id = None
@@ -131,6 +154,9 @@ def main():
         title = titles[0] if titles else (e.get("company") or "")
         need_thumb = e.get("thumb_ok") is False
         need_comment = e.get("comment_ok") is False
+        need_publish = (not need_thumb and e.get("privacy") == "private"
+                        and e.get("requested_privacy") in ("public", "unlisted")
+                        and not e.get("auto_published"))
         print(f"\n  {vid} {title[:60]!r} | thumbnail: "
               f"{'missing' if need_thumb else 'ok'} | first comment: "
               f"{'missing' if need_comment else 'ok'}")
@@ -139,7 +165,9 @@ def main():
             if need_comment:
                 print(f"    [DRY RUN] would post first comment: {_comment_text(e)[:80]!r}")
             if need_thumb:
-                print("    [DRY RUN] would make and upload a new thumbnail.")
+                print("    [DRY RUN] would make, upload and check a new thumbnail.")
+            if need_publish:
+                print(f"    [DRY RUN] would publish it as {e.get('requested_privacy')}.")
             continue
 
         if need_comment:
@@ -185,13 +213,23 @@ def main():
                     failed += 1
                     print("    FAILED: no thumbnail image was made.")
                 else:
-                    youtube.thumbnails().set(
-                        videoId=vid, media_body=MediaFileUpload(path)
-                    ).execute()
-                    print("    -> thumbnail set.")
-                    fixed_thumbs += 1
-                    e["thumb_ok"] = True
-                    _save_manifest(manifest)
+                    err = check_thumbnail_file(path)
+                    if err:
+                        failed += 1
+                        print(f"    FAILED thumbnail check: {err}")
+                    else:
+                        youtube.thumbnails().set(
+                            videoId=vid, media_body=MediaFileUpload(path)
+                        ).execute()
+                        ok, msg = verify_live_thumbnail(vid, path)
+                        if ok:
+                            print(f"    -> thumbnail set and checked: {msg}")
+                            fixed_thumbs += 1
+                            e["thumb_ok"] = True
+                            _save_manifest(manifest)
+                        else:
+                            failed += 1
+                            print(f"    FAILED thumbnail check: {msg}")
             except HttpError as ex:
                 if _quota_hit(ex):
                     print("YouTube API quota reached -- stop here and run again tomorrow.")
@@ -207,11 +245,34 @@ def main():
         if quota:
             break
 
+        # A video held private for a bad thumbnail goes public once the
+        # thumbnail is confirmed (now, or when it was already fixed earlier).
+        if e.get("thumb_ok") and e.get("privacy") == "private" and \
+                e.get("requested_privacy") in ("public", "unlisted") and \
+                not e.get("auto_published"):
+            try:
+                if _publish_held(youtube, e, vid):
+                    published += 1
+                    _save_manifest(manifest)
+                    print(f"    -> published as {e.get('privacy')} after the thumbnail check.")
+            except HttpError as ex:
+                if _quota_hit(ex):
+                    print("YouTube API quota reached -- stop here and run again tomorrow.")
+                    quota = True
+                else:
+                    failed += 1
+                    print(f"    FAILED publish: {ex}", file=sys.stderr)
+            except Exception as ex:
+                failed += 1
+                print(f"    FAILED publish: {ex}", file=sys.stderr)
+        if quota:
+            break
+
     left = [e for e in manifest if _is_recent(e) and _needs_fix(e)]
     print(f"\nDone. Fixed {fixed_thumbs} thumbnail(s) and {fixed_comments} "
-          f"first comment(s), failed {failed}. Still missing: {len(left)}. "
-          f"Dry run: {DRY_RUN}")
-    if failed and not fixed_thumbs and not fixed_comments and not quota:
+          f"first comment(s), published {published} held video(s), failed {failed}. "
+          f"Still missing: {len(left)}. Dry run: {DRY_RUN}")
+    if failed and not fixed_thumbs and not fixed_comments and not published and not quota:
         sys.exit(1)
 
 
