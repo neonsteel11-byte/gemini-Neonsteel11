@@ -1,6 +1,6 @@
 Recent videos (last 14 days) with a missing thumbnail or first comment: 1. Dry run: False
 
-  opAWPr-CjLM '7 Ridiculous Wars That Changed Nothing' | thumbnail: ok | first comment: missing
+  odqMGsiLfFk '7 Real Wars That Started Over Almost Nothing' | thumbnail: ok | first comment: missing
     -> first comment posted.
 
 Done. Fixed 0 thumbnail(s) and 1 first comment(s), published 0 held video(s), failed 0. Still missing: 0. Dry run: False
