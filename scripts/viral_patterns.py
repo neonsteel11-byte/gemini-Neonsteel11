@@ -82,3 +82,47 @@ def best_title(titles):
     if not titles:
         return ""
     return max(titles, key=lambda t: (score_title(t), -len(t)))
+
+
+# ---------------------------------------------------------------------------
+# Prompt hook: append the outlier shapes to every Groq script prompt.
+#
+# script_gen.py imports this module, so installing the hook here covers all
+# five generators (invention, money story, short story, listicle, flagship)
+# without editing each prompt string. The hook only touches requests to the
+# Groq chat endpoint and only when the prompt does not already carry the block.
+# ---------------------------------------------------------------------------
+_HOOK_INSTALLED = False
+
+
+def install_prompt_hook():
+    """Wrap requests.post so Groq chat prompts get the outlier title shapes."""
+    global _HOOK_INSTALLED
+    if _HOOK_INSTALLED:
+        return
+    try:
+        import requests
+    except Exception:
+        return
+    _orig_post = requests.post
+
+    def _post(url, *args, **kwargs):
+        try:
+            if isinstance(url, str) and "api.groq.com" in url:
+                body = kwargs.get("json")
+                if isinstance(body, dict):
+                    msgs = body.get("messages")
+                    if isinstance(msgs, list) and msgs:
+                        last = msgs[-1]
+                        if isinstance(last, dict) and isinstance(last.get("content"), str) \
+                                and "Title shapes that broke out" not in last["content"]:
+                            last["content"] = last["content"] + "\n\n" + pattern_hints()
+        except Exception:
+            pass
+        return _orig_post(url, *args, **kwargs)
+
+    requests.post = _post
+    _HOOK_INSTALLED = True
+
+
+install_prompt_hook()
