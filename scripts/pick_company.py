@@ -92,6 +92,17 @@ TOPICS = [
     "LISTICLE:Everyday Tools That Started as Mistakes",
     "LISTICLE:Inventions From Around the World That Changed Your Life",
     "LISTICLE:World-Famous Products That Started as Accidents",
+    # YouTube Studio research (29 Dec 2026), "Outliers in my niche", Shorts.
+    # Every topic below is a real outlier Short from the same niche.
+    "LISTICLE:Scientists and Their Greatest Inventions",
+    "LISTICLE:Everyday Objects With Unusual Designs",
+    "LISTICLE:How Christmas Trees Get Their Perfect Shape",
+    "LISTICLE:What Everyday Objects Looked Like in the 1920s",
+    "LISTICLE:Forgotten Inventors Who Changed the World",
+    "LISTICLE:Cheap Designs That Made Millions",
+    "LISTICLE:Ancient Technologies That Still Amaze Scientists",
+    "LISTICLE:Happy Accidents That Changed Science",
+    "LISTICLE:Simple Drawings That Made History",
 ]
 
 # Long-form gets its OWN dedicated pool of unique, narrative-driven historical
@@ -139,6 +150,11 @@ LONGFORM_TOPICS = [
     "INVENTION:Penicillin:Alexander Fleming",
     "LISTICLE:Accidental Inventions From Other Countries",
     "LISTICLE:Machines and Tools That Were Invented by Accident",
+    # Long-form stories from the same YouTube Studio outlier research.
+    "LISTICLE:Scientists and Their Greatest Inventions",
+    "LISTICLE:Forgotten Inventors Who Changed the World",
+    "LISTICLE:Cheap Designs That Made Millions",
+    "LISTICLE:Ancient Technologies That Still Amaze Scientists",
 ]
 
 
