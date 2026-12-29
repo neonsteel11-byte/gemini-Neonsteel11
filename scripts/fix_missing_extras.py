@@ -244,7 +244,7 @@ def main():
                             videoId=vid, media_body=MediaFileUpload(path)
                         ).execute()
                         wait_for_processed(youtube, vid, max_wait=120, interval=10)
-                        ok, msg = verify_live_thumbnail(vid, path)
+                        ok, msg = verify_live_thumbnail(vid, path, youtube=youtube)
                         if ok:
                             print(f"    -> thumbnail set and checked: {msg}")
                             fixed_thumbs += 1
