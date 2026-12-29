@@ -1,0 +1,39 @@
+Custom thumbnails to upload: 9. Dry run: False
+
+  bEJlMFONzug | text: 'THE BLUE MISTAKE' | file: custom_thumbnails/bEJlMFONzug.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  1c6aCaVDiqA | text: 'MELTED CANDY BAR' | file: custom_thumbnails/1c6aCaVDiqA.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  wUkykqnhXZU | text: 'THE GUITAR MISTAKE' | file: custom_thumbnails/wUkykqnhXZU.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  sa-2sDFqmTo | text: 'THE SLINKY MISTAKE' | file: custom_thumbnails/sa-2sDFqmTo.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  V0wIxPuaIp0 | text: 'THE BURR MISTAKE' | file: custom_thumbnails/V0wIxPuaIp0.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  VKx1ydfAIBA | text: 'THE MOLD MISTAKE' | file: custom_thumbnails/VKx1ydfAIBA.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  Fevz6aQ2lLk | text: 'ACCIDENTAL CURE' | file: custom_thumbnails/Fevz6aQ2lLk.png
+    -> thumbnail set.
+    -> no manifest entry; YouTube only.
+
+  XJSguwbH8HA | text: '8 MISTAKES THAT WORKED' | file: custom_thumbnails/XJSguwbH8HA.png
+    -> thumbnail set.
+    -> manifest updated.
+
+  3xz6m5Z2qiQ | text: 'THE ELIXIR MISTAKE' | file: custom_thumbnails/3xz6m5Z2qiQ.png
+    -> thumbnail set.
+    -> manifest updated.
+
+[2026-12-29 08:33 UTC] Done. Set 9 thumbnail(s), failed 0, quota hit: False. Dry run: False

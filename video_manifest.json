@@ -4978,7 +4978,9 @@
     "optimized": false,
     "privacy": "public",
     "auto_published": false,
-    "content_format": "invention_history"
+    "content_format": "invention_history",
+    "thumbnail_text": "THE ELIXIR MISTAKE",
+    "thumb_ok": true
   },
   {
     "video_id": "XJSguwbH8HA",
@@ -4998,7 +5000,9 @@
     "optimized": false,
     "privacy": "public",
     "auto_published": false,
-    "content_format": "listicle"
+    "content_format": "listicle",
+    "thumbnail_text": "8 MISTAKES THAT WORKED",
+    "thumb_ok": true
   },
   {
     "video_id": "VKx1ydfAIBA",
@@ -5019,7 +5023,9 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle",
-    "subject": "Penicillin"
+    "subject": "Penicillin",
+    "thumbnail_text": "THE MOLD MISTAKE",
+    "thumb_ok": true
   },
   {
     "video_id": "V0wIxPuaIp0",
@@ -5040,7 +5046,9 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "listicle",
-    "subject": "Velcro"
+    "subject": "Velcro",
+    "thumbnail_text": "THE BURR MISTAKE",
+    "thumb_ok": true
   },
   {
     "video_id": "sa-2sDFqmTo",
@@ -5067,7 +5075,7 @@
     "thumb_ok": true,
     "comment_ok": false,
     "thumb_subject": "Richard James holding or next to Slinky",
-    "thumbnail_text": "SLINKY FACTS"
+    "thumbnail_text": "THE SLINKY MISTAKE"
   },
   {
     "video_id": "wUkykqnhXZU",
@@ -5089,10 +5097,10 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "electric guitar pickup",
-    "thumb_ok": false,
+    "thumb_ok": true,
     "comment_ok": false,
     "thumb_subject": "electric guitar pickup",
-    "thumbnail_text": "ELECTRIC PICKUP"
+    "thumbnail_text": "THE GUITAR MISTAKE"
   },
   {
     "video_id": "1c6aCaVDiqA",
@@ -5114,10 +5122,10 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "microwave oven",
-    "thumb_ok": false,
+    "thumb_ok": true,
     "comment_ok": false,
     "thumb_subject": "microwave oven",
-    "thumbnail_text": "MICROWAVE SURPRISE"
+    "thumbnail_text": "MELTED CANDY BAR"
   },
   {
     "video_id": "bEJlMFONzug",
@@ -5138,9 +5146,9 @@
     "privacy": "public",
     "auto_published": false,
     "content_format": "invention_history",
-    "thumb_ok": false,
+    "thumb_ok": true,
     "comment_ok": false,
     "thumb_subject": "Prussian Blue",
-    "thumbnail_text": "PRUSSIAN BLUE"
+    "thumbnail_text": "THE BLUE MISTAKE"
   }
 ]
