@@ -1,15 +1,8 @@
-Recent videos (last 14 days) with a missing thumbnail or first comment: 4. Dry run: False
+Recent videos (last 14 days) with a missing thumbnail or first comment: 1. Dry run: False
 
-  sa-2sDFqmTo 'You Use Slinky Every Day Without Knowing Its History' | thumbnail: ok | first comment: missing
-    -> first comment posted.
+  opAWPr-CjLM '7 Ridiculous Wars That Changed Nothing' | thumbnail: missing | first comment: missing
+    FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+    -> using checked custom thumbnail custom_thumbnails/opAWPr-CjLM.png
+    FAILED thumbnail check: thumbnail URL returned HTTP 404
 
-  wUkykqnhXZU "Electric guitar pickup: teen's accidental sound boost" | thumbnail: ok | first comment: missing
-    -> first comment posted.
-
-  1c6aCaVDiqA 'Microwave Oven: The Accidental Kitchen Revolution' | thumbnail: ok | first comment: missing
-    -> first comment posted.
-
-  bEJlMFONzug 'You Use Prussian Blue Every Day Without Knowing It' | thumbnail: ok | first comment: missing
-    -> first comment posted.
-
-Done. Fixed 0 thumbnail(s) and 4 first comment(s), failed 0. Still missing: 0. Dry run: False
+Done. Fixed 0 thumbnail(s) and 0 first comment(s), published 0 held video(s), failed 2. Still missing: 1. Dry run: False
