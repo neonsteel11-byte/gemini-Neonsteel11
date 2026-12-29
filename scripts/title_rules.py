@@ -105,3 +105,13 @@ def to_digit_title(title):
         i = j + 1
     parts.append(s[pos:])
     return re.sub(r"\s+", " ", "".join(parts)).strip()
+
+
+# Install the niche-outlier title-shape prompt hook. script_gen imports this
+# module, so every Groq script prompt (invention, money story, short story,
+# listicle, flagship) gets the outlier shapes appended automatically.
+try:
+    from scripts.viral_patterns import install_prompt_hook as _install_prompt_hook
+    _install_prompt_hook()
+except Exception:
+    pass
