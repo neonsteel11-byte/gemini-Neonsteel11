@@ -1,0 +1,52 @@
+name: Upload custom thumbnails
+
+# Uploads the hand-checked thumbnails in custom_thumbnails/ (made from
+# thumbnail_briefs.md) and sets thumbnail_text / thumb_ok in the manifest.
+# Manual only. Runs 9 uploads (about 450 API units).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the files, do not change YouTube"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
+
+jobs:
+  upload-thumbs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Upload custom thumbnails
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'true' }}
+        run: |
+          set -o pipefail
+          RC=0
+          python -u -m scripts.upload_custom_thumbnails 2>&1 | tee custom_thumbs.log || RC=$?
+          mkdir -p diagnostics
+          tail -n 200 custom_thumbs.log > diagnostics/last_custom_thumbs.txt || true
+          exit $RC
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in video_manifest.json diagnostics/last_custom_thumbs.txt; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --staged --quiet || git commit -m "Upload custom thumbnails"
+          git checkout -- . 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
