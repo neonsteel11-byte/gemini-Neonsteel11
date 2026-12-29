@@ -20,7 +20,7 @@ on:
         default: "1"
   schedule:
     # Daily 13:00 UTC: after the quota reset and after the 12:00 Short
-    - cron: '0 13 * * *'
+    - cron: "0 13 * * *"
 
 jobs:
   buzzfy:
