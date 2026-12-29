@@ -1,0 +1,31 @@
+Retire Ro7u8Con3Ms -> replace with opAWPr-CjLM
+[OK] Ro7u8Con3Ms set to unlisted
+[OK] removed Ro7u8Con3Ms from playlist 'Silly Wars'
+[OK] manifest: Ro7u8Con3Ms marked unlisted, replaced_by=opAWPr-CjLM
+[OK] y3CunzHbz9A: description link now points to opAWPr-CjLM
+
+NEW opAWPr-CjLM: '7 Ridiculous Wars That Changed Nothing' privacy=public duration=PT10M42S
+7 Ridiculous Wars That Changed Nothing
+Explore seven of history's most pointless wars, from the War of the Oranges to the Cod Wars, and see why they make great lessons in absurdity.
+Accidental Genius -- the true stories of history's dumbest mistakes. New story every Tuesday.
+If you want next week's story, subscribe.
+
+Chapters:
+0:00 THE BUCKET WAR
+0:40 1801 Conflict
+1:18 Lasting Legacy
+2:01 Pig War sparks
+2:45 Peace settled
+3:27 Border Standoff
+4:07 Peaceful End
+4:46 1325 Battle
+5:31 Historic Bucket
+6:12 Blockade Begins
+6:52 Peace Brokered
+7:26 Emu War Begins
+8:09 War Ends
+8:45 Fishing Clash
+9:29 Legacy Zone
+10:13 LESSONS LEARNED
+
+#history #sillywars #didyouknow

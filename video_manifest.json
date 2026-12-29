@@ -5168,14 +5168,16 @@
     ],
     "variant_index": 0,
     "optimized": false,
-    "privacy": "public",
+    "privacy": "unlisted",
     "auto_published": false,
     "content_format": "flagship",
     "thumb_ok": true,
     "comment_ok": true,
     "playlist_ok": true,
     "thumb_subject": "History's Dumbest Wars",
-    "thumbnail_text": "7 DUMB WARS"
+    "thumbnail_text": "7 DUMB WARS",
+    "replaced_by": "opAWPr-CjLM",
+    "replaced_at": "2026-12-29T20:54:31.808707+00:00"
   },
   {
     "video_id": "y3CunzHbz9A",
