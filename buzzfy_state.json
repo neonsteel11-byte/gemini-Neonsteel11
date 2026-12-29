@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:04:34.026343+00:00",
+  "updated_at": "2026-12-29T20:37:50.284018+00:00",
   "parents": {
     "Ng-bpipYiEw": {
       "title": "The Zipper's Shocking Origin",
@@ -676,6 +676,30 @@
       "added_at": "2026-12-28T18:14:15.182139+00:00",
       "variants": [],
       "queue_generation": 1
+    },
+    "pfd3OcWG7To": {
+      "title": "How a Failed Prototype Made Dyson Famous",
+      "topic_arg": "LISTICLE:Gadgets That Started as Total Failures",
+      "subject": "Dyson bagless vacuum",
+      "content_format": "listicle",
+      "published_at": "2026-12-26T17:41:11+00:00",
+      "views": 24,
+      "baseline_7d": 24.0,
+      "added_at": "2026-12-29T20:37:50.280799+00:00",
+      "variants": [],
+      "queue_generation": 1
+    },
+    "ULAMeHOMjT4": {
+      "title": "How a Basketball Mistake Made Air Force 1 Iconic",
+      "topic_arg": "LISTICLE:Sneakers That Became Worldwide Icons",
+      "subject": "Nike Air Force 1",
+      "content_format": "listicle",
+      "published_at": "2026-12-26T20:05:22+00:00",
+      "views": 94,
+      "baseline_7d": 94.0,
+      "added_at": "2026-12-29T20:37:50.280799+00:00",
+      "variants": [],
+      "queue_generation": 1
     }
   },
   "variants": {
@@ -686,7 +710,14 @@
       "created_at": "2026-12-28T18:19:11.557177+00:00",
       "published_at": "2026-12-28T18:19:11.557177+00:00",
       "sticker": "\"How did a mistake become a slinky?\"",
-      "checks": {},
+      "checks": {
+        "1": {
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "at": "2026-12-29T20:37:50.283822+00:00"
+        }
+      },
       "result": null,
       "video_url": "https://youtube.com/shorts/sa-2sDFqmTo"
     },
