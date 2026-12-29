@@ -1,5 +1,8 @@
 name: Apply tags and hashtags plan
 on:
+  schedule:
+    # Daily at 09:00 UTC, after the YouTube API quota resets (~08:00 UTC).
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,9 +31,27 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run || 'true' }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run || 'true' }}
           TAG_LIMIT: ${{ inputs.limit || '100' }}
-        run: python -u -m scripts.apply_tag_plan
+        run: python -u -m scripts.apply_tag_plan | tee tag_plan_run.log
+      - name: Turn off the daily schedule when all videos are done
+        if: always()
+        env:
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run || 'true' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then exit 0; fi
+          if grep -q "ALL_DONE" tag_plan_run.log 2>/dev/null; then
+            code=$(curl -sS -o /dev/null -w "%{http_code}" -X PUT \
+              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/apply_tag_plan.yml/disable")
+            echo "Disable workflow HTTP $code"
+            if [ "$code" = "204" ] || [ "$code" = "200" ]; then
+              echo "All videos are done. The daily schedule is now off."
+            else
+              echo "Could not turn the schedule off. Check the actions permission."
+            fi
+          fi
       - name: Save progress
         if: always()
         run: |

@@ -105,6 +105,8 @@ def main():
           f"Left: {len(todo)}. Limit this run: {LIMIT}. Dry run: {DRY_RUN}")
     if not todo:
         print("Nothing left to scan.")
+        if not DRY_RUN:
+            print("ALL_DONE")
         return
 
     scanned = 0
@@ -182,8 +184,11 @@ def main():
                 print("    [DRY RUN] NOT changed.")
             scanned += 1
 
+    left = [v for v in ids if v not in done]
     print(f"\nDone. Scanned {scanned} videos, updated {updated}, failed {failed}. "
           f"Total done: {len(done)} of {len(ids)}. Dry run: {DRY_RUN}")
+    if not left and not DRY_RUN:
+        print("ALL_DONE")
     if scanned and failed == scanned:
         sys.exit(1)
 
