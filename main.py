@@ -627,6 +627,36 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if variant_of and sticker_text:
             # The pinned comment repeats the sticker, so viewers can reply to it.
             first_comment = sticker_text
+        # Professional-creator gate: refuse to publish a video that does not
+        # clear the checklist (title shape, thumbnail, hook, length, funnel).
+        try:
+            from scripts.creator_standards import check_upload
+            _pre_entry = {
+                "title_variants": script.get("title_variants", []),
+                "hook": script.get("hook", ""),
+                "thumbnail_text": script.get("thumbnail_text", ""),
+                "hashtags": script.get("hashtags", []),
+                "content_format": content_format,
+                "duration_seconds": duration_seconds,
+                "thumb_ok": True,
+                "watermark_removed": True,
+                "text_drawn": True,
+                "playlist_ok": True,
+                "comment_ok": True,
+                "end_screen_ok": True,
+                "funnel_link_ok": bool(week_long_id) if video_type == "short" else None,
+            }
+            _ok, _problems = check_upload(_pre_entry, video_type)
+            if not _ok:
+                print("      [CREATOR STANDARDS] Not at professional standard:")
+                for _p in _problems:
+                    print(f"        - {_p}")
+                if os.getenv("CREATOR_STANDARDS_BLOCK", "1") == "1":
+                    print("      [CREATOR STANDARDS] Upload blocked. Fix the items above.")
+                    return
+        except Exception as _e:
+            print(f"      [!] Creator standards check failed (non-fatal): {_e}")
+
         upload_result = {}
         video_id = upload_video(
             final_path, title, description,
