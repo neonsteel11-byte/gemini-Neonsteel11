@@ -5106,5 +5106,25 @@
     "auto_published": false,
     "content_format": "listicle",
     "subject": "microwave oven"
+  },
+  {
+    "video_id": "bEJlMFONzug",
+    "company": "Prussian Blue",
+    "video_type": "short",
+    "uploaded_at": "2026-12-29T02:48:09.311303+00:00",
+    "title_variants": [
+      "You Use Prussian Blue Every Day Without Knowing It",
+      "Accidental Discovery Made Prussian Blue a Global Pigment",
+      "Prussian Blue\u2019s Hidden Role in Modern Medicine"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "auto_published": false,
+    "content_format": "invention_history"
   }
 ]
