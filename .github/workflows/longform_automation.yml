@@ -1,11 +1,14 @@
 name: Long-Form Automation
 on:
   workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic (blank = this week's story). Use FLAGSHIP:title|part1|part2... for a long full-knowledge episode."
+        required: false
+        default: ""
   schedule:
-    # Sunday at 12:00 PM UTC (5:45 PM Nepal Time) - Weekend deep dive
-    - cron: '0 12 * * 0'
-    # Thursday at 00:00 UTC (5:45 AM Nepal Time) - Midweek upload
-    - cron: '0 0 * * 4'
+    # Tuesday at 12:00 UTC - one 8-minute story each week
+    - cron: '0 12 * * 2'
 
 jobs:
   build-and-run:
@@ -30,8 +33,13 @@ jobs:
         id: pick_company
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic }}
         run: |
-          COMPANY=$(python scripts/pick_company.py long)
+          if [ -n "$TOPIC" ]; then
+            COMPANY="$TOPIC"
+          else
+            COMPANY=$(python scripts/weekly_story.py long)
+          fi
           echo "company=$COMPANY" >> "$GITHUB_OUTPUT"
           echo "Selected: $COMPANY"
       
@@ -74,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          FILES="diagnostics/last_long.txt"
+          FILES="diagnostics/last_long.txt weekly_story.json"
           if [ "${{ job.status }}" = "success" ]; then
             FILES="$FILES video_manifest.json topics_used_alltime.json manual_topics.json til_used_ids.json"
           fi

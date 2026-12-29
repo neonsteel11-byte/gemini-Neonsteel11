@@ -2,9 +2,8 @@ name: Shorts Automation
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 12 * * *'  # 12:00 UTC - second daily Short (after the quota reset)
-    - cron: '0 16 * * *'  # 16:00 UTC - third daily Short (quota-safe: 3/day = 4,950 units)
-    - cron: '0 20 * * *'  # 4 PM US Eastern - highest-engagement Shorts slot per research
+    # Mon, Wed, Fri at 12:00 UTC - three Shorts from this week's story
+    - cron: '0 12 * * 1,3,5'
 
 jobs:
   build-and-run:
@@ -30,7 +29,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          COMPANY=$(python scripts/pick_company.py short)
+          COMPANY=$(python scripts/weekly_story.py short)
           echo "company=$COMPANY" >> "$GITHUB_OUTPUT"
           echo "Selected: $COMPANY"
       
@@ -74,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          FILES="diagnostics/last_short.txt"
+          FILES="diagnostics/last_short.txt weekly_story.json"
           if [ "${{ job.status }}" = "success" ]; then
             FILES="$FILES video_manifest.json topics_used_alltime.json manual_topics.json til_used_ids.json"
           fi

@@ -15,7 +15,8 @@ from scripts.script_gen import generate_script
 from scripts.tts_gen import generate_voiceover
 from scripts.image_gen import generate_image
 from scripts.video_builder import build_video
-from scripts.tag_sets import classify, hashtags_for, tags_for
+from scripts.tag_sets import classify, hashtags_for, tags_for, playlist_for
+from scripts import weekly_story
 from config import LONGFORM_SIZE, SHORTS_SIZE, OUTPUT_DIR
 
 MANIFEST_PATH = "video_manifest.json"
@@ -32,6 +33,47 @@ def _load_manifest():
 def _save_manifest(manifest):
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
+
+
+def _pick_watch_next(video_type):
+    """The end-screen card: a long story, and this week's story for a Short."""
+    fallback_vid = "XJSguwbH8HA"
+    fallback_title = "8 Accidental Inventions You'll Never Guess"
+    snapshot = {}
+    try:
+        with open("channel_watch.json", "r", encoding="utf-8") as f:
+            for v in json.load(f).get("videos", []):
+                snapshot[v.get("video_id")] = (
+                    v.get("title") or "", int(v.get("views", 0) or 0))
+    except Exception:
+        pass
+    manifest = {}
+    for entry in _load_manifest():
+        vid = entry.get("video_id")
+        if vid and vid not in manifest:
+            titles = entry.get("title_variants") or []
+            manifest[vid] = ((titles[0] if titles else entry.get("company") or ""),
+                             entry.get("video_type"))
+
+    if video_type == "short":
+        wid = weekly_story.current_long_video_id()
+        if wid:
+            title = manifest.get(wid, ("", ""))[0] or snapshot.get(wid, ("", 0))[0]
+            return wid, title or fallback_title
+
+    cands = []
+    for vid, (title, views) in snapshot.items():
+        if manifest.get(vid, ("", ""))[1] == "long":
+            cands.append((views, vid, title or manifest[vid][0]))
+    if not cands:
+        for vid, (title, vtype) in manifest.items():
+            if vtype == "long":
+                views = snapshot.get(vid, ("", 0))[1] if vid in snapshot else 0
+                cands.append((views, vid, title))
+    if cands:
+        cands.sort(reverse=True)
+        return cands[0][1], cands[0][2]
+    return fallback_vid, fallback_title
 
 def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
     """Draw the Shorts end screen: title, subscribe button, the Watch next card,
@@ -219,7 +261,31 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             print(f"      [!] No real photo of {inventor} - will use cartoon portrait")
         
         company = invention
-        
+
+    elif company.startswith("FLAGSHIP:"):
+        # One long full-knowledge episode: topic | part 1 | part 2 | ...
+        # A Short from the same spec explains one part and points at the long video.
+        content_format = "flagship"
+        spec = company.split(":", 1)[1]
+        tokens = [t.strip() for t in spec.split("|") if t.strip()]
+        topic = tokens[0] if tokens else "History's Dumbest Wars"
+        parts = tokens[1:]
+        from scripts.fetch_wikipedia import fetch_wiki_info, fetch_wiki_text
+        from scripts.script_gen import generate_flagship_script, generate_money_story_script
+        if video_type == "short":
+            idx = datetime.now(timezone.utc).weekday() % max(1, len(parts))
+            item = parts[idx] if parts else topic
+            info = fetch_wiki_info(item)
+            script = generate_money_story_script(item, info["summary"], "short")
+            company = item
+        else:
+            blocks = []
+            for name in parts:
+                text = fetch_wiki_text(name, 900) or fetch_wiki_info(name).get("summary", "")
+                blocks.append(f"{name}: {text}")
+            script = generate_flagship_script(topic, parts, "\n".join(blocks), "long")
+            company = topic
+
     elif "|" in company:
         content_format = "comparison"
         company_a, company_b = [c.strip() for c in company.split("|", 1)]
@@ -374,36 +440,22 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     cta_audio_path = os.path.join(tmp_dir, "cta_audio.mp3")
     cta_image_path = os.path.join(tmp_dir, "cta_image.png")
     import random as _r
-    cta_choices = [
-        "Which one surprised you most? Comment below.",
-        "Subscribe for a new wild origin every day.",
-        "Send this to a friend who won't believe it.",
-        "Comment your favorite and subscribe for more."
-    ]
-    if content_format == "listicle" and video_type == "short":
-        # One story, not a list: do not ask "which one".
+    if video_type == "long":
+        # One clear ask, at the end, with a reason.
+        cta_text = "If you want next week's story, subscribe."
+    else:
+        # The Short sends the viewer to the full story.
         cta_choices = [
-            "Did this surprise you? Comment below.",
-            "Subscribe for a new wild origin every day.",
-            "Send this to a friend who won't believe it.",
-            "Comment below and subscribe for more."
+            "The full story is on the channel. Subscribe for a new story every Tuesday.",
+            "Full story is on the channel. Subscribe for the next one.",
+            "Did this surprise you? Comment below. Full story is on the channel.",
+            "Send this to a friend. The full story is on the channel.",
         ]
-    cta_text = _r.choice(cta_choices)
+        cta_text = _r.choice(cta_choices)
     cta_duration, cta_words = generate_voiceover(cta_text, cta_audio_path)
 
-    best_vid = "cM7ydEXaitw"
-    best_title = "This One Dollar Mistake Made Four Billion Dollars"
-    try:
-        import json as _json
-        if os.path.exists("channel_watch.json"):
-            with open("channel_watch.json", encoding="utf-8") as _f:
-                _d = _json.load(_f)
-            _vids = sorted(_d.get("videos", []), key=lambda v: int(v.get("views", 0) or 0), reverse=True)
-            if _vids:
-                best_vid = _vids[0].get("video_id", best_vid)
-                best_title = _vids[0].get("title", best_title)
-    except Exception as _e:
-        print(f"      [!] Could not read best video from snapshot: {_e}")
+    best_vid, best_title = _pick_watch_next(video_type)
+    print(f"      End-screen card: {best_vid} ({best_title[:60]!r})")
 
     thumb_path = os.path.join(tmp_dir, "cta_thumb.jpg")
     try:
@@ -509,32 +561,46 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         body = script.get("description", "").strip()
         if not body:
             body = f"A surprising true story: {company}."
-        brand_line = "Accidental Genius -- the wild stories behind history's most brilliant mistakes."
+        brand_line = "Accidental Genius -- the true stories of history's dumbest mistakes. New story every Tuesday."
+        if video_type == "long":
+            cta_line = "If you want next week's story, subscribe."
+        else:
+            cta_line = "Full story is on the channel. Subscribe for a new story every Tuesday."
         # No AI label line: YouTube requires the AI disclosure only for realistic AI
         # content. Our cartoon images are not realistic, and using tools to help write
         # a script is on YouTube's list of things that do not need disclosure.
-        description = f"{script['title_variants'][0]}\n{body}\n{brand_line}\nSubscribe for a new accidental invention every day."
+        description = f"{title}\n{body}\n{brand_line}\n{cta_line}"
         if chapters_text:
             description += f"\n\nChapters:\n{chapters_text}"
         if hashtags:
             description += f"\n\n{hashtags}"
+        week_long_id = weekly_story.current_long_video_id() if video_type == "short" else None
+        if week_long_id:
+            description += f"\nFull story: https://www.youtube.com/watch?v={week_long_id}"
         if video_type == "short":
-            first_comment = "Which fact surprised you the most? Tell me below. Subscribe for a new accidental invention every day."
+            first_comment = ("Which fact surprised you the most? Tell me below. "
+                             "Full story is on the channel. Subscribe for a new story every Tuesday.")
+            if week_long_id:
+                first_comment += f"\n\nFull story: https://www.youtube.com/watch?v={week_long_id}"
         else:
-            first_comment = "What was your favorite part of this story? Let me know below."
+            first_comment = ("What was your favorite part of this story? Let me know below. "
+                             "If you want next week's story, subscribe.")
         if variant_of and sticker_text:
             # The pinned comment repeats the sticker, so viewers can reply to it.
             first_comment = sticker_text
         upload_result = {}
         video_id = upload_video(
-            final_path, script["title_variants"][0], description,
-            tags=tags_for(script["title_variants"][0]),
+            final_path, title, description,
+            tags=tags_for(title),
             is_short=(video_type == "short"),
             privacy_status=privacy,
             thumbnail_path=thumbnail_path,
             first_comment=first_comment,
             result=upload_result,
+            playlist_title=playlist_for(title),
         )
+        if video_type == "long":
+            weekly_story.record_long_upload(video_id, company)
         manifest = _load_manifest()
         manifest_entry = {
             "video_id": video_id,
@@ -552,6 +618,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             # thumbnail or first comment (for example after a quota error).
             "thumb_ok": bool(upload_result.get("thumb_ok")),
             "comment_ok": bool(upload_result.get("comment_ok")),
+            "playlist_ok": bool(upload_result.get("playlist_ok")),
             "thumb_subject": thumb_subject,
         }
         if script.get("thumbnail_text"):

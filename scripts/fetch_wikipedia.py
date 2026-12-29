@@ -37,6 +37,30 @@ def fetch_wiki_info(title: str) -> dict:
         return {"summary": "", "image_url": None}
 
 
+def fetch_wiki_text(title: str, max_chars: int = 900) -> str:
+    """Longer plain-text extract for flagship scripts. Non-fatal on failure."""
+    url = "https://en.wikipedia.org/w/api.php"
+    try:
+        resp = requests.get(url, timeout=15, headers={"User-Agent": "FinanceInventionBot/1.0"},
+                            params={"action": "query", "prop": "extracts", "explaintext": 1,
+                                    "redirects": 1, "format": "json", "titles": title})
+        if resp.status_code != 200:
+            return ""
+        pages = (resp.json().get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            text = (page.get("extract") or "").strip()
+            if not text:
+                continue
+            if len(text) <= max_chars:
+                return text
+            cut = text[:max_chars]
+            end = max(cut.rfind(". "), cut.rfind("\n"))
+            return (cut[:end + 1] if end > max_chars // 2 else cut).strip()
+    except Exception as e:
+        print(f"      [WARNING] Wikipedia text fetch error for '{title}': {e}", file=sys.stderr)
+    return ""
+
+
 if __name__ == "__main__":
     result = fetch_wiki_info(sys.argv[1] if len(sys.argv) > 1 else "Thomas Edison")
     print(result)

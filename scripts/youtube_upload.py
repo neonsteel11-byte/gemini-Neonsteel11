@@ -30,13 +30,39 @@ def _get_credentials():
         sys.exit(1)
     return creds
 
-def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None, result: dict = None):
-    # result (optional dict) receives thumb_ok / comment_ok, so the caller can
-    # save which extras failed and need a retry (video_manifest.json).
+def find_or_create_playlist(youtube, title: str) -> str:
+    """Find a channel playlist by title, or create it as public."""
+    resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+    for pl in resp.get("items", []):
+        if (pl.get("snippet") or {}).get("title") == title:
+            return pl["id"]
+    created = youtube.playlists().insert(
+        part="snippet,status",
+        body={"snippet": {"title": title, "description": f"Accidental Genius -- {title}."},
+              "status": {"privacyStatus": "public"}},
+    ).execute()
+    return created["id"]
+
+
+def add_video_to_playlist(youtube, video_id: str, title: str) -> bool:
+    """Add a video to the themed playlist. Returns True on success."""
+    playlist_id = find_or_create_playlist(youtube, title)
+    youtube.playlistItems().insert(
+        part="snippet",
+        body={"snippet": {"playlistId": playlist_id,
+                          "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+    ).execute()
+    return True
+
+
+def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None, result: dict = None, playlist_title: str = None):
+    # result (optional dict) receives thumb_ok / comment_ok / playlist_ok, so the
+    # caller can save which extras failed and need a retry (video_manifest.json).
     if result is None:
         result = {}
     result["thumb_ok"] = False
     result["comment_ok"] = False
+    result["playlist_ok"] = False
     if not os.path.exists(video_path):
         print(f"FATAL: video file {video_path} does not exist, cannot upload.", file=sys.stderr)
         sys.exit(1)
@@ -97,5 +123,13 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
             result["comment_ok"] = True
         except Exception as e:
             print(f"      [!] First comment failed (non-fatal): {e}")
+
+    if playlist_title:
+        try:
+            add_video_to_playlist(youtube, video_id, playlist_title)
+            print(f"      [OK] Added {video_id} to playlist '{playlist_title}'")
+            result["playlist_ok"] = True
+        except Exception as e:
+            print(f"      [!] Playlist add failed (non-fatal): {e}")
 
     return video_id

@@ -669,3 +669,92 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
         f"You Thought You Knew {topic}",
     ])
     return result
+
+
+def generate_flagship_script(topic, parts, facts, video_type="long"):
+    """One long full-knowledge flagship script: intro, two scenes per part, close."""
+    parts = [str(p).strip() for p in (parts or []) if str(p).strip()]
+    if not parts:
+        parts = [str(topic)]
+    num_scenes = 2 + 2 * len(parts)
+    part_lines = "\n".join(f"{i + 1}. {p}" for i, p in enumerate(parts))
+    avoid = "; ".join(_existing_titles()[:30]) or "none yet"
+    prompt = f"""Write one long, complete YouTube video script for a flagship episode about: {topic}.
+This is the channel's full-knowledge video for viewers of all ages. It must cover every event below in full.
+
+Events, in order:
+{part_lines}
+
+Real facts (use ONLY dates, names, places and numbers that appear in these facts; leave out anything not in them):
+{facts or "(none available)"}
+
+Length: EXACTLY {num_scenes} scenes. Each scene must have 85-110 words of spoken narration.
+Structure:
+- Scene 1: open at once on the single most absurd fact from the whole list. Say what the video covers. No greeting, no question.
+- Next: exactly 2 scenes for each event above, in the same order.
+  Scene A: what happened, where and when, with real names, dates and numbers.
+  Scene B: how it grew, how it ended, and the strange result or legacy today.
+- Last scene: a short, plain close on what these stories show. Ask once, with a reason: "If you want next week's story, subscribe."
+
+Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a clear link between facts.
+Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
+Recent titles already used (never repeat or closely copy these): {avoid}
+Title rules: write all numbers as digits. Keep each title at 65 characters or less. Make it curious and specific to THIS video and talk to the viewer.
+Hook rules: the spoken hook works in the first 2 seconds. 6-9 words. No greeting, no question.
+
+Return ONLY valid JSON in EXACTLY this structure:
+{{
+  "title_variants": ["curiosity title for THIS video, max 65 characters", "title built on a surprising fact from THIS video, max 65 characters", "title built on a contradiction or surprise, max 65 characters"],
+  "description": "short video description",
+  "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
+  "hook": "spoken opening line, 6-9 words, no greeting, no question",
+  "hashtags": ["#history", "#facts", "#allages"],
+  "seo_tags": ["history", "true story"],
+  "scenes": [
+    {{"narration": "85-110 words of spoken narration for this scene, no scene numbers", "image_prompt": "specific realistic visual for this scene", "on_screen_text": "short on-screen caption, 2-5 words"}}
+  ]
+}}
+
+Do not skip any field. Do not speak scene numbers. Include all {len(parts)} events in order."""
+
+    for attempt in range(2):
+        try:
+            print(f"      Calling Groq API for flagship script (attempt {attempt + 1}/2)...")
+            resp = _post_with_retry(
+                GROQ_URL,
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
+                      "temperature": 0.7, "response_format": {"type": "json_object"}},
+                timeout=180,
+            )
+            resp_data = resp.json()
+            if not resp_data.get("choices"):
+                continue
+            data = json.loads(resp_data["choices"][0]["message"]["content"])
+            scenes = [s for s in (data.get("scenes") or []) if isinstance(s, dict)]
+            if len(scenes) < num_scenes:
+                print(f"      [!] Flagship script has {len(scenes)} scenes, need {num_scenes}; asking again.")
+                continue
+            data["scenes"] = scenes[:num_scenes]
+            for idx, scene in enumerate(data["scenes"]):
+                scene.setdefault("narration", f"Here is another key detail about {topic}.")
+                scene.setdefault("image_prompt", f"realistic detailed illustration related to {topic}")
+                scene.setdefault("on_screen_text", "")
+            data.setdefault("title_variants", [f"{len(parts)} True Stories That Sound Made Up"])
+            data.setdefault("description", f"The full story: {topic}.")
+            data.setdefault("thumbnail_text", f"{len(parts)} DUMB WARS")
+            data.setdefault("hook", f"{len(parts)} real conflicts started over nothing.")
+            data.setdefault("company", topic)
+            data.setdefault("hashtags", ["#history", "#facts", "#allages"])
+            data.setdefault("seo_tags", ["history", "true story", "all ages"])
+            _clean_title_variants(data, [
+                f"{len(parts)} Dumb Conflicts That Really Happened"[:80],
+                f"{len(parts)} Wars Fought Over Almost Nothing"[:80],
+                "Strange Wars That Really Happened"[:80],
+            ])
+            print(f"      [OK] Flagship script generated: {len(data['scenes'])} scenes")
+            return data
+        except Exception as e:
+            print(f"      [!] Flagship API Error (attempt {attempt + 1}): {e}")
+
+    _refuse_fallback()

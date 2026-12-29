@@ -165,6 +165,19 @@ def tags_for(title, kind=None):
     return list(INVENTIONS_TAGS)
 
 
+def playlist_for(title, kind=None):
+    """The themed playlist a new upload belongs to (binge path)."""
+    kind = kind or classify(title)
+    if kind == "silly_wars":
+        return "Silly Wars"
+    t = (title or "").lower()
+    if re.search(r"\b(food|honey|orange|chocolate|candy|potato|chip|cookie|snack|soda|tea|coffee|gum|cereal|flakes|sugar|bread|cheese|wine|beer|whisk|oyster)\b", t):
+        return "Food Mistakes"
+    if kind == "everyday":
+        return "You Use This Every Day"
+    return "Accidental Inventions"
+
+
 def hashtags_for(kind):
     return HASHTAGS.get(kind, "")
 
