@@ -768,6 +768,25 @@ def _facts_for_part(part, facts):
     return str(facts or "").strip() or "(none available)"
 
 
+def _missing_numbers(narration, facts):
+    """Years and counts a scene uses that are not in its facts. The model
+    invented troop numbers and dates when only the prompt rule stopped it."""
+    def nums(text):
+        out = set()
+        for n in re.findall(r"\d[\d,]*(?:\.\d+)?", str(text or "")):
+            n = n.replace(",", "").rstrip(".")
+            if len(n) >= 2:
+                out.add(n)
+        return out
+    return sorted(nums(narration) - nums(facts))
+
+
+def _curated_flagship_path(topic):
+    """Hand-checked script for a topic, if the channel has one."""
+    slug = re.sub(r"[^a-z0-9]+", "_", str(topic).lower().replace("'", "")).strip("_")
+    return os.path.join("flagship_scripts", slug + ".json")
+
+
 def generate_flagship_script(topic, parts, facts, video_type="long"):
     """One long full-knowledge flagship script: intro, two scenes per part, close.
 
@@ -783,6 +802,33 @@ def generate_flagship_script(topic, parts, facts, video_type="long"):
     num_scenes = 2 + 2 * len(parts)
     avoid = "; ".join(_existing_titles()[:30]) or "none yet"
     part_list = "; ".join(parts)
+
+    # A hand-checked script (facts checked against the sources) wins over the model.
+    curated_path = _curated_flagship_path(topic)
+    if os.path.exists(curated_path):
+        try:
+            with open(curated_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            issues = _flagship_issues(data, parts, num_scenes)
+            if issues:
+                raise RuntimeError("; ".join(issues))
+            for scene in data["scenes"]:
+                scene.setdefault("image_prompt", f"realistic detailed illustration related to {topic}")
+                scene.setdefault("on_screen_text", "")
+            if not data.get("title_variants"):
+                data["title_variants"] = [f"{len(parts)} True Stories That Sound Made Up"]
+            data.setdefault("description", f"The full story: {topic}.")
+            data.setdefault("thumbnail_text", f"{len(parts)} DUMB WARS")
+            data.setdefault("hook", f"{len(parts)} real conflicts started over nothing.")
+            data.setdefault("company", topic)
+            data.setdefault("hashtags", ["#history", "#facts", "#allages"])
+            data.setdefault("seo_tags", ["history", "true story", "all ages"])
+            total_words = sum(len(str(s.get("narration") or "").split()) for s in data["scenes"])
+            print(f"      [OK] Using checked flagship script {curated_path}: "
+                  f"{len(data['scenes'])} scenes, {total_words} words")
+            return data
+        except Exception as e:
+            print(f"      [!] Checked flagship script {curated_path} not usable ({e}); using Groq.")
     style_rules = (
         "Style: clear, calm, plain words for viewers of every age. No graphic violence, no adult jokes, "
         "no finance slang, no cliffhangers, no 'you won't believe'. Every sentence has a concrete fact or a "
@@ -842,6 +888,9 @@ Do not use the word 'subscribe' in the intro or close."""
                 issues.append(f"close has {len(cnar.split())} words, need 50-70")
             if "subscribe" in (inar + " " + cnar).lower():
                 issues.append("intro or close says 'subscribe'")
+            missing = _missing_numbers(inar + " " + cnar, facts)
+            if missing:
+                issues.append(f"numbers not in the facts: {', '.join(missing)}")
             if issues:
                 print(f"      [!] Flagship intro/close rejected: {'; '.join(issues)}; asking again.")
                 time.sleep(4)
@@ -890,10 +939,15 @@ Return ONLY valid JSON with EXACTLY this shape:
   ]
 }}"""
         got = None
+        last_issue = ""
         for attempt in range(3):
             try:
                 print(f"      Calling Groq API for flagship part {j + 1}/{len(parts)} ({part}) (attempt {attempt + 1}/3)...")
-                pd = _flagship_json(part_prompt + ("\nWrite longer scenes: each scene must have 85-105 words." if attempt else ""))
+                note = ""
+                if attempt:
+                    note = (f"\nYour last reply was rejected: {last_issue}. Fix that. "
+                            "Each scene must have 85-105 words, and every number must appear in the facts.")
+                pd = _flagship_json(part_prompt + note)
                 psc = [s for s in (pd.get("scenes") or []) if isinstance(s, dict)]
                 issues = []
                 if len(psc) != 2:
@@ -907,8 +961,12 @@ Return ONLY valid JSON with EXACTLY this shape:
                         issues.append(f"the part name '{part}' is never said")
                     if any("subscribe" in n.lower() for n in nn):
                         issues.append("a scene says 'subscribe'")
+                    missing = _missing_numbers(" ".join(nn), _facts_for_part(part, facts))
+                    if missing:
+                        issues.append(f"numbers not in the facts: {', '.join(missing)}")
                 if issues:
-                    print(f"      [!] Flagship part {j + 1} ({part}) rejected: {'; '.join(issues)}; asking again.")
+                    last_issue = "; ".join(issues)
+                    print(f"      [!] Flagship part {j + 1} ({part}) rejected: {last_issue}; asking again.")
                     time.sleep(4)
                     continue
                 for k, s in enumerate(psc):
