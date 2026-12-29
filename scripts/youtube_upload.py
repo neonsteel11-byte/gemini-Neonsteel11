@@ -255,6 +255,22 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
     else:
         print("      [!] No thumbnail file was made.")
 
+    # Privacy gate: publish only after the thumbnail check passed. This runs
+    # before the first comment because YouTube rejects comments on a private
+    # video (HTTP 403), so the comment must be posted after publishing.
+    if privacy_status != "private":
+        if result.get("thumb_ok"):
+            try:
+                set_video_privacy(youtube, video_id, privacy_status)
+                result["final_privacy"] = privacy_status
+                print(f"      [OK] Published {video_id} as {privacy_status} after the thumbnail check.")
+            except Exception as e:
+                result["held_for_thumbnail"] = True
+                print(f"      [!] Could not publish {video_id}; kept PRIVATE: {e}")
+        else:
+            result["held_for_thumbnail"] = True
+            print(f"      [!] {video_id} kept PRIVATE: the thumbnail check did not pass.")
+
     if first_comment:
         try:
             youtube.commentThreads().insert(
@@ -273,19 +289,5 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
             result["playlist_ok"] = True
         except Exception as e:
             print(f"      [!] Playlist add failed (non-fatal): {e}")
-
-    # Privacy gate: publish only after the thumbnail check passed.
-    if privacy_status != "private":
-        if result.get("thumb_ok"):
-            try:
-                set_video_privacy(youtube, video_id, privacy_status)
-                result["final_privacy"] = privacy_status
-                print(f"      [OK] Published {video_id} as {privacy_status} after the thumbnail check.")
-            except Exception as e:
-                result["held_for_thumbnail"] = True
-                print(f"      [!] Could not publish {video_id}; kept PRIVATE: {e}")
-        else:
-            result["held_for_thumbnail"] = True
-            print(f"      [!] {video_id} kept PRIVATE: the thumbnail check did not pass.")
 
     return video_id
