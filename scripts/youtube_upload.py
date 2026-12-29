@@ -55,7 +55,26 @@ def _thumb_diff(path_a, image_b):
     return sum(abs(x - y) for x, y in zip(pa, pb)) / float(len(pa))
 
 
-def verify_live_thumbnail(video_id, local_path, attempts=5, delay=4):
+def wait_for_processed(youtube, video_id, max_wait=300, interval=10):
+    """Wait until YouTube has processed the upload. A fresh upload has no
+    thumbnail at its i.ytimg URL yet (HTTP 404), so the live check must wait."""
+    deadline = time.time() + max_wait
+    while time.time() < deadline:
+        try:
+            resp = youtube.videos().list(part="status", id=video_id).execute()
+            items = resp.get("items") or []
+            status = (items[0].get("status") or {}) if items else {}
+            if status.get("uploadStatus") == "processed":
+                return True
+            if status.get("uploadStatus") == "failed":
+                return False
+        except Exception:
+            pass
+        time.sleep(interval)
+    return False
+
+
+def verify_live_thumbnail(video_id, local_path, attempts=8, delay=8):
     """Confirm that the image YouTube shows for the video is our thumbnail
     (not the default frame it picks). Returns (ok, message)."""
     url = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
@@ -200,6 +219,8 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
             try:
                 youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumbnail_path)).execute()
                 print(f"      [OK] Thumbnail set for {video_id}")
+                if not wait_for_processed(youtube, video_id):
+                    print("      [!] YouTube is still processing the upload after 5 minutes.")
                 ok, msg = verify_live_thumbnail(video_id, thumbnail_path)
                 if ok:
                     print(f"      [OK] Thumbnail check: {msg}")
