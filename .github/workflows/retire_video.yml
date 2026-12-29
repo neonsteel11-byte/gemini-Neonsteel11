@@ -1,0 +1,46 @@
+name: Retire replaced video (temporary)
+
+on:
+  workflow_dispatch:
+    inputs:
+      old_video_id:
+        description: "Old video id"
+        required: false
+        default: "Ro7u8Con3Ms"
+      new_video_id:
+        description: "Replacement video id"
+        required: false
+        default: "opAWPr-CjLM"
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Retire old video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          OLD_VIDEO_ID: ${{ inputs.old_video_id }}
+          NEW_VIDEO_ID: ${{ inputs.new_video_id }}
+        run: python -u -m scripts.retire_video
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "neonsteel11-byte"
+          git config user.email "neonsteel11@gmail.com"
+          for f in diagnostics/retire_video.txt video_manifest.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --staged --quiet || git commit -m "Retire Ro7u8Con3Ms; replacement flagship opAWPr-CjLM"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
