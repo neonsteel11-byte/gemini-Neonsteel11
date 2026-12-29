@@ -34,7 +34,9 @@ Chapters:
 #history #sillywars #didyouknow
 === END DESCRIPTION ===
 
-Caption tracks: 0
+Caption tracks: 1
+  - id=AUieDablToFE8epgDvXX9f3RIBryppQHb-Pt_pa7eIV_O_jCSlU lang=en kind=asr name=
+Downloaded caption track AUieDablToFE8epgDvXX9f3RIBryppQHb-Pt_pa7eIV_O_jCSlU to diagnostics/transcript.vtt (79169 chars)
 
 === yt-dlp ===
 metadata rc=1:  ERROR: [youtube] opAWPr-CjLM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://git
