@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T20:37:50.284018+00:00",
+  "updated_at": "2026-12-30T20:08:36.738830+00:00",
   "parents": {
     "Ng-bpipYiEw": {
       "title": "The Zipper's Shocking Origin",
@@ -254,8 +254,10 @@
       "views": 347,
       "baseline_7d": 30.83,
       "added_at": "2026-12-28T18:14:15.182139+00:00",
-      "variants": [],
-      "queue_generation": 1
+      "variants": [
+        "ZKgZHKsAr6Y"
+      ],
+      "queue_generation": null
     },
     "D5R1U4HKSPs": {
       "title": "The Mistake That Turned Into Zipper",
@@ -683,7 +685,7 @@
       "subject": "Dyson bagless vacuum",
       "content_format": "listicle",
       "published_at": "2026-12-26T17:41:11+00:00",
-      "views": 24,
+      "views": 26,
       "baseline_7d": 24.0,
       "added_at": "2026-12-29T20:37:50.280799+00:00",
       "variants": [],
@@ -695,7 +697,7 @@
       "subject": "Nike Air Force 1",
       "content_format": "listicle",
       "published_at": "2026-12-26T20:05:22+00:00",
-      "views": 94,
+      "views": 95,
       "baseline_7d": 94.0,
       "added_at": "2026-12-29T20:37:50.280799+00:00",
       "variants": [],
@@ -728,9 +730,27 @@
       "created_at": "2026-12-29T11:04:34.026113+00:00",
       "published_at": "2026-12-29T11:04:34.026113+00:00",
       "sticker": "\"How did that become super glue?\"",
-      "checks": {},
+      "checks": {
+        "1": {
+          "views": 7,
+          "likes": 0,
+          "comments": 1,
+          "at": "2026-12-30T20:02:49.158221+00:00"
+        }
+      },
       "result": null,
       "video_url": "https://youtube.com/shorts/y3CunzHbz9A"
+    },
+    "ZKgZHKsAr6Y": {
+      "parent": "VSGwD8xq6OY",
+      "generation": 1,
+      "title": "Chewing Gum\u2019s Surprising Role in Future Medicine",
+      "created_at": "2026-12-30T20:08:36.738522+00:00",
+      "published_at": "2026-12-30T20:08:36.738522+00:00",
+      "sticker": "\"Who thought a mistake could become gum?\"",
+      "checks": {},
+      "result": null,
+      "video_url": "https://youtube.com/shorts/ZKgZHKsAr6Y"
     }
   }
 }
