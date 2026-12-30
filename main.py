@@ -396,16 +396,26 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "has_punchline": scene.get("has_punchline", False),
         })
         if i == 0 and hook_text and hook_audio_path:
+            # Use a separate image for the hook so the same picture is not
+            # shown twice in a row (hook + first scene).
+            hook_image_path = os.path.join(tmp_dir, "hook_image.png")
+            try:
+                generate_image(scene["image_prompt"], hook_image_path, size,
+                               seed=video_seed + 777, specific_object=company,
+                               allow_pexels=False)
+            except Exception as _he:
+                print(f"      [!] Hook image failed, reusing scene image: {_he}")
+                hook_image_path = image_path
             scene_data.append({
-                "image_path": image_path,
-                "image_path_2": image_path,
-                "video_path": scene_video_path,
+                "image_path": hook_image_path,
+                "image_path_2": hook_image_path,
+                "video_path": None,
                 "audio_path": hook_audio_path,
                 "words": hook_words,
                 "duration": hook_duration,
                 "has_punchline": False,
             })
-            # Hook plays first, then entry 1 (same image, opposite camera move).
+            # Hook plays first, then entry 1.
             scene_data[-2], scene_data[-1] = scene_data[-1], scene_data[-2]
 
     # Buzzfy comment sticker ("reply sticker"): show the viewer comment at the
@@ -588,11 +598,11 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         body = script.get("description", "").strip()
         if not body:
             body = f"A surprising true story: {company}."
-        brand_line = "Accidental Genius -- the true stories of history's dumbest mistakes. New story every Tuesday."
+        brand_line = "Accidental Genius -- the true stories of history's dumbest mistakes."
         if video_type == "long":
             cta_line = "If you want next week's story, subscribe."
         else:
-            cta_line = "Full story is on the channel. Subscribe for a new story every Tuesday."
+            cta_line = "Full story is on the channel. Subscribe."
         # No AI label line: YouTube requires the AI disclosure only for realistic AI
         # content. Our cartoon images are not realistic, and using tools to help write
         # a script is on YouTube's list of things that do not need disclosure.
@@ -606,7 +616,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             description += f"\nFull story: https://www.youtube.com/watch?v={funnel_long_id}"
         if video_type == "short":
             first_comment = ("Which fact surprised you the most? Tell me below. "
-                             "Full story is on the channel. Subscribe for a new story every Tuesday.")
+                             "Full story is on the channel. Subscribe.")
             if funnel_long_id:
                 first_comment += f"\n\nFull story: https://www.youtube.com/watch?v={funnel_long_id}"
         else:
