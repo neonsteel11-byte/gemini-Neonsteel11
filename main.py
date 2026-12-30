@@ -569,8 +569,22 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
 
     if upload:
         from scripts.youtube_upload import upload_video
-        # 3 hashtags for the video type (tags_hashtags.md). No #fyp/#foryou.
-        hashtags = hashtags_for(classify(script["title_variants"][0]))
+        # 3 hashtags for the video type (tags_hashtags.md) plus the script's own
+        # hashtags, deduped and capped at 15. No #fyp/#foryou.
+        _banned = {"#fyp", "#foryou", "#foryoupage", "#viral", "#viralvideo",
+                   "#trending", "#explore", "#explorepage", "#shortsfeed", "#subscribe"}
+        _seen = set()
+        _tags = []
+        for _h in (hashtags_for(classify(script["title_variants"][0])).split()
+                   + [str(x) for x in (script.get("hashtags") or [])]):
+            _hl = _h.strip().lower()
+            if not _hl or _hl in _banned or _hl in _seen:
+                continue
+            _seen.add(_hl)
+            _tags.append(_h.strip())
+            if len(_tags) >= 15:
+                break
+        hashtags = " ".join(_tags)
         body = script.get("description", "").strip()
         if not body:
             body = f"A surprising true story: {company}."
