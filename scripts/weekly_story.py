@@ -8,12 +8,36 @@ Run: python scripts/weekly_story.py long|short
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 STATE_PATH = "weekly_story.json"
+MANIFEST_PATH = "video_manifest.json"
+
+# Shorts made from the YouTube Studio outlier topics can run in a week whose
+# long video is a different story (for example a wars flagship). The end
+# screen, description link and first comment must then point at a related
+# long video, not at the unrelated weekly long video.
+# Topic keywords (lower-case) per outlier topic. A long video is related when
+# its topic or title contains one of the words.
+OUTLIER_TOPIC_KEYWORDS = {
+    "scientists and their greatest inventions": ("scientist", "invent", "science"),
+    "everyday objects with unusual designs": ("everyday object", "design", "objects"),
+    "how christmas trees get their perfect shape": ("christmas", "tree"),
+    "what everyday objects looked like in the 1920s": ("1920", "everyday object"),
+    "forgotten inventors who changed the world": ("inventor", "invent"),
+    "cheap designs that made millions": ("design", "cheap"),
+    "ancient technologies that still amaze scientists": ("ancient", "technolog", "scientist"),
+    "happy accidents that changed science": ("accident", "science"),
+    "simple drawings that made history": ("drawing", "draw"),
+}
+# Closest long video when no long video matches the outlier keywords: the
+# channel's accidental-inventions compilation.
+DEFAULT_RELATED_LONG_TOPIC = "machines and tools that were invented by accident"
+DEFAULT_RELATED_LONG_ID = "XJSguwbH8HA"
 
 
 def _now():
@@ -79,6 +103,71 @@ def current_long_video_id():
     if state.get("week") == week_key():
         return state.get("long_video_id")
     return None
+
+
+def _short_topic_name(company):
+    """Plain topic name of a Short, e.g. "LISTICLE:Zipper" -> "zipper"."""
+    name = str(company or "").strip()
+    if ":" in name:
+        name = name.split(":", 1)[1]
+    return name.strip().lower()
+
+
+def _public_long_videos():
+    """Manifest long videos that are public, newest first."""
+    if not os.path.exists(MANIFEST_PATH):
+        return []
+    try:
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+            entries = json.load(f)
+    except Exception:
+        return []
+    longs = [e for e in entries
+             if e.get("video_type") == "long"
+             and e.get("privacy") == "public"
+             and e.get("video_id")]
+    longs.sort(key=lambda e: e.get("uploaded_at") or "", reverse=True)
+    return longs
+
+
+def _matches_keywords(entry, keywords):
+    tv = entry.get("title_variants") or []
+    text = f"{entry.get('company') or ''} {tv[0] if tv else ''}".lower()
+    return any(re.search(r"\b" + re.escape(k), text) for k in keywords)
+
+
+def related_long_video(company):
+    """Long video id that fits an outlier Short topic, or None when the topic
+    is not one of the outlier topics."""
+    keywords = OUTLIER_TOPIC_KEYWORDS.get(_short_topic_name(company))
+    if not keywords:
+        return None
+    longs = _public_long_videos()
+    # 1. This week's long video, when its topic fits this Short.
+    state = _load()
+    if state.get("week") == week_key() and state.get("long_video_id"):
+        wid = state["long_video_id"]
+        entry = next((e for e in longs if e.get("video_id") == wid), None)
+        if entry and _matches_keywords(entry, keywords):
+            return wid
+    # 2. Newest public long video on the same theme.
+    for entry in longs:
+        if _matches_keywords(entry, keywords):
+            return entry["video_id"]
+    # 3. Closest long video: the accidental-inventions compilation.
+    for entry in longs:
+        if DEFAULT_RELATED_LONG_TOPIC in (entry.get("company") or "").lower():
+            return entry["video_id"]
+    if any(e.get("video_id") == DEFAULT_RELATED_LONG_ID for e in longs):
+        return DEFAULT_RELATED_LONG_ID
+    return None
+
+
+def long_video_for_short(company=""):
+    """The long video a Short points at (end screen, description, comment).
+    Outlier-topic Shorts point at a related long video; other Shorts keep
+    pointing at this week's long video."""
+    return related_long_video(company) or current_long_video_id()
 
 
 def main():
