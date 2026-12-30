@@ -34,7 +34,7 @@ DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
 FIX_DAYS = int(os.getenv("FIX_DAYS", "14"))
 MANIFEST_PATH = "video_manifest.json"
 
-SHORT_COMMENT = "Which fact surprised you the most? Tell me below. Full story is on the channel. Subscribe for a new story every Tuesday."
+SHORT_COMMENT = "Which fact surprised you the most? Tell me below. Full story is on the channel. Subscribe."
 LONG_COMMENT = "What was your favorite part of this story? Let me know below. If you want next week's story, subscribe."
 
 
