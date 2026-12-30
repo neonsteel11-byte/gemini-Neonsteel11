@@ -5296,5 +5296,33 @@
     "subject": "Antikythera mechanism",
     "test_video": true,
     "review_note": "Unlisted after check: script has an unverified stat (200 million students) and says two millennia before clocks; thumbnail has a play button, baked text and a wrong subject."
+  },
+  {
+    "video_id": "NzKx0WOjbYU",
+    "company": "Honey War",
+    "video_type": "short",
+    "uploaded_at": "2026-12-30T08:38:25.115952+00:00",
+    "title_variants": [
+      "The 1839 Honey War: Bloodless Border Clash Explained",
+      "How Iowa and Missouri Almost Fought Over Honey",
+      "Why a Honey Dispute Stayed Peaceful in 1839"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "flagship",
+    "thumb_ok": true,
+    "comment_ok": false,
+    "playlist_ok": true,
+    "thumb_subject": "Honey War",
+    "thumbnail_text": "HONEY WAR",
+    "funnel_video_id": "odqMGsiLfFk"
   }
 ]
