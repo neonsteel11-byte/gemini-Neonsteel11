@@ -1,43 +1,55 @@
 {
-  "checked_at": "2026-12-29T16:51:22.754535+00:00",
+  "checked_at": "2026-12-30T16:40:01.054941+00:00",
   "channel_id": "UCsv4A6Q0cAhrPcDP-XgehCQ",
   "subscribers_text": "22 subscribers",
-  "total_views_text": "8,531 views",
+  "total_views_text": "8,670 views",
   "videos": [
+    {
+      "video_id": "NzKx0WOjbYU",
+      "title": "The 1839 Honey War: Bloodless Border Clash Explained #shorts #accidentalgenius #fyp",
+      "views": 8,
+      "published": "2026-12-30T08:38:23+00:00"
+    },
+    {
+      "video_id": "XuEuFQB1mVs",
+      "title": "Antikythera mechanism: ancient Greek computer uncovered #shorts #accidentalgenius",
+      "views": 9,
+      "published": "2026-12-30T02:04:50+00:00"
+    },
+    {
+      "video_id": "odqMGsiLfFk",
+      "title": "7 Real Wars That Started Over Almost Nothing",
+      "views": 5,
+      "published": "2026-12-29T22:04:31+00:00"
+    },
     {
       "video_id": "y3CunzHbz9A",
       "title": "You Use Super Glue Every Day Without Knowing Its Origin #shorts #accidentalgenius",
-      "views": 3,
+      "views": 7,
       "published": "2026-12-29T11:04:47+00:00"
-    },
-    {
-      "video_id": "Ro7u8Con3Ms",
-      "title": "The Most Ridiculous Wars in History Explained",
-      "views": 0,
-      "published": "2026-12-29T10:25:11+00:00"
     },
     {
       "video_id": "bEJlMFONzug",
       "title": "You Use Prussian Blue Every Day Without Knowing It",
-      "views": 1,
+      "views": 3,
       "published": "2026-12-29T02:48:29+00:00"
     },
     {
       "video_id": "1c6aCaVDiqA",
       "title": "Microwave Oven: The Accidental Kitchen Revolution",
-      "views": 6,
+      "views": 9,
       "published": "2026-12-29T00:41:11+00:00"
     },
     {
       "video_id": "wUkykqnhXZU",
       "title": "Electric guitar pickup: teen's accidental sound boost",
-      "views": 78,
+      "views": 92,
       "published": "2026-12-28T22:22:46+00:00"
     },
     {
       "video_id": "sa-2sDFqmTo",
       "title": "You Use Slinky Every Day Without Knowing Its History",
-      "views": 2,
+      "views": 3,
       "published": "2026-12-28T18:19:35+00:00"
     },
     {
@@ -55,7 +67,7 @@
     {
       "video_id": "Fevz6aQ2lLk",
       "title": "Penicillin: The Accidental Cure That Changed Medicine",
-      "views": 4,
+      "views": 5,
       "published": "2026-12-27T18:03:31+00:00"
     },
     {
@@ -66,33 +78,21 @@
     },
     {
       "video_id": "3xz6m5Z2qiQ",
-      "title": "You Use Gunpowder Every Day Without Knowing It",
+      "title": "Accidental Birth of Gunpowder by Chinese Alchemists",
       "views": 17,
       "published": "2026-12-26T23:19:06+00:00"
     },
     {
       "video_id": "ULAMeHOMjT4",
-      "title": "Nike Air Force 1: The Sneaker That Accidentally Went Street",
-      "views": 94,
+      "title": "How a Basketball Mistake Made Air Force 1 Iconic",
+      "views": 95,
       "published": "2026-12-26T20:05:22+00:00"
     },
     {
       "video_id": "pfd3OcWG7To",
-      "title": "Dyson Bagless Vacuum: The Accidental Revolution",
-      "views": 24,
+      "title": "How a Failed Prototype Made Dyson Famous",
+      "views": 26,
       "published": "2026-12-26T17:41:11+00:00"
-    },
-    {
-      "video_id": "Iwn1BC2qYLE",
-      "title": "Teflon\u2019s Accidental Birth Changed Everything",
-      "views": 11,
-      "published": "2026-12-25T23:44:44+00:00"
-    },
-    {
-      "video_id": "AAdA0sz1Kxw",
-      "title": "Post-it Notes: The Sticky Mistake That Changed Work",
-      "views": 2,
-      "published": "2026-12-25T21:20:58+00:00"
     }
   ]
 }
