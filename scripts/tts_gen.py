@@ -16,9 +16,9 @@ ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")
 
 # Edge TTS Configuration (Fallback)
-EDGE_VOICE = os.getenv("EDGE_VOICE", "en-US-AvaMultilingualNeural")
-EDGE_RATE = os.getenv("EDGE_RATE", "-10%")
-EDGE_PITCH = os.getenv("EDGE_PITCH", "+2Hz")
+EDGE_VOICE = os.getenv("EDGE_VOICE", "en-US-EmmaNeural")
+EDGE_RATE = os.getenv("EDGE_RATE", "-5%")
+EDGE_PITCH = os.getenv("EDGE_PITCH", "+0Hz")
 
 
 def _get_duration(filepath):
@@ -81,9 +81,10 @@ def _elevenlabs_tts(text: str, output_path: str):
         "text": text,
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
-            "stability": 0.5,
+            "stability": 0.35,
             "similarity_boost": 0.75,
-            "speed": 0.9
+            "style": 0.3,
+            "speed": 0.95
         }
     }
     
@@ -109,9 +110,9 @@ def _elevenlabs_tts(text: str, output_path: str):
         return None
 
 
-async def _edge_tts_save_with_timing(text: str, output_path: str, voice: str, rate: str):
+async def _edge_tts_save_with_timing(text: str, output_path: str, voice: str, rate: str, pitch: str = "+0Hz"):
     """Fallback: Generates audio via Edge TTS with word timings."""
-    communicate = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    communicate = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     words = []
     with open(output_path, "wb") as f:
         async for chunk in communicate.stream():
@@ -149,7 +150,7 @@ def generate_voiceover(text: str, output_path: str):
         for attempt in range(3):
             try:
                 print(f"      Attempting Edge TTS (free fallback, try {attempt+1}/3)...")
-                words = asyncio.run(_edge_tts_save_with_timing(text, output_path, EDGE_VOICE, EDGE_RATE))
+                words = asyncio.run(_edge_tts_save_with_timing(text, output_path, EDGE_VOICE, EDGE_RATE, EDGE_PITCH))
                 used_engine = "Edge TTS"
                 print("      [OK] Edge TTS generation successful")
                 break

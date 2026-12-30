@@ -1,4 +1,5 @@
 import os, sys, hashlib
+CROSSFADE = 0.4
 from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, CompositeAudioClip, concatenate_videoclips, concatenate_audioclips
 from PIL import Image, ImageDraw, ImageFont
 
@@ -257,7 +258,9 @@ def build_video(scene_data, size, output_path, tmp_dir):
 
         if os.path.exists(aud_path):
             aud_clip = AudioFileClip(aud_path)
-            dur = aud_clip.duration + 0.15
+            # Keep a short silence tail so the crossfade has room without
+            # overlapping the narration of the next scene.
+            dur = aud_clip.duration + CROSSFADE
             audio_clips.append(aud_clip)
         else:
             dur = scene.get("duration", 3.0)
@@ -275,13 +278,13 @@ def build_video(scene_data, size, output_path, tmp_dir):
                 print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
                 continue
             clip = _ken_burns_clip(img_path, size, dur, idx)
-        clip = clip.set_position(("center", "center")).fadein(0.4).fadeout(0.4)
-        # Scene transition: gentle crossfade handled at concatenate time.
-        clip = clip.crossfadein(0.4).crossfadeout(0.4)
+        clip = clip.set_position(("center", "center"))
+        # Scene transition: crossfade handled at concatenate time.
+        clip = clip.crossfadein(CROSSFADE).crossfadeout(CROSSFADE)
 
         # Two presenter characters: one shows/explains, one listens.
         char_overlays = []
-        char_h = int(size[1] * 0.26)
+        char_h = int(size[1] * 0.18)
         for path, x_frac in ((scene.get("char_speaker_path"), 0.02),
                             (scene.get("char_listener_path"), 0.72)):
             if path and os.path.exists(path):
@@ -291,7 +294,7 @@ def build_video(scene_data, size, output_path, tmp_dir):
                           .set_duration(dur))
                     def _pos(t, xf=x_frac, ci=ci):
                         import math
-                        bob = int(5 * math.sin(2 * math.pi * t * 0.9))
+                        bob = int(3 * math.sin(2 * math.pi * t * 0.9))
                         return (int(size[0] * xf), int(size[1] * 0.74) + bob)
                     ci = ci.set_position(_pos)
                     char_overlays.append(ci)
@@ -324,10 +327,22 @@ def build_video(scene_data, size, output_path, tmp_dir):
     if not clips:
         sys.exit(1)
 
-    # Crossfade between scenes instead of hard cuts.
-    video = concatenate_videoclips(clips, method="compose", padding=-0.4)
+    # Crossfade between scenes instead of hard cuts. The padding overlaps the
+    # tail of one scene with the head of the next, so the audio clips must be
+    # placed on the same overlapping timeline to stay in sync with the video.
+    video = concatenate_videoclips(clips, method="compose", padding=-CROSSFADE)
     if audio_clips:
-        combined_audio = concatenate_audioclips(audio_clips)
+        # Place each audio clip at the scene's start in the overlapped timeline.
+        audio_starts = []
+        running = 0.0
+        for i in range(len(audio_clips)):
+            audio_starts.append(running)
+            scene_dur = clips[i].duration
+            running += scene_dur - CROSSFADE
+        positioned = []
+        for ac, st in zip(audio_clips, audio_starts):
+            positioned.append(ac.set_start(st))
+        combined_audio = CompositeAudioClip(positioned).set_duration(video.duration)
         if size[1] > size[0]:
             combined_audio = _add_music_bed(combined_audio, video.duration)
         video = video.set_audio(combined_audio)
