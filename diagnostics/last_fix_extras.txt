@@ -1,6 +1,9 @@
-Recent videos (last 14 days) with a missing thumbnail or first comment: 1. Dry run: False
+Recent videos (last 14 days) with a missing thumbnail or first comment: 2. Dry run: False
 
-  odqMGsiLfFk '7 Real Wars That Started Over Almost Nothing' | thumbnail: ok | first comment: missing
+  NzKx0WOjbYU 'The 1839 Honey War: Bloodless Border Clash Explained' | thumbnail: ok | first comment: missing
     -> first comment posted.
 
-Done. Fixed 0 thumbnail(s) and 1 first comment(s), published 0 held video(s), failed 0. Still missing: 0. Dry run: False
+  KeU0P8TFajM 'Why a honey tax sparked a war in 1839' | thumbnail: ok | first comment: missing
+    FAILED first comment: <HttpError 404 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The specified video couldn't be found. Check the value of the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.videoId</a></code> property to ensure it is correct. This error also occurs if the post identified by the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.postId</a></code> property can't be found.". Details: "[{'message': 'The specified video couldn\'t be found. Check the value of the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.videoId</a></code> property to ensure it is correct. This error also occurs if the post identified by the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.postId</a></code> property can\'t be found.', 'domain': 'youtube.commentThread', 'reason': 'videoNotFound', 'location': 'body.snippet.videoId', 'locationType': 'other'}]">
+
+Done. Fixed 0 thumbnail(s) and 1 first comment(s), published 0 held video(s), failed 1. Still missing: 1. Dry run: False
