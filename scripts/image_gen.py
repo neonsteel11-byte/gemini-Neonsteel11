@@ -471,12 +471,14 @@ def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allo
     generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
     # Draw the title text once. clean_thumbnail only strips the watermark and
     # fills in text when it is missing, so the title is never stamped twice.
+    _guard = None
     try:
         from scripts.thumbnail_guard import clean_thumbnail
-        clean_thumbnail(path, text or " ".join(str(title).split()[:4]), force_text=True)
+        _guard = clean_thumbnail(path, text or " ".join(str(title).split()[:4]), force_text=True)
     except Exception as e:
         print(f"      [!] Thumbnail guard failed (non-fatal): {e}")
         _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
+    return _guard
 
 
 def download_real_image(url, path, size):

@@ -581,9 +581,14 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         thumb_subject = f"{thumb_inventor} holding or next to {company}"
     else:
         thumb_subject = company
+    thumbnail_guard_result = None
+    thumbnail_watermark_removed = False
     try:
         from scripts.image_gen import generate_thumbnail
-        generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
+        thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
+        if thumbnail_path and os.path.exists(thumbnail_path):
+            from scripts.thumbnail_guard import detect_watermark
+            thumbnail_watermark_removed = detect_watermark(thumbnail_path) is None
         print(f"      [OK] Thumbnail generated: {thumbnail_path}")
     except Exception as e:
         print(f"      [!] Thumbnail generation failed (non-fatal): {e}")
@@ -692,8 +697,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "comment_ok": bool(upload_result.get("comment_ok")),
             "playlist_ok": bool(upload_result.get("playlist_ok")),
             "end_screen_ok": bool(end_screen_ok),
-            "text_drawn": True,
-            "watermark_removed": bool(upload_result.get("thumb_ok")),
+            "text_drawn": bool(thumbnail_guard_result and thumbnail_guard_result.get("text_drawn")),
+            "watermark_removed": thumbnail_watermark_removed,
             "thumb_subject": thumb_subject,
             "hook": hook_text if video_type == "short" else "",
             "duration_seconds": (sum(float(s.get("duration", 0)) for s in scene_data)

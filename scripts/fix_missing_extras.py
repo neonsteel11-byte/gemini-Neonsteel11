@@ -253,6 +253,8 @@ def main():
                             print(f"    -> thumbnail set and checked: {msg}")
                             fixed_thumbs += 1
                             e["thumb_ok"] = True
+                            e["text_drawn"] = True
+                            e["watermark_removed"] = True
                             _save_manifest(manifest)
                         else:
                             failed += 1
