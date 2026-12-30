@@ -5266,5 +5266,33 @@
     "playlist_ok": true,
     "thumb_subject": "History's Dumbest Wars",
     "thumbnail_text": "7 DUMB WARS"
+  },
+  {
+    "video_id": "XuEuFQB1mVs",
+    "company": "Ancient Technologies That Still Amaze Scientists",
+    "video_type": "short",
+    "uploaded_at": "2026-12-30T02:04:52.438974+00:00",
+    "title_variants": [
+      "Antikythera mechanism: ancient Greek computer uncovered",
+      "How a shipwreck gear created an ancient computer",
+      "Bronze gears proved Greeks built a planetary clock"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "listicle",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "thumb_subject": "Ancient Technologies That Still Amaze Scientists",
+    "thumbnail_text": "ANCIENT COMPUTER",
+    "subject": "Antikythera mechanism"
   }
 ]
