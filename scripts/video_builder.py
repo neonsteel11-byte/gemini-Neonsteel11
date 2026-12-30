@@ -275,7 +275,9 @@ def build_video(scene_data, size, output_path, tmp_dir):
                 print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
                 continue
             clip = _ken_burns_clip(img_path, size, dur, idx)
-        clip = clip.set_position(("center", "center")).fadein(0.3).fadeout(0.3)
+        clip = clip.set_position(("center", "center")).fadein(0.4).fadeout(0.4)
+        # Scene transition: gentle crossfade handled at concatenate time.
+        clip = clip.crossfadein(0.4).crossfadeout(0.4)
         words = scene.get("words", [])
         hide = bool(scene.get("hide_captions"))
         if hide:
@@ -301,7 +303,8 @@ def build_video(scene_data, size, output_path, tmp_dir):
     if not clips:
         sys.exit(1)
 
-    video = concatenate_videoclips(clips, method="compose")
+    # Crossfade between scenes instead of hard cuts.
+    video = concatenate_videoclips(clips, method="compose", padding=-0.4)
     if audio_clips:
         combined_audio = concatenate_audioclips(audio_clips)
         if size[1] > size[0]:
