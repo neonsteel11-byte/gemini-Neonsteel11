@@ -317,6 +317,13 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
 
     video_seed = random.randint(1, 999999)
     script.setdefault('title_variants', [f"{script.get('company', company)} #shorts"])
+    try:
+        from scripts.viral_patterns import best_title
+        _best = best_title(script.get('title_variants', []))
+        if _best and _best != script['title_variants'][0]:
+            script['title_variants'] = [_best] + [t for t in script['title_variants'] if t != _best]
+    except Exception:
+        pass
     script.setdefault('scenes', [])
     print(f"      Title: {script['title_variants'][0]}")
     print(f"      Visual seed: {video_seed}")

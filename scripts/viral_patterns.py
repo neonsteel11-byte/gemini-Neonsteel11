@@ -71,6 +71,9 @@ def score_title(title):
         if re.search(rx, t):
             score += 2
             break
+    # Reward concrete details (a year or a number) even when no outlier shape matches.
+    if re.search(r"\b\d{4}\b", t) or re.search(r"\b\d+\b", t):
+        score += 1
     for w in WEAK_WORDS:
         if w in t:
             score -= 1
