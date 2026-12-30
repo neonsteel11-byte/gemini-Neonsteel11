@@ -175,8 +175,10 @@ def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
         "font_size": cta_size,
     }
 
+
 def run(company: str, video_type: str, upload: bool, privacy: str):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    print(f"\n{'='*60}\n  Accidental Genius -- {video_type.upper()} production\n{'='*60}")
     safe_name = sanitize_filename(company)
     tmp_dir = os.path.join(OUTPUT_DIR, f"tmp_{safe_name}_{video_type}")
     os.makedirs(tmp_dir, exist_ok=True)
@@ -290,6 +292,23 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             script = generate_flagship_script(topic, parts, "\n".join(blocks), "long")
             company = topic
 
+    elif company.startswith("MAPSTORY:"):
+        # Animated-map Short (the GeoGlobeTales format): one country highlighted
+        # in red per scene, cartoon face, label box and pointer line.
+        # No image API needed -- see scripts/map_story.py.
+        content_format = "mapstory"
+        topic = company.split(":", 1)[1]
+        print(f"      Map-story mode: {topic}")
+        from scripts.map_script_gen import generate_map_story_script
+        from scripts.fetch_wikipedia import fetch_wiki_info
+        try:
+            _info = fetch_wiki_info(topic)
+            _facts = _info.get("summary", "")
+        except Exception:
+            _facts = ""
+        script = generate_map_story_script(topic, _facts, video_type)
+        company = topic
+
     elif "|" in company:
         content_format = "comparison"
         company_a, company_b = [c.strip() for c in company.split("|", 1)]
@@ -372,7 +391,38 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         print(f"      scene {i+1} audio duration: {duration:.2f}s")
         
         print(f"      scene {i+1}: generating images...")
-        
+
+        if content_format == "mapstory":
+            # Draw the map frame for this scene (highlight country + face + label).
+            from scripts.map_story import render_map_frame
+            _mood = scene.get("mood", "angry")
+            _hl = scene.get("highlight") or company
+            _lbl = scene.get("label") or _hl
+            _ptr = scene.get("pointer_to") or ""
+            _zoom = 1.0 + 0.06 * (i % 3)
+            _pan = ((0.02 if i % 2 else -0.02), 0.0)
+            try:
+                _img = render_map_frame(size, highlight=_hl, label=_lbl, mood=_mood,
+                                        pointer_to=_ptr, zoom=_zoom, pan=_pan)
+                _img.save(image_path)
+                print(f"      [OK] Map frame: {_hl} ({_mood})")
+            except Exception as _me:
+                print(f"      [!] Map frame failed, using fallback: {_me}")
+                generate_image(scene["image_prompt"], image_path, size,
+                               seed=video_seed + i, specific_object=company,
+                               allow_pexels=False)
+            image_path_2 = image_path
+            scene_data.append({
+                "image_path": image_path,
+                "image_path_2": image_path_2,
+                "video_path": None,
+                "audio_path": audio_path,
+                "words": words,
+                "duration": duration,
+                "has_punchline": scene.get("has_punchline", False),
+            })
+            continue
+
         # SCENE 1 SPECIAL HANDLING:
         # Always use a cartoon portrait, matching the illustration style of every
         # other scene -- mixing in a real photo here looked visually inconsistent
@@ -531,6 +581,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     char_speaker_path = os.path.join(tmp_dir, "char_speaker.png")
     char_listener_path = os.path.join(tmp_dir, "char_listener.png")
     try:
+        if content_format == "mapstory":
+            raise RuntimeError("mapstory: no presenter overlay")
         generate_image("cartoon illustration of a friendly presenter character pointing at a screen, full body, plain white background, no text, no logo", char_speaker_path, size, seed=video_seed + 1, allow_pexels=False)
         generate_image("cartoon illustration of a curious listener character, full body, plain white background, no text, no logo", char_listener_path, size, seed=video_seed + 2, allow_pexels=False)
         # Make white background transparent.
@@ -557,6 +609,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
     build_video(scene_data, size, final_path, tmp_dir)
     print(f"[4/4] Done. Final video: {final_path}")
+
+    # If this is a short, print the estimated duration and warn if it is over 60s.
 
     hashtags_list = script.get("hashtags", [])
     if video_type == "long":
@@ -591,12 +645,29 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     thumbnail_guard_result = None
     thumbnail_watermark_removed = False
     try:
-        from scripts.image_gen import generate_thumbnail
-        thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
-        if thumbnail_path and os.path.exists(thumbnail_path):
-            from scripts.thumbnail_guard import detect_watermark
-            thumbnail_watermark_removed = detect_watermark(thumbnail_path) is None
-        print(f"      [OK] Thumbnail generated: {thumbnail_path}")
+        if content_format == "mapstory":
+            # Map-story thumbnails are drawn from the same map, not generated:
+            # 1280x720, the highlighted country, its face and the title text.
+            from scripts.map_story import render_map_thumbnail
+            _s0 = script["scenes"][0] if script.get("scenes") else {}
+            render_map_thumbnail(
+                (1280, 720),
+                highlight=_s0.get("highlight") or company,
+                label=_s0.get("label") or company,
+                mood=_s0.get("mood", "angry"),
+                pointer_to=_s0.get("pointer_to") or "",
+                title_text=script.get("thumbnail_text") or script["title_variants"][0],
+                out_path=thumbnail_path,
+            )
+            thumbnail_watermark_removed = True
+            print(f"      [OK] Map thumbnail drawn: {thumbnail_path}")
+        else:
+            from scripts.image_gen import generate_thumbnail
+            thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
+            if thumbnail_path and os.path.exists(thumbnail_path):
+                from scripts.thumbnail_guard import detect_watermark
+                thumbnail_watermark_removed = detect_watermark(thumbnail_path) is None
+            print(f"      [OK] Thumbnail generated: {thumbnail_path}")
     except Exception as e:
         print(f"      [!] Thumbnail generation failed (non-fatal): {e}")
         thumbnail_path = None
