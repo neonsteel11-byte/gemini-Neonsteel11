@@ -39,6 +39,8 @@ def audit():
     manifest = _load(MANIFEST_PATH, [])
     weekly = _load(WEEKLY_PATH, {})
     week_long_id = weekly.get("long_video_id")
+    # Prefer the per-Short funnel target recorded by main.py (funnel_video_id),
+    # which may be a related long video, not just this week's long video.
 
     shorts = [e for e in manifest if e.get("video_type") == "short"]
     longs = [e for e in manifest if e.get("video_type") == "long"]
@@ -56,6 +58,9 @@ def audit():
             missing.append("pinned comment")
         if not e.get("end_screen_ok"):
             missing.append("end-screen card")
+        funnel_target = e.get("funnel_video_id")
+        if not funnel_target:
+            missing.append("funnel target video")
         if missing:
             problems.append(f"Short {vid} ({title}): missing {', '.join(missing)}")
 

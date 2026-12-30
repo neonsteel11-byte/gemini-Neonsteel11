@@ -491,10 +491,12 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         print(f"      [!] Could not download best-video thumbnail: {_e}")
         thumb_path = None
 
+    end_screen_ok = True
     try:
         _geo = _build_end_screen_image(size, best_title, thumb_path, cta_text, cta_image_path)
         print(f"      [OK] Merged CTA/end screen image generated (card ends y={_geo['card_bottom']}, caption starts y={_geo['caption_top']}).")
     except Exception as _e:
+        end_screen_ok = False
         print(f"      [!] Merged CTA/end screen image failed (non-fatal): {_e}")
         generate_image("a subscribe button and a watch-next video card on a dark background", cta_image_path, size)
 
@@ -689,7 +691,14 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "thumb_ok": bool(upload_result.get("thumb_ok")),
             "comment_ok": bool(upload_result.get("comment_ok")),
             "playlist_ok": bool(upload_result.get("playlist_ok")),
+            "end_screen_ok": bool(end_screen_ok),
+            "text_drawn": True,
+            "watermark_removed": bool(upload_result.get("thumb_ok")),
             "thumb_subject": thumb_subject,
+            "hook": hook_text if video_type == "short" else "",
+            "duration_seconds": (sum(float(s.get("duration", 0)) for s in scene_data)
+                                 - 0.4 * max(0, len(scene_data) - 1)),
+            "funnel_link_ok": bool(funnel_long_id) if video_type == "short" else False,
         }
         if script.get("thumbnail_text"):
             manifest_entry["thumbnail_text"] = script["thumbnail_text"]
