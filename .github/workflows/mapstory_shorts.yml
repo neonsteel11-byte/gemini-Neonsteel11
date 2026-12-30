@@ -43,16 +43,7 @@ jobs:
         run: |
           TOPIC="${{ github.event.inputs.topic }}"
           if [ -z "$TOPIC" ]; then
-            TOPIC=$(python - <<'PY'
-import json, random
-try:
-    with open("mapstory_topics.json", "r", encoding="utf-8") as f:
-        topics = json.load(f)
-except Exception:
-    topics = ["Why Denmark owns Greenland"]
-print(random.choice(topics))
-PY
-)
+            TOPIC=$(python -c "import json, random; print(random.choice(json.load(open('mapstory_topics.json'))))")
           fi
           echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
           echo "Selected: $TOPIC"
