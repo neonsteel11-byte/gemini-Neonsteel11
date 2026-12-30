@@ -5324,5 +5324,39 @@
     "thumb_subject": "Honey War",
     "thumbnail_text": "HONEY WAR",
     "funnel_video_id": "odqMGsiLfFk"
+  },
+  {
+    "video_id": "CZ4EzclTE7c",
+    "company": "Honey War",
+    "video_type": "short",
+    "uploaded_at": "2026-12-30T08:58:50.689593+00:00",
+    "title_variants": [
+      "Why Iowa and Missouri Almost Fought Over Honey in 1839",
+      "Bloodless Honey War Shows Borders Can Be Settled Peacefully",
+      "You Never Knew This War Happened: Honey War"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "flagship",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": true,
+    "thumb_subject": "Honey War",
+    "hook": "Honey War 1839: a bloodless border clash",
+    "duration_seconds": 43.32,
+    "funnel_link_ok": true,
+    "thumbnail_text": "HONEY WAR",
+    "funnel_video_id": "odqMGsiLfFk"
   }
 ]
