@@ -72,7 +72,11 @@ def _comment_text(entry):
     if entry.get("sticker"):
         return entry["sticker"]
     if entry.get("video_type") == "short":
-        return SHORT_COMMENT
+        text = SHORT_COMMENT
+        funnel = entry.get("funnel_video_id")
+        if funnel:
+            text += f"\n\nFull story: https://www.youtube.com/watch?v={funnel}"
+        return text
     return LONG_COMMENT
 
 
