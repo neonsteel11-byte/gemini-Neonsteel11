@@ -518,6 +518,31 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if est > 59.5:
             print(f"      [!] WARNING: Short is about {est:.1f}s, near or over the 60s limit")
 
+    # Two presenter characters: one shows/explains the image, one listens.
+    char_speaker_path = os.path.join(tmp_dir, "char_speaker.png")
+    char_listener_path = os.path.join(tmp_dir, "char_listener.png")
+    try:
+        generate_image("cartoon illustration of a friendly presenter character pointing at a screen, full body, plain white background, no text, no logo", char_speaker_path, size, seed=video_seed + 1, allow_pexels=False)
+        generate_image("cartoon illustration of a curious listener character, full body, plain white background, no text, no logo", char_listener_path, size, seed=video_seed + 2, allow_pexels=False)
+        # Make white background transparent.
+        from PIL import Image as _PILImage
+        for p in (char_speaker_path, char_listener_path):
+            im = _PILImage.open(p).convert("RGBA")
+            px = im.load()
+            for y in range(im.height):
+                for x in range(im.width):
+                    r, g, b, a = px[x, y]
+                    if r > 230 and g > 230 and b > 230:
+                        px[x, y] = (r, g, b, 0)
+            im.save(p)
+    except Exception as _ce:
+        print(f"      [!] Character images failed: {_ce}")
+        char_speaker_path = None
+        char_listener_path = None
+    for _sd in scene_data:
+        _sd["char_speaker_path"] = char_speaker_path
+        _sd["char_listener_path"] = char_listener_path
+
     print("[3/4] Assembling final video...")
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
     build_video(scene_data, size, final_path, tmp_dir)
