@@ -35,8 +35,9 @@ def _save_manifest(manifest):
         json.dump(manifest, f, indent=2)
 
 
-def _pick_watch_next(video_type):
-    """The end-screen card: a long story, and this week's story for a Short."""
+def _pick_watch_next(video_type, company=""):
+    """The end-screen card: a long story, and for a Short a related long video
+    (this week's story, or for an outlier topic a long video on that theme)."""
     fallback_vid = "XJSguwbH8HA"
     fallback_title = "8 Accidental Inventions You'll Never Guess"
     snapshot = {}
@@ -56,7 +57,7 @@ def _pick_watch_next(video_type):
                              entry.get("video_type"))
 
     if video_type == "short":
-        wid = weekly_story.current_long_video_id()
+        wid = weekly_story.long_video_for_short(company)
         if wid:
             title = manifest.get(wid, ("", ""))[0] or snapshot.get(wid, ("", 0))[0]
             return wid, title or fallback_title
@@ -466,7 +467,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         cta_text = _r.choice(cta_choices)
     cta_duration, cta_words = generate_voiceover(cta_text, cta_audio_path)
 
-    best_vid, best_title = _pick_watch_next(video_type)
+    best_vid, best_title = _pick_watch_next(video_type, company)
     print(f"      End-screen card: {best_vid} ({best_title[:60]!r})")
 
     thumb_path = os.path.join(tmp_dir, "cta_thumb.jpg")
@@ -586,14 +587,14 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             description += f"\n\nChapters:\n{chapters_text}"
         if hashtags:
             description += f"\n\n{hashtags}"
-        week_long_id = weekly_story.current_long_video_id() if video_type == "short" else None
-        if week_long_id:
-            description += f"\nFull story: https://www.youtube.com/watch?v={week_long_id}"
+        funnel_long_id = weekly_story.long_video_for_short(company) if video_type == "short" else None
+        if funnel_long_id:
+            description += f"\nFull story: https://www.youtube.com/watch?v={funnel_long_id}"
         if video_type == "short":
             first_comment = ("Which fact surprised you the most? Tell me below. "
                              "Full story is on the channel. Subscribe for a new story every Tuesday.")
-            if week_long_id:
-                first_comment += f"\n\nFull story: https://www.youtube.com/watch?v={week_long_id}"
+            if funnel_long_id:
+                first_comment += f"\n\nFull story: https://www.youtube.com/watch?v={funnel_long_id}"
         else:
             first_comment = ("What was your favorite part of this story? Let me know below. "
                              "If you want next week's story, subscribe.")
@@ -642,6 +643,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         }
         if script.get("thumbnail_text"):
             manifest_entry["thumbnail_text"] = script["thumbnail_text"]
+        if video_type == "short" and funnel_long_id:
+            # The long video this Short sends viewers to (weekly story, or a
+            # related long video for an outlier topic).
+            manifest_entry["funnel_video_id"] = funnel_long_id
         # Remember the ONE example a listicle Short explained, so it is not
         # picked again by a later Short.
         if script.get("subject"):
