@@ -43,12 +43,13 @@ jobs:
           caps = yt.captions().list(part="snippet", videoId=vid).execute()
           lines.append("CAPTIONS: " + json.dumps(caps.get("items", []), indent=2))
           for it in caps.get("items", []):
-              if it["snippet"].get("trackKind") == "ASR" or not it["snippet"].get("trackKind"):
+              if (it["snippet"].get("trackKind") or "").lower() == "asr":
                   try:
                       data = yt.captions().download(id=it["id"], tfmt="srt").execute()
                       with open("diagnostics/short_test_transcript.txt", "wb") as f:
                           f.write(data)
                       lines.append("Downloaded caption track " + it["id"])
+                      print("Downloaded transcript", len(data), "bytes")
                   except Exception as e:
                       lines.append(f"Caption download error: {e}")
                   break
