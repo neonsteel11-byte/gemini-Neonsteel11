@@ -119,28 +119,65 @@ def _build_end_screen_image(size, best_title, thumb_path, cta_text, out_path):
     maxw = card_w - 24
     lines = []
     cur = ""
-    for word in str(best_title or "").split():
+    for word in best_title.split():
         trial = (cur + " " + word).strip()
-        if cur and _draw.textbbox((0, 0), trial, font=card_font)[2] > maxw:
+        if cur and _draw.textlength(trial, font=card_font) > maxw:
             lines.append(cur)
             cur = word
         else:
             cur = trial
     if cur:
         lines.append(cur)
-    ty = cy + int(card_h * 0.72)
-    for ln in lines[:2]:
-        _draw.text((cx + 12, ty), ln, font=card_font, fill=(255, 255, 255))
-        ty += int(card_font.size * 1.25)
-    # Caption zone (spoken CTA) below the card
-    cap_font = _load_font(int(h * 0.028))
-    cap_y = card_bottom + int(h * 0.05)
-    _draw.text((w // 2, cap_y), "SUBSCRIBE", font=cap_font, fill=(255, 210, 77), anchor="ma")
+    yy = cy + int(card_h * 0.75)
+    for line in lines[:2]:
+        _draw.text((cx + 12, yy), line, font=card_font, fill=(232, 236, 244))
+        yy += int(card_font.size * 1.2)
+    # Spoken call-to-action caption: it sits in its own zone below the card,
+    # centered in that zone. Shrink the font if the text would not fit.
+    gap = int(h * 0.030)
+    zone_top = card_bottom + gap
+    zone_bottom = int(h * 0.92)
+    zone_h = max(1, zone_bottom - zone_top)
+    maxw = int(w * 0.86)
+    cta_size = int(h * 0.038)
+    min_size = int(h * 0.024)
+    while True:
+        cta_font = _load_font(cta_size)
+        cta_lines = []
+        cur = ""
+        for word in cta_text.split():
+            trial = (cur + " " + word).strip()
+            if cur and _draw.textlength(trial, font=cta_font) > maxw:
+                cta_lines.append(cur)
+                cur = word
+            else:
+                cur = trial
+        if cur:
+            cta_lines.append(cur)
+        line_h = int(cta_size * 1.20)
+        if line_h * len(cta_lines) <= zone_h or cta_size <= min_size:
+            break
+        cta_size -= 2
+    top = zone_top + max(0, (zone_h - line_h * len(cta_lines)) // 2)
+    y = top
+    stroke = max(3, cta_size // 11)
+    for line in cta_lines:
+        lw = _draw.textlength(line, font=cta_font)
+        _draw.text(((w - lw) // 2, y), line, font=cta_font, fill=(255, 255, 255),
+                   stroke_width=stroke, stroke_fill=(0, 0, 0))
+        y += line_h
     _img.save(out_path)
-    return {"card_bottom": card_bottom, "caption_top": cap_y}
+    return {
+        "card_bottom": card_bottom,
+        "caption_top": top - stroke,
+        "caption_bottom": y + stroke,
+        "lines": cta_lines,
+        "font_size": cta_size,
+    }
 
 
-def run(company, video_type="short", upload=False, privacy="private"):
+def run(company: str, video_type: str, upload: bool, privacy: str):
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     print(f"\n{'='*60}\n  Accidental Genius -- {video_type.upper()} production\n{'='*60}")
     safe_name = sanitize_filename(company)
     tmp_dir = os.path.join(OUTPUT_DIR, f"tmp_{safe_name}_{video_type}")
@@ -574,7 +611,6 @@ def run(company, video_type="short", upload=False, privacy="private"):
     print(f"[4/4] Done. Final video: {final_path}")
 
     # If this is a short, print the estimated duration and warn if it is over 60s.
-    # (Already calculated above; nothing to do here.)
 
     hashtags_list = script.get("hashtags", [])
     if video_type == "long":
