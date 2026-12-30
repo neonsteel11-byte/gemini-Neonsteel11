@@ -465,16 +465,18 @@ def _draw_thumbnail_text(path, text):
 
 def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False, text=None):
     subject = specific_object or title
-    prompt = f"YouTube thumbnail style, realistic detailed illustration of {subject}, prominently centered, bold dramatic lighting, high contrast, eye-catching, no text overlays"
+    prompt = (f"realistic photo of {subject}, prominently centered, bold dramatic lighting, "
+              f"high contrast, eye-catching, photo look, no text, no logos, no play buttons, "
+              f"no watermark, no UI elements")
     generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
-    _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
-    # The free image sources stamp a corner watermark even when asked not to.
-    # Strip it, and make sure the title text is actually readable.
+    # Draw the title text once. clean_thumbnail only strips the watermark and
+    # fills in text when it is missing, so the title is never stamped twice.
     try:
         from scripts.thumbnail_guard import clean_thumbnail
-        clean_thumbnail(path, text or " ".join(str(title).split()[:4]))
+        clean_thumbnail(path, text or " ".join(str(title).split()[:4]), force_text=True)
     except Exception as e:
         print(f"      [!] Thumbnail guard failed (non-fatal): {e}")
+        _draw_thumbnail_text(path, text or " ".join(str(title).split()[:4]))
 
 
 def download_real_image(url, path, size):
