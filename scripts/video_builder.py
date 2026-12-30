@@ -278,6 +278,27 @@ def build_video(scene_data, size, output_path, tmp_dir):
         clip = clip.set_position(("center", "center")).fadein(0.4).fadeout(0.4)
         # Scene transition: gentle crossfade handled at concatenate time.
         clip = clip.crossfadein(0.4).crossfadeout(0.4)
+
+        # Two presenter characters: one shows/explains, one listens.
+        char_overlays = []
+        char_h = int(size[1] * 0.26)
+        for path, x_frac in ((scene.get("char_speaker_path"), 0.02),
+                            (scene.get("char_listener_path"), 0.72)):
+            if path and os.path.exists(path):
+                try:
+                    ci = (ImageClip(path, transparent=True)
+                          .resize(height=char_h)
+                          .set_duration(dur))
+                    def _pos(t, xf=x_frac, ci=ci):
+                        import math
+                        bob = int(5 * math.sin(2 * math.pi * t * 0.9))
+                        return (int(size[0] * xf), int(size[1] * 0.74) + bob)
+                    ci = ci.set_position(_pos)
+                    char_overlays.append(ci)
+                except Exception as _ce:
+                    print(f"      [!] Character overlay failed: {_ce}", file=sys.stderr)
+        if char_overlays:
+            clip = CompositeVideoClip([clip] + char_overlays, size=size).set_duration(clip.duration)
         words = scene.get("words", [])
         hide = bool(scene.get("hide_captions"))
         if hide:
