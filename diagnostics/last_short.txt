@@ -3,15 +3,15 @@
       [DEBUG] Groq HTTP status: 200
       [DEBUG] Groq HTTP status: 200
       [OK] Story script generated: 5 scenes
-      Title: Why a honey tax sparked a war in 1839
-      Visual seed: 304626
+      Title: How a Honey Tax Sparked a War Without Shots in 1839
+      Visual seed: 123578
       Scenes: 5
       Generating opening hook voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 7 word timings captured
-      hook audio duration: 4.18s: Honey War: 1839 border clash over honey
+      Voice: Edge TTS, 8 word timings captured
+      hook audio duration: 4.58s: Honey War 1839: border clash over honey tax
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
@@ -20,117 +20,63 @@
       Voice: Edge TTS, 17 word timings captured
       scene 1 audio duration: 8.26s
       scene 1: generating images...
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c8f7-5bae1e4b60aee5944fb23127;0f5
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c8f7-4f202da72ae4c783293111b9;d76
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_0.png
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c8fc-375cd5c973e661f80b546a20;12e
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c8fc-68aee7fe31d6b8c61a385e3b;863
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/hook_image.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/hook_image.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 2 audio duration: 9.14s
+      Voice: Edge TTS, 19 word timings captured
+      scene 2 audio duration: 11.33s
       scene 2: generating images...
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c960-2171e1b70c1486104b3432b3;e70
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c960-6623ee841f8775c20ea6c4b6;2fd
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 3 audio duration: 8.47s
+      Voice: Edge TTS, 21 word timings captured
+      scene 3 audio duration: 7.20s
       scene 3: generating images...
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c9c3-35940c1540a7f63b2a41b2a7;c74
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c9c3-683017f5374e4c1a5d021109;aed
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 4 audio duration: 8.21s
+      Voice: Edge TTS, 19 word timings captured
+      scene 4 audio duration: 7.54s
       scene 4: generating images...
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c9f5-01e3c8ae1bb7efbe0312d589;672
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34c9f6-413ab60f533b19925e92287b;61f
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 5 audio duration: 7.90s
+      Voice: Edge TTS, 21 word timings captured
+      scene 5 audio duration: 8.06s
       scene 5: generating images...
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34ca56-36ac551b52b281ed68b0462d;565
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34ca56-03d6e5ef6c074aa66556d5a9;c32
-      Pollinations attempt 1/3...
-      [!] Pollinations HTTP 503, 338 bytes: '{"status":503,"success":false,"error":{"code":"SERVICE_UNAVAILABLE","message":"The Classic API is at its limit right now'
-      Pollinations attempt 2/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 14 word timings captured
+      Voice: Edge TTS, 12 word timings captured
       End-screen card: odqMGsiLfFk ('7 Real Wars That Started Over Almost Nothing')
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1361).
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cab8-20eed8d55d419a482821dfef;1be
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cab8-1e60050b660101ea2ae83f69;ab5
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/char_speaker.png
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cae7-354909902380894b3316f8ba;f44
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cae7-34ae56cd06424a5120edacea;5fd
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/char_listener.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/char_speaker.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/char_listener.png
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 48.56s, 5.54s long)
+      [OK] Scene 7: captions hidden (starts at 49.37s, 4.12s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 51.30s
-      [CHECK] Actual rendered file duration (ffprobe): 51.333333s
+      Expected final duration before render: 50.69s
+      [CHECK] Actual rendered file duration (ffprobe): 50.708333s
 [4/4] Done. Final video: output/FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short.mp4
       Platform-specific captions saved: output/FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short_captions.txt
-      [!] Cloudflare HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-      [!] Replicate HTTP 402: {"status":402,"detail":"Your account requires credit to run predictions.","title":"Insufficient credit"}
-      [!] Hugging Face (auto) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cce0-6b7ffabe61f9d958463c7a70;744
-      [!] Hugging Face (fal-ai) failed: Client error '402 Payment Required' for url 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell' (Request ID: Root=1-6b34cce0-4caddb417c72708023ca8edd;568
-      Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/thumbnail.png
-      [OK] Removed bottom-right watermark: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/thumbnail.png
+      [OK] Cloudflare FLUX image saved: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/thumbnail.png
       [OK] Title text drawn: HONEY WAR
       [OK] Thumbnail generated: output/tmp_FLAGSHIP_History_s_Dumbest_Wars_War_of_the_Oranges_Pig_War__1859__Honey_War_War_of_the_Bucket_Pastry_War_Emu_War_Cod_Wars_short/thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=KeU0P8TFajM
-      [OK] Thumbnail set for KeU0P8TFajM
+Uploaded successfully: https://youtube.com/watch?v=7yz9nHD27MI
+      [OK] Thumbnail set for 7yz9nHD27MI
       [OK] Thumbnail check: live thumbnail matches ours (diff 0.1)
-      [OK] Published KeU0P8TFajM as public after the thumbnail check.
-      [!] First comment failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
-      [OK] Added KeU0P8TFajM to playlist 'Silly Wars'
+      [OK] Published 7yz9nHD27MI as public after the thumbnail check.
+      [OK] First comment posted for 7yz9nHD27MI
+      [OK] Added 7yz9nHD27MI to playlist 'Silly Wars'
       Logged to video_manifest.json for performance tracking.
