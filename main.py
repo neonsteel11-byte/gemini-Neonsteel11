@@ -532,7 +532,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             for y in range(im.height):
                 for x in range(im.width):
                     r, g, b, a = px[x, y]
-                    if r > 230 and g > 230 and b > 230:
+                    # Remove near-white (and light gray) backgrounds.
+                    if r > 180 and g > 180 and b > 180 and (max(r, g, b) - min(r, g, b)) < 40:
                         px[x, y] = (r, g, b, 0)
             im.save(p)
     except Exception as _ce:
