@@ -117,21 +117,31 @@ except Exception:
     pass
 
 
-_STOP_SUBJECT_WORDS = {"the", "and", "of", "for", "with", "that", "this", "from", "into"}
+_FILLER_WORDS = set("""
+a an the and or but of in on at to for with from by as is are was were be been
+it its this that these those you your we our i my me he she his her they them
+their who which what when where why how do does did can could will would should
+must just now then also very so if not no all any some more most only own same
+than too out up into over under after before about around through during
+without while once here there every everyday each day daily use used using get
+got make made making mistake mistakes accident accidents accidentally origin
+origins history secret secrets story stories true real wild strange surprising
+shocking insane crazy untold hidden behind one two three four five thing things
+started start became become change changed never knew know new invent invented
+invention inventions create created creating people someone something anyone
+everything nothing give gives gave take takes took look looks want wants need
+needs ever still even back found find way ways almost failed
+""".split())
 
 
-def mentions_subject(title, subject):
-    """True when the title names the story subject (at least one real word of
-    it). A title like 'You Use This Every Day and Never Knew This' names
-    nothing, so viewers and search cannot tell one video from another."""
-    if not subject:
+def is_specific_title(title):
+    """False for an empty title that names nothing: 'You Use This Every Day
+    and Never Knew This' fits every video and tells the viewer nothing. A
+    number or any real word outside the filler list makes a title specific."""
+    t = str(title or "")
+    if re.search(r"\d", t):
         return True
-    words = [w for w in re.findall(r"[a-z0-9]+", str(subject).lower())
-             if len(w) >= 3 and w not in _STOP_SUBJECT_WORDS]
+    words = re.findall(r"[a-z0-9']+", t.lower())
     if not words:
-        return True
-    t = str(title or "").lower()
-    for w in words:
-        if w in t or (w + "s") in t or (w + "es") in t:
-            return True
-    return False
+        return False
+    return any(w not in _FILLER_WORDS for w in words)

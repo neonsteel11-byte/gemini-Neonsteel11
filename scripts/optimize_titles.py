@@ -14,7 +14,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
-from scripts.title_rules import mentions_subject, norm_title
+from scripts.title_rules import is_specific_title, norm_title
 
 MANIFEST_PATH = "video_manifest.json"
 MIN_AGE_HOURS = int(os.getenv("OPTIMIZE_AFTER_HOURS", "24"))
@@ -102,12 +102,11 @@ def main():
             continue
 
         new_title = variants[next_index]
-        subject = entry.get("subject") or entry.get("company") or ""
         current_norm = norm_title(variants[entry["variant_index"]])
-        if not mentions_subject(new_title, subject):
+        if not is_specific_title(new_title):
             entry["optimized"] = True
             changed = True
-            print(f"      {video_id}: next title does not name the subject, kept current title.")
+            print(f"      {video_id}: next title names nothing specific, kept current title.")
             continue
         if norm_title(new_title) in used_titles and norm_title(new_title) != current_norm:
             entry["optimized"] = True
