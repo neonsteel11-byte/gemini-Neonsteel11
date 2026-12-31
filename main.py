@@ -658,7 +658,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             ms_thumb = render_myth_thumbnail(
                 size=(1280, 720),
                 title=script.get("thumbnail_text") or script["title_variants"][0],
-                subtitle="What the original text says",
+                topic=company,
             )
             ms_thumb.save(thumbnail_path)
             thumbnail_guard_result = {"ok": True}
