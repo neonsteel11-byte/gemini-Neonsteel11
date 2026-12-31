@@ -1,6 +1,6 @@
 import json, os, re, sys, time, requests
 from config import GROQ_API_KEY, GROQ_MODEL
-from scripts.title_rules import MAX_TITLE_LEN, has_spelled_number, norm_title
+from scripts.title_rules import MAX_TITLE_LEN, has_spelled_number, mentions_subject, norm_title
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MANIFEST_PATH = "video_manifest.json"
@@ -53,7 +53,8 @@ def _clean_title_variants(data, fallbacks):
         t = re.sub(r"\s+", " ", str(t or "")).strip().strip('"').strip("'")
         if t:
             candidates.append(t)
-    chosen, seen = [], set()
+    subject = str(data.get("subject") or data.get("company") or "").strip()
+    clean, seen = [], set()
     for t in candidates:
         n = _norm_title(t)
         if not n or n in seen or n in existing:
@@ -61,10 +62,13 @@ def _clean_title_variants(data, fallbacks):
         if has_spelled_number(t) or len(t) > MAX_TITLE_LEN:
             continue
         seen.add(n)
-        chosen.append(t)
-        if len(chosen) == 3:
-            break
-    data["title_variants"] = chosen or [fallbacks[0]]
+        clean.append(t)
+    # A title must name the subject when any candidate does. Generic titles
+    # like 'You Use This Every Day and Never Knew This' fit every video and
+    # tell the viewer nothing.
+    named = [t for t in clean if mentions_subject(t, subject)]
+    pool = named if named else clean
+    data["title_variants"] = pool[:3] or [fallbacks[0]]
     return data
 
 

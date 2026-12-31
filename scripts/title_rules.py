@@ -115,3 +115,23 @@ try:
     _install_prompt_hook()
 except Exception:
     pass
+
+
+_STOP_SUBJECT_WORDS = {"the", "and", "of", "for", "with", "that", "this", "from", "into"}
+
+
+def mentions_subject(title, subject):
+    """True when the title names the story subject (at least one real word of
+    it). A title like 'You Use This Every Day and Never Knew This' names
+    nothing, so viewers and search cannot tell one video from another."""
+    if not subject:
+        return True
+    words = [w for w in re.findall(r"[a-z0-9]+", str(subject).lower())
+             if len(w) >= 3 and w not in _STOP_SUBJECT_WORDS]
+    if not words:
+        return True
+    t = str(title or "").lower()
+    for w in words:
+        if w in t or (w + "s") in t or (w + "es") in t:
+            return True
+    return False

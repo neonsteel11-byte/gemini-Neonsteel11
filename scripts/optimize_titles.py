@@ -14,6 +14,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+from scripts.title_rules import mentions_subject, norm_title
 
 MANIFEST_PATH = "video_manifest.json"
 MIN_AGE_HOURS = int(os.getenv("OPTIMIZE_AFTER_HOURS", "24"))
@@ -50,6 +51,15 @@ def main():
     youtube = build("youtube", "v3", credentials=_get_credentials())
     now = datetime.now(timezone.utc)
     changed = False
+
+    # Current live title of every video, so a new title never copies another
+    # video on the channel.
+    used_titles = set()
+    for e in manifest:
+        tv = e.get("title_variants") or []
+        idx = int(e.get("variant_index") or 0)
+        if idx < len(tv):
+            used_titles.add(norm_title(tv[idx]))
 
     quota_hit = False
     for entry in manifest:
@@ -92,16 +102,31 @@ def main():
             continue
 
         new_title = variants[next_index]
-        hashtags = " ".join(entry.get("hashtags", []))
-        new_description = (
-            f"{new_title}\n\nThe true story of {entry['company']}.\n"
-            f"Accidental Genius -- the wild stories behind history's most brilliant mistakes.\n\n"
-            f"{hashtags} #AccidentalGenius"
-        )
+        subject = entry.get("subject") or entry.get("company") or ""
+        current_norm = norm_title(variants[entry["variant_index"]])
+        if not mentions_subject(new_title, subject):
+            entry["optimized"] = True
+            changed = True
+            print(f"      {video_id}: next title does not name the subject, kept current title.")
+            continue
+        if norm_title(new_title) in used_titles and norm_title(new_title) != current_norm:
+            entry["optimized"] = True
+            changed = True
+            print(f"      {video_id}: next title is used by another video, kept current title.")
+            continue
+
+        # Keep the current description; only its first line is the title.
+        old_desc = items[0]["snippet"].get("description", "")
+        old_lines = old_desc.split("\n", 1)
+        rest = old_lines[1] if len(old_lines) > 1 else ""
+        new_description = new_title + ("\n" + rest if rest else "")
 
         snippet = items[0]["snippet"]
         snippet["title"] = new_title[:100]
         snippet["description"] = new_description[:5000]
+        if current_norm:
+            used_titles.discard(current_norm)
+        used_titles.add(norm_title(new_title))
 
         try:
             youtube.videos().update(part="snippet", body={"id": video_id, "snippet": snippet}).execute()
