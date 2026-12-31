@@ -560,32 +560,10 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if est > 59.5:
             print(f"      [!] WARNING: Short is about {est:.1f}s, near or over the 60s limit")
 
-    # Separate talking character overlay (GeoGlobeTales-style presenter) for Shorts.
+    # No presenter overlay: the mascot character image looked wrong (it often
+    # drew two characters, one listening and one speaking) and did not help
+    # views, so Shorts use only the scene images and captions.
     character_path = None
-    if video_type == "short" and content_format != "mapstory":
-        try:
-            char_raw = os.path.join(tmp_dir, "character_raw.png")
-            char_path = os.path.join(tmp_dir, "character.png")
-            from scripts.image_gen import generate_narrator
-            generate_narrator(char_raw, size=(500, 800))
-            # Chroma-key the green background to transparent.
-            from PIL import Image as _I
-            _img = _I.open(char_raw).convert("RGBA")
-            _data = _img.getdata()
-            _new = []
-            for _item in _data:
-                _r, _g, _b, _a = _item
-                if _g > 140 and _r < 110 and _b < 110:
-                    _new.append((0, 0, 0, 0))
-                else:
-                    _new.append(_item)
-            _img.putdata(_new)
-            _img.save(char_path, "PNG")
-            character_path = char_path
-            print("      [OK] Talking character overlay prepared")
-        except Exception as _e:
-            print(f"      [!] Character overlay failed (non-fatal): {_e}")
-            character_path = None
 
     print("[3/4] Assembling final video...")
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
