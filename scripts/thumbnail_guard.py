@@ -61,30 +61,50 @@ def _corner_box(size, corner):
     return (0, h - bh, bw, h)
 
 
-def _region_is_mark(img, box):
-    """Heuristic: a watermark is a small cluster of near-white pixels sitting
-    on a locally darker background, with sharp edges. Returns True when the
-    corner looks like a stamped logo rather than part of the picture."""
+def _find_mark_box(img, corner):
+    """Return the (left, top, right, bottom) box of a corner watermark, or None.
+
+    The Pollinations mark is small white lettering ("pollinations.ai") with a
+    dark outline, semi-transparent, on the picture. We look for light pixels
+    that sit next to dark outline pixels, form a wide horizontal cluster, and
+    are only a minority of the corner."""
+    box = _corner_box(img.size, corner)
     region = img.crop(box).convert("L")
+    rw, rh = region.size
+    n = rw * rh
+    if not n:
+        return None
     px = list(region.getdata())
-    if not px:
-        return False
-    n = len(px)
-    bright = sum(1 for p in px if p > 200)
-    dark = sum(1 for p in px if p < 90)
-    # A logo is a minority of bright pixels on a darker field.
+    bright = sum(1 for p in px if p > 185)
+    dark = sum(1 for p in px if p < 100)
     bright_frac = bright / n
     dark_frac = dark / n
-    if not (0.01 < bright_frac < 0.35):
-        return False
-    if dark_frac < 0.25:
-        return False
-    # Sharp edges: the region should have high local contrast (text/logo),
-    # not a smooth gradient (sky, wall).
+    if not (0.004 < bright_frac < 0.35):
+        return None
+    if dark_frac < 0.05:
+        return None
     edges = region.filter(ImageFilter.FIND_EDGES)
     epx = list(edges.getdata())
     strong = sum(1 for p in epx if p > 60)
-    return (strong / n) > 0.02
+    if (strong / n) <= 0.02:
+        return None
+    mask = region.point(lambda p: 255 if p > 185 else 0)
+    bbox = mask.getbbox()
+    if not bbox:
+        return None
+    x0, y0, x1, y1 = bbox
+    bw, bh = x1 - x0, y1 - y0
+    # A text logo is a wide, short line, not a tall object.
+    if bw < rw * 0.15 or bh > rh * 0.9 or bw < bh * 0.8:
+        return None
+    w, h = img.size
+    pad_x = max(4, int(w * 0.008))
+    pad_y = max(4, int(h * 0.012))
+    left = max(0, box[0] + x0 - pad_x)
+    top = max(0, box[1] + y0 - pad_y)
+    right = min(w, box[0] + x1 + pad_x)
+    bottom = min(h, box[1] + y1 + pad_y)
+    return (left, top, right, bottom)
 
 
 def detect_watermark(path):
@@ -94,13 +114,66 @@ def detect_watermark(path):
     except Exception:
         return None
     for corner in _CORNERS:
-        if _region_is_mark(img, _corner_box(img.size, corner)):
+        if _find_mark_box(img, corner):
             return corner
     return None
 
 
+def _fill_patch(img, box):
+    """Build a background patch for the mark that blends smoothly into the
+    pixels around the box (a soft gradient fill), so no logo is copied and no
+    hard rectangle shows. Falls back to a blurred blend if numpy is missing."""
+    left, top, right, bottom = box
+    w, h = img.size
+    bw = right - left
+    bh = bottom - top
+    if bw <= 0 or bh <= 0:
+        return img.crop(box)
+    try:
+        import numpy as np
+        x0, y0 = max(0, left - 1), max(0, top - 1)
+        x1, y1 = min(w, right + 1), min(h, bottom + 1)
+        arr = np.asarray(img.crop((x0, y0, x1, y1))).astype(np.float32)
+        ax0, ay0 = left - x0, top - y0
+        # Give the box a boundary on every side, even at the image edge.
+        if top == 0:
+            arr = np.pad(arr, ((1, 0), (0, 0), (0, 0)), mode="edge")
+            ay0 += 1
+        if bottom == h:
+            arr = np.pad(arr, ((0, 1), (0, 0), (0, 0)), mode="edge")
+        if left == 0:
+            arr = np.pad(arr, ((0, 0), (1, 0), (0, 0)), mode="edge")
+            ax0 += 1
+        if right == w:
+            arr = np.pad(arr, ((0, 0), (0, 1), (0, 0)), mode="edge")
+        ys, xs = slice(ay0, ay0 + bh), slice(ax0, ax0 + bw)
+        for _ in range(400):
+            arr[ys, xs] = 0.25 * (arr[ay0 - 1:ay0 + bh - 1, xs] +
+                                  arr[ay0 + 1:ay0 + bh + 1, xs] +
+                                  arr[ys, ax0 - 1:ax0 + bw - 1] +
+                                  arr[ys, ax0 + 1:ax0 + bw + 1])
+        patch = Image.fromarray(np.clip(arr[ys, xs], 0, 255).astype(np.uint8))
+        return patch.filter(ImageFilter.GaussianBlur(1))
+    except Exception:
+        pass
+    above = below = None
+    if top >= 3:
+        above = img.crop((left, top - 3, right, top)).resize((bw, bh))
+    if h - bottom >= 3:
+        below = img.crop((left, bottom, right, bottom + 3)).resize((bw, bh))
+    if above is not None and below is not None:
+        patch = Image.blend(above, below, 0.5)
+    elif above is not None:
+        patch = above
+    elif below is not None:
+        patch = below
+    else:
+        patch = img.crop(box).filter(ImageFilter.GaussianBlur(12))
+    return patch.filter(ImageFilter.GaussianBlur(2))
+
+
 def strip_watermark(path, corner=None):
-    """Paint out the corner watermark by mirroring the band just above it.
+    """Paint out the corner watermark with the background around it.
 
     Returns True when something was removed. Non-fatal: on any error the
     original file is left untouched.
@@ -109,20 +182,17 @@ def strip_watermark(path, corner=None):
         img = Image.open(path).convert("RGB")
     except Exception:
         return False
-    corner = corner or detect_watermark(path)
-    if not corner:
+    corners = (corner,) if corner else _CORNERS
+    box = None
+    for c in corners:
+        box = _find_mark_box(img, c)
+        if box:
+            corner = c
+            break
+    if not box:
         return False
-    w, h = img.size
-    left, top, right, bottom = _corner_box(img.size, corner)
-    band_h = bottom - top
-    # Source band: the strip of the same height directly above the mark.
-    src_top = max(0, top - band_h)
-    src = img.crop((left, src_top, right, top))
-    if src.size[1] != band_h:
-        # Not enough room above (mark touches the top): fall back to a blur.
-        patch = img.crop((left, top, right, bottom)).filter(ImageFilter.GaussianBlur(12))
-    else:
-        patch = src
+    left, top, right, bottom = box
+    patch = _fill_patch(img, box)
     img.paste(patch, (left, top))
     try:
         img.save(path, "PNG")

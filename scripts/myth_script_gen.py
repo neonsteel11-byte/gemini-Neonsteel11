@@ -19,6 +19,69 @@ def _existing_titles():
     return seen
 
 
+_QUESTION_STARTS = {"what", "why", "how", "who", "whom", "whose", "when", "where",
+                    "which", "do", "does", "did", "is", "are", "was", "were",
+                    "can", "could", "will", "would", "should", "has", "have", "had"}
+
+
+def _clean_topic(topic):
+    t = re.sub(r"\s+", " ", str(topic or "")).strip().strip('"').strip()
+    return t or "this myth"
+
+
+def _is_question(topic):
+    words = re.sub(r"[^a-z ]", "", _clean_topic(topic).lower()).split()
+    return bool(words) and words[0] in _QUESTION_STARTS
+
+
+def _trim_title(title, limit=60):
+    title = re.sub(r"\s+", " ", str(title)).strip()
+    toks = title.split(" ")
+    # Drop trailing emoji tokens first when the title is too long.
+    while len(" ".join(toks)) > limit and toks and not toks[-1].isascii():
+        toks.pop()
+    title = " ".join(toks).strip()
+    if len(title) > limit:
+        was_question = title.endswith("?")
+        title = title[:limit - 1].rstrip(" ,:-?")
+        if " " in title:
+            title = title.rsplit(" ", 1)[0]
+        title = title + ("?" if was_question else "…")
+    return title
+
+
+def _fallback_titles(topic):
+    t = _clean_topic(topic)
+    base = t.rstrip("?.! ").strip() or "this myth"
+    if _is_question(t):
+        q = f"{base}?"
+        variants = [f"{q} 👑🤯", f"{q} 🤯", q]
+    else:
+        variants = [f"{base}: What It Really Means 👑🤯",
+                    f"What Does {base} Really Mean? 👑🤯",
+                    f"{base} 👑🤯 The Real Meaning"]
+    out = []
+    for v in variants:
+        v = _trim_title(v)
+        if v and v not in out:
+            out.append(v)
+    return out
+
+
+def _fallback_hook(topic):
+    t = _clean_topic(topic)
+    if _is_question(t):
+        return "The old texts tell a different story."
+    return f"{t} hides a deeper meaning."
+
+
+def _fallback_description(topic):
+    t = _clean_topic(topic)
+    if _is_question(t):
+        return f"{t} The answer from the original texts and later readings."
+    return f"What {t} really means, from the original texts to later readings."
+
+
 def _extract_json(text):
     if not text:
         return None
@@ -134,10 +197,10 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
                                       "image_prompt": f"parchment scroll illustration about {topic}",
                                       "on_screen_text": "The lesson"})
             data["scenes"] = data["scenes"][:5]
-            data.setdefault("title_variants", [f"What Do {topic}'s 10 Heads Really Mean? 👑🤯"])
-            data.setdefault("description", f"What {topic}'s story really means.")
+            data.setdefault("title_variants", _fallback_titles(topic))
+            data.setdefault("description", _fallback_description(topic))
             data.setdefault("thumbnail_text", "WHAT DOES IT MEAN?")
-            data.setdefault("hook", f"{topic} has a hidden meaning.")
+            data.setdefault("hook", _fallback_hook(topic))
             data.setdefault("company", topic)
             data.setdefault("hashtags", ["#shorts", "#mythology", "#facts", "#history", "#accidentalgenius"])
             data.setdefault("seo_tags", [topic, "mythology", "facts"])
@@ -147,7 +210,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
         print(f"      [!] Myth API Error: {e}")
 
     print("      [!] Using fallback myth story...")
-    safe_topic = str(topic or "").strip() or "this myth"
+    safe_topic = _clean_topic(topic)
     fallback_scenes = [
         {"narration": f"{safe_topic} is famous, but what do its stories actually mean?",
          "image_prompt": f"ancient parchment scroll, torn paper borders, illustration about {safe_topic}, red question mark, beige cream background, hand-drawn ink style",
@@ -166,12 +229,10 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
          "on_screen_text": "The lesson"},
     ]
     return {
-        "title_variants": [f"What Does {safe_topic} Really Mean? 👑🤯",
-                           f"{safe_topic} 👑🤯 What It Really Means",
-                           f"What Does {safe_topic} Mean? 👑🤯"],
-        "description": f"What {safe_topic} really means, from the original texts to later readings.",
+        "title_variants": _fallback_titles(safe_topic),
+        "description": _fallback_description(safe_topic),
         "thumbnail_text": "WHAT DOES IT MEAN?",
-        "hook": f"{safe_topic} hides a deeper meaning.",
+        "hook": _fallback_hook(safe_topic),
         "company": safe_topic,
         "hashtags": ["#shorts", "#mythology", "#facts", "#history", "#accidentalgenius"],
         "seo_tags": [safe_topic, "mythology", "facts"],
