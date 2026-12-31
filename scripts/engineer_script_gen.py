@@ -74,20 +74,76 @@ def _post_with_retry(url, **kwargs):
     raise RuntimeError("Groq request failed after 3 attempts")
 
 
+def _long_fallback_scenes(safe_topic):
+    """Topic-aware fallback for the long format: 15 scenes, 3D render prompts."""
+    def scene(narration, subject, caption):
+        return {
+            "narration": narration,
+            "image_prompt": f"3D render of {subject}, Blender style, isometric view, smooth plastic and metal surfaces, soft studio lighting, bright colors, clean background, no text",
+            "on_screen_text": caption,
+        }
+
+    return [
+        scene(f"{safe_topic}: this is a common question, and the answer comes down to how the parts share the load. Once you see the forces at work, the design looks obvious.",
+              f"{safe_topic}, overview view", "The Question"),
+        scene("First, look at the force. Weight pushes down on the structure every second of the day. Gravity does not pause, so every part must carry its share without bending too far.",
+              "a heavy block pressing down on a beam with arrows", "The Force"),
+        scene("Every load must travel through the parts to the ground. Engineers call this path a load path. If you can trace the load path, you can see why each part exists.",
+              "colored arrows showing a load path through a frame", "Load Path"),
+        scene("If one part carries too much, it bends. If it bends too far, it cracks and fails. Designers look for the weakest point first, because that is where a failure starts.",
+              "a beam bending under weight, stress colors", "Too Much Load"),
+        scene("So designers spread the force across many parts. Each part then carries a smaller share. More parts can mean a lighter structure, as long as each one does real work.",
+              "several small supports sharing a load on a beam", "Sharing The Load"),
+        scene("The shape matters too. A curve, a triangle or an arch turns a bending force into squeezing force. That is why so many bridges and roofs use triangles and arches.",
+              "a triangle truss and an arch carrying weight", "The Shape"),
+        scene("Materials are chosen for the job. Concrete is strong in compression. Steel is strong in tension. Together they cover forces that neither one handles well alone.",
+              "concrete and steel blocks side by side", "The Material"),
+        scene("Next, think about movement. Heat makes materials expand. Cold makes them shrink. A structure that cannot move will fight itself and build up stress.",
+              "a metal bar expanding with heat arrows", "Heat And Cold"),
+        scene("Large structures move more than you expect. A long bridge can change length by many centimeters between winter and summer. Engineers plan for that change from the start.",
+              "a bridge with a gap joint and measurement arrows", "It Moves"),
+        scene("Joints and gaps allow this movement, so the structure does not build up stress and crack. A gap that looks like a mistake is often a careful design choice.",
+              "a close view of an expansion joint in a bridge deck", "Room To Move"),
+        scene("Water, wind and traffic add more forces. Engineers test the design against each one. Wind can push a tall tower sideways, and water can push hard against a dam.",
+              "wind arrows hitting a tall tower, water against a dam", "Wind And Water"),
+        scene("Real projects use scale models and computer tests to check the design before it is built. If a model fails in the lab, the design is fixed on the screen, not on site.",
+              "a small test model of a bridge in a lab", "Testing"),
+        scene("After it opens, regular checks look for cracks, rust and movement. Small fixes prevent big failures. Maintenance is part of the design, not an afterthought.",
+              "an inspector looking at a bridge support", "Checking"),
+        scene("So the design is not random. Each part, gap and shape has a clear job to do. When you see a structure, try to trace where the load goes.",
+              "a full clean model of the finished structure", "Every Part Has A Job"),
+        scene(f"That is how {safe_topic} really works. The clever part is simple: share the load, allow movement, and check often. Which part surprised you the most?",
+              "a bright finished structure at sunset", "The Lesson"),
+    ]
+
+
 def generate_engineer_script(topic, video_type="short"):
+    long_mode = video_type == "long"
     avoid = "; ".join(_existing_titles()[:20]) or "none yet"
-    prompt = f"""Write a 3D-animation style engineering explainer Short about: {topic}.
-This Short answers one engineering question in plain words, like a 3D animation that
-shows how a machine or structure really works. It is factual and all-ages.
-
-Length: 90-110 words, 5 scenes (about 40-50 seconds spoken: 5 scenes of 18-22 words each).
-
-Structure:
-1) Hook: name the subject and the question in the first sentence.
+    if long_mode:
+        length = "15-18 scenes, EACH scene must have 70-100 words of narration (strict per-scene minimum)"
+        structure = """1) Intro: name the subject and the question, then say plainly what the answer is about.
+2) The simple answer: the core reason in two or three scenes.
+3) How it works: show the mechanism or parts step by step, one idea per scene.
+4) Numbers and examples: real bridges, buildings or machines, with real numbers where they are known.
+5) Movement, weather and wear: what the structure must survive over time.
+6) Closing lesson plus a question to the viewer."""
+    else:
+        length = "90-110 words, 5 scenes (about 40-50 seconds spoken: 5 scenes of 18-22 words each)"
+        structure = """1) Hook: name the subject and the question in the first sentence.
 2) The simple answer: the core reason in one or two sentences.
 3) How it works: show the mechanism or parts step by step.
 4) A real-world example: one bridge, building or machine.
-5) Closing lesson plus a question to the viewer.
+5) Closing lesson plus a question to the viewer."""
+
+    prompt = f"""Write a 3D-animation style engineering explainer video script about: {topic}.
+This video answers one engineering question in plain words, like a 3D animation that
+shows how a machine or structure really works. It is factual and all-ages.
+
+Length: {length}.
+
+Structure:
+{structure}
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
@@ -98,14 +154,16 @@ Return ONLY valid JSON in EXACTLY this structure:
   "hashtags": ["#shorts", "#engineering", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
-    {{"narration": "one or two sentences", "image_prompt": "3D render illustration description", "on_screen_text": "short caption 2-5 words"}}
+    {{"narration": "two or three sentences of spoken narration, no scene numbers", "image_prompt": "3D render illustration description", "on_screen_text": "short caption 2-5 words"}}
   ]
 }}
 
 Rules:
-- Every sentence must contain a concrete fact (name, number, part).
+- Every scene MUST include narration, image_prompt, and on_screen_text.
+- Every sentence must contain a concrete fact (name, number, part). If you are not sure of a number, describe the part instead and do not invent a number.
 - Write like a warm human: contractions, light tone, occasional 'haha'/'heh'.
 - All ages. No kid signals.
+- Do not use the words "scene 1" or scene numbers in the narration.
 - Image prompts must describe a clean 3D render look: Blender-style 3D illustration,
   isometric view, smooth plastic and metal surfaces, soft studio lighting, bright colors,
   simple background, no text, no logos. Show the real parts named in the narration.
@@ -114,6 +172,9 @@ Rules:
 Title rules: write all numbers as digits. Keep each title at 60 chars or less. Add 2-4 emojis.
 Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
 
+    min_scenes = 15 if long_mode else 5
+    max_scenes = 18 if long_mode else 5
+    default_prompt = (f"3D render of {topic}, Blender style, isometric view, soft studio lighting")
     try:
         print("      Calling Groq API for engineer story...")
         resp = _post_with_retry(GROQ_URL,
@@ -127,13 +188,13 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
             data.setdefault("scenes", [])
             for idx, sc in enumerate(data["scenes"]):
                 sc.setdefault("narration", f"Here is a fact about {topic}.")
-                sc.setdefault("image_prompt", f"3D render of {topic}, Blender style, isometric view, soft studio lighting")
+                sc.setdefault("image_prompt", default_prompt)
                 sc.setdefault("on_screen_text", "")
-            while len(data["scenes"]) < 5:
+            while len(data["scenes"]) < min_scenes:
                 data["scenes"].append({"narration": f"The story of {topic} keeps teaching us today.",
-                                      "image_prompt": f"3D render of {topic}, Blender style, isometric view, soft studio lighting",
+                                      "image_prompt": default_prompt,
                                       "on_screen_text": "The lesson"})
-            data["scenes"] = data["scenes"][:5]
+            data["scenes"] = data["scenes"][:max_scenes]
             data.setdefault("title_variants", [f"Why {topic}? 🌉🤯 The 3D Answer"])
             data.setdefault("description", f"How {topic} really works, in 3D.")
             data.setdefault("thumbnail_text", "HOW IT WORKS")
@@ -148,23 +209,29 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
 
     print("      [!] Using fallback engineer story...")
     safe_topic = str(topic or "").strip() or "this idea"
-    fallback_scenes = [
-        {"narration": f"{safe_topic}: why is it built this way?",
-         "image_prompt": f"3D render of {safe_topic}, Blender style, isometric view, clean studio lighting, bright colors",
-         "on_screen_text": "Why this way?"},
-        {"narration": f"The simple answer is about strength, safety and cost.",
-         "image_prompt": f"3D render of a bridge support, Blender style, isometric view, metal and concrete, soft lighting",
-         "on_screen_text": "The simple answer"},
-        {"narration": f"Each part carries the load to the ground, so nothing bends or breaks.",
-         "image_prompt": f"3D render of bridge load paths, arrows showing force, Blender style, isometric view, bright colors",
-         "on_screen_text": "Load paths"},
-        {"narration": f"Real bridges use pillars set apart, so the deck can move and expand.",
-         "image_prompt": f"3D render of a real bridge with expansion joints, Blender style, isometric view, soft studio lighting",
-         "on_screen_text": "Real example"},
-        {"narration": f"So the gap is not a mistake. It keeps the bridge safe for years. Which part surprised you?",
-         "image_prompt": f"3D render of a finished bridge, Blender style, isometric view, bright colors, clean background",
-         "on_screen_text": "The lesson"},
-    ]
+    if long_mode:
+        fallback_scenes = _long_fallback_scenes(safe_topic)
+    else:
+        fallback_scenes = [
+            {"narration": f"{safe_topic}: why is it built this way?",
+             "image_prompt": f"3D render of {safe_topic}, Blender style, isometric view, clean studio lighting, bright colors",
+             "on_screen_text": "Why this way?"},
+            {"narration": f"The simple answer is about strength, safety and cost.",
+             "image_prompt": f"3D render of a bridge support, Blender style, isometric view, metal and concrete, soft lighting",
+             "on_screen_text": "The simple answer"},
+            {"narration": f"Each part carries the load to the ground, so nothing bends or breaks.",
+             "image_prompt": f"3D render of bridge load paths, arrows showing force, Blender style, isometric view, bright colors",
+             "on_screen_text": "Load paths"},
+            {"narration": f"Real bridges use pillars set apart, so the deck can move and expand.",
+             "image_prompt": f"3D render of a real bridge with expansion joints, Blender style, isometric view, soft studio lighting",
+             "on_screen_text": "Real example"},
+            {"narration": f"So the gap is not a mistake. It keeps the bridge safe for years. Which part surprised you?",
+             "image_prompt": f"3D render of a finished bridge, Blender style, isometric view, bright colors, clean background",
+             "on_screen_text": "The lesson"},
+        ]
+    hashtags = ["#shorts", "#engineering", "#facts", "#3d", "#accidentalgenius"]
+    if long_mode:
+        hashtags = ["#engineering", "#facts", "#3d", "#accidentalgenius"]
     return {
         "title_variants": [f"Why {safe_topic}? 🌉🤯 The 3D Answer",
                            f"{safe_topic} 🌉🤯 How It Really Works",
@@ -173,7 +240,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
         "thumbnail_text": "HOW IT WORKS",
         "hook": f"{safe_topic} has a hidden reason.",
         "company": safe_topic,
-        "hashtags": ["#shorts", "#engineering", "#facts", "#3d", "#accidentalgenius"],
+        "hashtags": hashtags,
         "seo_tags": [safe_topic, "engineering", "facts"],
         "scenes": fallback_scenes,
     }

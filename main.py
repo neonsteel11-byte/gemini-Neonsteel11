@@ -742,7 +742,9 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if upload_result.get("held_for_thumbnail"):
             print("      [!] Upload kept PRIVATE: the thumbnail was not checked. "
                   "fix_missing_extras will set it and publish when checked.")
-        if video_type == "long":
+        if video_type == "long" and content_format != "engineer_3d":
+            # Engineer 3D long videos are a separate series, so they must not
+            # replace the weekly story that Shorts point to.
             weekly_story.record_long_upload(video_id, weekly_topic_arg)
         manifest = _load_manifest()
         manifest_entry = {
