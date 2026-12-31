@@ -35,20 +35,34 @@ def _save_manifest(manifest):
         json.dump(manifest, f, indent=2)
 
 
-def _recent_duplicate(company, video_type, hours=24.0):
+def _story_key(text):
+    """Normalize a story name for duplicate checks. Case, punctuation and a
+    leading 'the' do not make a story new."""
+    words = "".join(c if c.isalnum() else " " for c in str(text or "").lower()).split()
+    while words and words[0] == "the":
+        words.pop(0)
+    return " ".join(words)
+
+
+def _recent_duplicate(company, video_type, hours=24.0, title=None):
     """Return the manifest entry when the same story was already uploaded
-    recently as the same video type. Buzzfy variants are never counted, and
-    ALLOW_DUPLICATE_UPLOAD=1 turns the check off."""
+    recently as the same video type. A story counts as the same when the
+    normalized name matches or the first title matches. Buzzfy variants are
+    never counted, and ALLOW_DUPLICATE_UPLOAD=1 turns the check off."""
     if os.getenv("ALLOW_DUPLICATE_UPLOAD", "").lower() in ("1", "true", "yes"):
         return None
-    key = str(company or "").strip().lower()
-    if not key:
+    key = _story_key(company)
+    title_key = _story_key(title)
+    if not key and not title_key:
         return None
     cutoff = datetime.now(timezone.utc) - timedelta(hours=float(hours))
     for entry in reversed(_load_manifest()):
         if entry.get("variant_of") or entry.get("video_type") != video_type:
             continue
-        if str(entry.get("company") or "").strip().lower() != key:
+        same_name = bool(key) and _story_key(entry.get("company")) == key
+        entry_title = (entry.get("title_variants") or [""])[0]
+        same_title = bool(title_key) and _story_key(entry_title) == title_key
+        if not same_name and not same_title:
             continue
         try:
             at = datetime.fromisoformat(str(entry.get("uploaded_at") or ""))
@@ -381,7 +395,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     # spam to YouTube. Skip the upload when that story already went up.
     if upload and not variant_of:
         _dup_hours = float(os.getenv("DUPLICATE_WINDOW_HOURS", "24"))
-        _dup = _recent_duplicate(company, video_type, _dup_hours)
+        _dup = _recent_duplicate(company, video_type, _dup_hours,
+                                title=(script.get("title_variants") or [""])[0])
         if _dup:
             print(f"      [!] Duplicate upload skipped: '{company}' ({video_type}) was already "
                   f"uploaded at {_dup.get('uploaded_at')} as {_dup.get('video_id')}. "

@@ -39,7 +39,7 @@ TOPICS = [
     "INVENTION:Sunglasses:Sam Foster",
     "INVENTION:Chewing Gum:Thomas Adams",
     "INVENTION:Bandage:Earle Dickson",
-    "INVENTION:Zipper Lighter:George Blaisdell",
+    "INVENTION:Zippo Lighter:George Blaisdell",
     "INVENTION:Alarm Clock:Levi Hutchins",
     "INVENTION:Contact Lenses:Kevin Tuohy",
     "INVENTION:Potato Chips:George Crum",
@@ -167,7 +167,7 @@ def _load_manifest():
 
 def _short_name(topic):
     """Extract the comparable short name from a topic string, e.g.
-    "INVENTION:Zipper Lighter:George Blaisdell" -> "Zipper Lighter",
+    "INVENTION:Zippo Lighter:George Blaisdell" -> "Zippo Lighter",
     matching the plain names actually stored in the manifest."""
     parts = topic.split(":")
     return parts[1] if len(parts) > 1 else parts[0]
