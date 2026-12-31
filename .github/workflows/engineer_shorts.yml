@@ -11,7 +11,9 @@ on:
         required: false
         default: "public"
   schedule:
-    - cron: '0 12 * * 4'
+    # Sunday 12:00 UTC, so it does not land at the same minute as the Thursday
+    # long-form engineer video.
+    - cron: '0 12 * * 0'
 
 jobs:
   build-and-run:
