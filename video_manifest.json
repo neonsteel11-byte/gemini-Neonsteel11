@@ -5498,5 +5498,41 @@
     "funnel_link_ok": true,
     "thumbnail_text": "THOR'S HAMMER",
     "funnel_video_id": "odqMGsiLfFk"
+  },
+  {
+    "video_id": "o42YU7p9Zks",
+    "company": "Why Denmark owns Greenland",
+    "video_type": "short",
+    "uploaded_at": "2026-12-31T15:17:27.685876+00:00",
+    "title_variants": [
+      "Greenland\u2019s Danish Rule \ud83c\udde9\ud83c\uddf0\ud83e\udd2f From 1721 to Today \ud83c\udf28\ufe0f",
+      "Why Denmark Owns Greenland \ud83c\udde9\ud83c\uddf0\ud83e\udd2f The Icy Claim Story \ud83c\udf0d",
+      "Denmark\u2019s 1721 Greenland Grab \ud83c\udde9\ud83c\uddf0\ud83e\udd2f Epic Arctic History"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts",
+      "#maps",
+      "#geography"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "private",
+    "requested_privacy": "private",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "mapstory",
+    "thumb_ok": true,
+    "comment_ok": false,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": false,
+    "watermark_removed": true,
+    "thumb_subject": "Why Denmark owns Greenland",
+    "hook": "Denmark claimed icy Greenland in 1721, here's why",
+    "duration_seconds": 54.432,
+    "funnel_link_ok": true,
+    "thumbnail_text": "DENMARK CLAIMS GREENLAND",
+    "funnel_video_id": "odqMGsiLfFk"
   }
 ]
