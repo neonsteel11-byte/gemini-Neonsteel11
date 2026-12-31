@@ -679,6 +679,17 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         print(f"      [!] Thumbnail generation failed (non-fatal): {e}")
         thumbnail_path = None
 
+    # Keep a copy of the thumbnail next to the video in output/ so it can be
+    # checked after a local run (the tmp dir is deleted at the end).
+    if thumbnail_path and os.path.exists(thumbnail_path):
+        try:
+            thumb_ext = os.path.splitext(thumbnail_path)[1] or ".png"
+            saved_thumb = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}_thumbnail{thumb_ext}")
+            shutil.copyfile(thumbnail_path, saved_thumb)
+            print(f"      [OK] Thumbnail copy saved: {saved_thumb}")
+        except Exception as e:
+            print(f"      [!] Could not save a thumbnail copy (non-fatal): {e}")
+
     chapters_text = ""
     if video_type == "long" and scene_data:
         labels = []

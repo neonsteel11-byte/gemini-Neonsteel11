@@ -68,6 +68,40 @@ def _fallback_titles(topic):
     return out
 
 
+def _fallback_thumbnail_text(topic):
+    """Short ALL CAPS thumbnail title built from the real topic."""
+    t = _clean_topic(topic).rstrip("?.! ").strip()
+    if not t:
+        return "WHAT DOES IT MEAN?"
+    is_q = _is_question(t)
+    m = re.match(r"^(?:what|which)\s+(?:do|does|did|is|are|was|were)\s+(.+?)\s+"
+                 r"(?:really\s+)?(?:mean|means|represent|represents|symbolize|symbolizes)\b",
+                 t, re.I)
+    if m:
+        core = m.group(1).strip()
+    elif is_q:
+        core = re.sub(r"^(?:what|why|how|who|whom|whose|when|where|which|do|does|did|"
+                      r"is|are|was|were|can|could|will|would|should|has|have|had)\s+",
+                      "", t, flags=re.I).strip()
+        core = re.sub(r"^(?:do|does|did|is|are|was|were|can|could|will|would|should)\s+",
+                      "", core, flags=re.I).strip()
+    else:
+        core = t
+    core = re.sub(r"\s+", " ", core).strip() or t
+    core = re.sub(r"^(?:the|a|an)\s+", "", core, flags=re.I).strip() or core
+    words = core.split(" ")
+    if len(words) > 4:
+        words = words[:4]
+    while len(words) > 1 and words[-1].lower().strip("?,.") in {"and", "of", "the", "in", "on", "to", "or", "a", "an"}:
+        words.pop()
+    text = " ".join(words).upper().rstrip("?.!,;: ")
+    if len(text) > 28:
+        text = text[:28].rsplit(" ", 1)[0]
+    if is_q:
+        text += "?"
+    return text or "WHAT DOES IT MEAN?"
+
+
 def _fallback_hook(topic):
     t = _clean_topic(topic)
     if _is_question(t):
@@ -199,7 +233,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
             data["scenes"] = data["scenes"][:5]
             data.setdefault("title_variants", _fallback_titles(topic))
             data.setdefault("description", _fallback_description(topic))
-            data.setdefault("thumbnail_text", "WHAT DOES IT MEAN?")
+            data.setdefault("thumbnail_text", _fallback_thumbnail_text(topic))
             data.setdefault("hook", _fallback_hook(topic))
             data.setdefault("company", topic)
             data.setdefault("hashtags", ["#shorts", "#mythology", "#facts", "#history", "#accidentalgenius"])
@@ -231,7 +265,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
     return {
         "title_variants": _fallback_titles(safe_topic),
         "description": _fallback_description(safe_topic),
-        "thumbnail_text": "WHAT DOES IT MEAN?",
+        "thumbnail_text": _fallback_thumbnail_text(safe_topic),
         "hook": _fallback_hook(safe_topic),
         "company": safe_topic,
         "hashtags": ["#shorts", "#mythology", "#facts", "#history", "#accidentalgenius"],
