@@ -5534,5 +5534,40 @@
     "funnel_link_ok": true,
     "thumbnail_text": "DENMARK CLAIMS GREENLAND",
     "funnel_video_id": "odqMGsiLfFk"
+  },
+  {
+    "video_id": "tCzqvwuNbxo",
+    "company": "Why don't bridges touch their pillars?",
+    "video_type": "short",
+    "uploaded_at": "2026-12-31T15:28:15.087815+00:00",
+    "title_variants": [
+      "Why bridges don\u2019t touch pillars \ud83e\udd2f\ud83c\udfd7\ufe0f \u2013 The hidden bearing secret",
+      "Bridges vs pillars: unseen bearings \ud83e\udd14\ud83d\udd27",
+      "The bridge trick: floating decks over piers \ud83e\udd2f\ud83d\udea7"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#engineering",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "private",
+    "requested_privacy": "private",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "engineer_3d",
+    "thumb_ok": true,
+    "comment_ok": false,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": false,
+    "thumb_subject": "Why don't bridges touch their pillars?",
+    "hook": "Bridges stay clear of their pillars, here's why",
+    "duration_seconds": 50.512,
+    "funnel_link_ok": true,
+    "thumbnail_text": "BRIDGE SECRETS",
+    "funnel_video_id": "odqMGsiLfFk"
   }
 ]
