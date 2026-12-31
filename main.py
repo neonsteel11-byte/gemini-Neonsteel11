@@ -8,7 +8,7 @@ import os
 import random
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scripts"))
 
 from scripts.script_gen import generate_script
@@ -33,6 +33,30 @@ def _load_manifest():
 def _save_manifest(manifest):
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
+
+
+def _recent_duplicate(company, video_type, hours=24.0):
+    """Return the manifest entry when the same story was already uploaded
+    recently as the same video type. Buzzfy variants are never counted, and
+    ALLOW_DUPLICATE_UPLOAD=1 turns the check off."""
+    if os.getenv("ALLOW_DUPLICATE_UPLOAD", "").lower() in ("1", "true", "yes"):
+        return None
+    key = str(company or "").strip().lower()
+    if not key:
+        return None
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=float(hours))
+    for entry in reversed(_load_manifest()):
+        if entry.get("variant_of") or entry.get("video_type") != video_type:
+            continue
+        if str(entry.get("company") or "").strip().lower() != key:
+            continue
+        try:
+            at = datetime.fromisoformat(str(entry.get("uploaded_at") or ""))
+        except Exception:
+            continue
+        if at > cutoff:
+            return entry
+    return None
 
 
 def _pick_watch_next(video_type, company=""):
@@ -352,6 +376,19 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     print(f"      Title: {script['title_variants'][0]}")
     print(f"      Visual seed: {video_seed}")
     print(f"      Scenes: {len(script['scenes'])}")
+
+    # Uploading the same story again within a day splits views and looks like
+    # spam to YouTube. Skip the upload when that story already went up.
+    if upload and not variant_of:
+        _dup_hours = float(os.getenv("DUPLICATE_WINDOW_HOURS", "24"))
+        _dup = _recent_duplicate(company, video_type, _dup_hours)
+        if _dup:
+            print(f"      [!] Duplicate upload skipped: '{company}' ({video_type}) was already "
+                  f"uploaded at {_dup.get('uploaded_at')} as {_dup.get('video_id')}. "
+                  f"Uploading the same story again splits views. "
+                  f"Set ALLOW_DUPLICATE_UPLOAD=1 to override.")
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            return
 
 
     # Infographic + recap belong to the numbered list, which only long videos use.
