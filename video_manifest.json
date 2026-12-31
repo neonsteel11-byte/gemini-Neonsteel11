@@ -5604,5 +5604,42 @@
     "duration_seconds": 150.552,
     "funnel_link_ok": false,
     "thumbnail_text": "HOW IT WORKS"
+  },
+  {
+    "video_id": "dcNKhqDiWhw",
+    "company": "Tea Bags",
+    "video_type": "short",
+    "uploaded_at": "2026-12-31T20:32:23.925684+00:00",
+    "title_variants": [
+      "Why Tea Bags Exist \ud83d\udee0\ufe0f\ud83e\udd2f The Accidental Invention",
+      "Tea Bags Surprise \ud83c\udf89\ud83e\udd2f Accidental 1908 Discovery",
+      "Tea Bags Future \ud83e\udd16\ud83e\udd2f Sensors Inside the Classic Bag"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "invention_history",
+    "thumb_ok": true,
+    "comment_ok": false,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": true,
+    "thumb_subject": "Thomas Sullivan holding or next to Tea Bags",
+    "hook": "Tea bags were invented by accident by Thomas Sullivan in 1908",
+    "duration_seconds": 47.08,
+    "funnel_link_ok": true,
+    "thumbnail_text": "TEA BAG HISTORY",
+    "funnel_video_id": "odqMGsiLfFk",
+    "variant_of": "T_t3kHqYpyQ",
+    "buzzfy_generation": 1,
+    "sticker": "\"What is it? I use it daily!\""
   }
 ]

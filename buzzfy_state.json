@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T20:08:36.738830+00:00",
+  "updated_at": "2026-12-31T20:32:23.935792+00:00",
   "parents": {
     "Ng-bpipYiEw": {
       "title": "The Zipper's Shocking Origin",
@@ -580,8 +580,10 @@
       "views": 271,
       "baseline_7d": 69.3,
       "added_at": "2026-12-28T18:14:15.182139+00:00",
-      "variants": [],
-      "queue_generation": 1
+      "variants": [
+        "dcNKhqDiWhw"
+      ],
+      "queue_generation": null
     },
     "juW1tgSTPRg": {
       "title": "You Use This Everyday and Never Knew It Was Invented in 1952",
@@ -697,7 +699,7 @@
       "subject": "Nike Air Force 1",
       "content_format": "listicle",
       "published_at": "2026-12-26T20:05:22+00:00",
-      "views": 95,
+      "views": 96,
       "baseline_7d": 94.0,
       "added_at": "2026-12-29T20:37:50.280799+00:00",
       "variants": [],
@@ -718,6 +720,12 @@
           "likes": 0,
           "comments": 1,
           "at": "2026-12-29T20:37:50.283822+00:00"
+        },
+        "3": {
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "at": "2026-12-31T20:25:16.383546+00:00"
         }
       },
       "result": null,
@@ -748,9 +756,27 @@
       "created_at": "2026-12-30T20:08:36.738522+00:00",
       "published_at": "2026-12-30T20:08:36.738522+00:00",
       "sticker": "\"Who thought a mistake could become gum?\"",
-      "checks": {},
+      "checks": {
+        "1": {
+          "views": 12,
+          "likes": 0,
+          "comments": 1,
+          "at": "2026-12-31T20:25:16.383546+00:00"
+        }
+      },
       "result": null,
       "video_url": "https://youtube.com/shorts/ZKgZHKsAr6Y"
+    },
+    "dcNKhqDiWhw": {
+      "parent": "T_t3kHqYpyQ",
+      "generation": 1,
+      "title": "Why Tea Bags Exist \ud83d\udee0\ufe0f\ud83e\udd2f The Accidental Invention",
+      "created_at": "2026-12-31T20:32:23.935404+00:00",
+      "published_at": "2026-12-31T20:32:23.935404+00:00",
+      "sticker": "\"What is it? I use it daily!\"",
+      "checks": {},
+      "result": null,
+      "video_url": "https://youtube.com/shorts/dcNKhqDiWhw"
     }
   }
 }
