@@ -351,13 +351,18 @@ def generate_image(prompt: str, output_path: str, size: tuple = (1920, 1080), se
     if not prompt:
         sys.exit(1)
 
-    if specific_object:
+    is_3d = "3d render" in (prompt or "").lower()
+    if is_3d:
+        full = prompt + ", clean 3D render, soft studio lighting, high detail, no text"
+        if specific_object:
+            full = f"{prompt}, featuring {specific_object}, clean 3D render, soft studio lighting, high detail, no text"
+    elif specific_object:
         full = f"{prompt}, featuring {specific_object}, realistic detailed illustration, natural lighting, high detail, no fantasy or sci-fi elements, no text"
     else:
         full = prompt + ", realistic photography style, natural lighting, high detail, no fantasy or sci-fi elements, no text"
 
     pexels_query = _pexels_query(prompt, specific_object)
-    if allow_pexels and pexels_query and _generate_image_pexels(pexels_query, output_path, size):
+    if allow_pexels and not is_3d and pexels_query and _generate_image_pexels(pexels_query, output_path, size):
         return _ok(output_path)
 
     if _generate_image_cloudflare(full, output_path, size, seed):
@@ -463,12 +468,19 @@ def _draw_thumbnail_text(path, text):
         print(f"      [!] Thumbnail text failed (non-fatal): {e}")
 
 
-def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False, text=None):
+def generate_thumbnail(title, path, size=(1280, 720), specific_object=None, allow_pexels=False, text=None, style="photo"):
     subject = specific_object or title
-    prompt = (f"realistic photo of {subject}, prominently centered, bold dramatic lighting, "
-              f"high contrast, eye-catching, photo look, no text, no logos, no play buttons, "
-              f"no watermark, no UI elements")
-    generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
+    if style == "3d":
+        prompt = (f"3D render of {subject}, Blender-style 3D illustration, isometric view, "
+                  f"smooth plastic and metal surfaces, soft studio lighting, bright colors, "
+                  f"simple clean background, prominently centered, eye-catching, "
+                  f"no text, no logos, no play buttons, no watermark, no UI elements")
+        generate_image(prompt, path, size, specific_object=None, allow_pexels=False)
+    else:
+        prompt = (f"realistic photo of {subject}, prominently centered, bold dramatic lighting, "
+                  f"high contrast, eye-catching, photo look, no text, no logos, no play buttons, "
+                  f"no watermark, no UI elements")
+        generate_image(prompt, path, size, specific_object=subject, allow_pexels=allow_pexels)
     # Draw the title text once. clean_thumbnail only strips the watermark and
     # fills in text when it is missing, so the title is never stamped twice.
     _guard = None

@@ -1,4 +1,7 @@
 import os, sys, hashlib
+from PIL import Image
+if not hasattr(Image, "ANTIALIAS"):
+    Image.ANTIALIAS = Image.LANCZOS
 CROSSFADE = 0.4
 from moviepy.editor import ImageClip, AudioFileClip, CompositeVideoClip, CompositeAudioClip, concatenate_videoclips, concatenate_audioclips
 from PIL import Image, ImageDraw, ImageFont
@@ -214,6 +217,43 @@ def _make_video_clip(path, size, dur):
     return v.subclip(0, dur)
 
 
+def _map_pan_clip(img_path, size, dur, idx):
+    """GeoGlobeTales-style map scene: a slow horizontal pan across the
+    satellite map plus a gentle vertical bob (the personified character
+    'breathing' / talking) and a slight zoom. This gives the map and the
+    character a sense of movement instead of a still photo."""
+    import math
+    width, height = size
+    zoom_span = 0.10
+    zoom_in = (idx % 2 == 0)
+    pan_right = ((idx // 2) % 2 == 0)
+    bob_amp = height * 0.012  # vertical bob amplitude
+    bob_freq = 2.6            # bobs per second (talking rhythm)
+
+    def progress(t):
+        return min(1.0, max(0.0, t / max(dur, 0.01)))
+
+    def zoom(t):
+        p = progress(t)
+        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
+
+    def position(t):
+        p = progress(t)
+        z = zoom(t)
+        extra_w = width * (z - 1.0)
+        extra_h = height * (z - 1.0)
+        drift = p if pan_right else 1.0 - p
+        x = -extra_w * drift
+        # Vertical bob: sine wave so the character appears to talk/breathe.
+        bob = -bob_amp * math.sin(2 * math.pi * bob_freq * t)
+        y = -extra_h * 0.5 + bob
+        return (x, y)
+
+    base = ImageClip(img_path).set_duration(dur)
+    moving = base.resize(lambda t: zoom(t)).set_position(position)
+    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+
+
 def _ken_burns_clip(img_path, size, dur, idx):
     """Slow zoom plus a gentle side pan (Ken Burns motion) that fills the frame
     exactly. Odd scenes zoom in, even scenes zoom out, and the pan direction
@@ -244,7 +284,7 @@ def _ken_burns_clip(img_path, size, dur, idx):
     return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
 
 
-def build_video(scene_data, size, output_path, tmp_dir):
+def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
     clips = []
     audio_clips = []
     elapsed = 0.0
@@ -277,31 +317,14 @@ def build_video(scene_data, size, output_path, tmp_dir):
             if not os.path.exists(img_path):
                 print(f"      [ERROR] Missing: {img_path}", file=sys.stderr)
                 continue
-            clip = _ken_burns_clip(img_path, size, dur, idx)
+            if size[1] > size[0]:
+                clip = _map_pan_clip(img_path, size, dur, idx)
+            else:
+                clip = _ken_burns_clip(img_path, size, dur, idx)
         clip = clip.set_position(("center", "center"))
         # Scene transition: crossfade handled at concatenate time.
         clip = clip.crossfadein(CROSSFADE).crossfadeout(CROSSFADE)
 
-        # Two presenter characters: one shows/explains, one listens.
-        char_overlays = []
-        char_h = int(size[1] * 0.18)
-        for path, x_frac in ((scene.get("char_speaker_path"), 0.02),
-                            (scene.get("char_listener_path"), 0.72)):
-            if path and os.path.exists(path):
-                try:
-                    ci = (ImageClip(path, transparent=True)
-                          .resize(height=char_h)
-                          .set_duration(dur))
-                    def _pos(t, xf=x_frac, ci=ci):
-                        import math
-                        bob = int(3 * math.sin(2 * math.pi * t * 0.9))
-                        return (int(size[0] * xf), int(size[1] * 0.74) + bob)
-                    ci = ci.set_position(_pos)
-                    char_overlays.append(ci)
-                except Exception as _ce:
-                    print(f"      [!] Character overlay failed: {_ce}", file=sys.stderr)
-        if char_overlays:
-            clip = CompositeVideoClip([clip] + char_overlays, size=size).set_duration(clip.duration)
         words = scene.get("words", [])
         hide = bool(scene.get("hide_captions"))
         if hide:
@@ -321,6 +344,45 @@ def build_video(scene_data, size, output_path, tmp_dir):
                     print(f"      [OK] Comment sticker drawn on scene {idx+1}")
             except Exception as e:
                 print(f"      [!] Comment sticker failed (non-fatal): {e}", file=sys.stderr)
+        # Talking character overlay (GeoGlobeTales-style presenter) with mouth
+        # and arm movement synced to the narration word timings.
+        if character_path and os.path.exists(character_path) and not bool(scene.get("hide_captions")):
+            try:
+                words = scene.get("words", []) or []
+                char_h = int(size[1] * 0.32)
+                char_clip = (ImageClip(character_path, transparent=True)
+                             .resize(height=char_h)
+                             .set_duration(clip.duration))
+                # Word start times for mouth/arm sync.
+                starts = [float(w.get("start", 0.0)) for w in words if (w.get("text") or "").strip()]
+                def _scale(t):
+                    pulse = 1.0
+                    for s in starts:
+                        dt = t - s
+                        if 0.0 <= dt < 0.22:
+                            pulse = max(pulse, 1.0 + 0.07 * (1.0 - dt / 0.22))
+                    return pulse
+                def _rot(t):
+                    # Gentle arm-gesture sway that changes on word boundaries.
+                    import math
+                    base = 4.0 * math.sin(2 * math.pi * 0.6 * t)
+                    for s in starts:
+                        dt = t - s
+                        if 0.0 <= dt < 0.18:
+                            base += 6.0 * (1.0 - dt / 0.18)
+                    return base
+                def _y(t):
+                    import math
+                    bob = -size[1] * 0.010 * math.sin(2 * math.pi * 2.4 * t)
+                    return size[1] - char_h - int(size[1] * 0.04) + bob
+                animated = (char_clip
+                            .resize(lambda t: _scale(t))
+                            .rotate(lambda t: _rot(t))
+                            .set_position(lambda t: (size[0] - char_h - int(size[0]*0.04), int(_y(t)))))
+                clip = CompositeVideoClip([clip, animated]).set_duration(clip.duration)
+                print(f"      [OK] Talking character overlay on scene {idx+1}")
+            except Exception as e:
+                print(f"      [!] Character overlay failed (non-fatal): {e}", file=sys.stderr)
         clips.append(clip)
         elapsed += dur
 

@@ -266,6 +266,30 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         
         company = invention
 
+    elif company.startswith("MAPSTORY:"):
+        content_format = "mapstory"
+        topic = company.split(":", 1)[1]
+        print(f"      Map-story mode: {topic}")
+        from scripts.map_script_gen import generate_map_story_script
+        script = generate_map_story_script(topic, video_type)
+        company = topic
+
+    elif company.startswith("MYTH:"):
+        content_format = "mythology"
+        topic = company.split(":", 1)[1]
+        print(f"      Mythology mode: {topic}")
+        from scripts.myth_script_gen import generate_myth_script
+        script = generate_myth_script(topic, video_type)
+        company = topic
+
+    elif company.startswith("ENGINEER:"):
+        content_format = "engineer_3d"
+        topic = company.split(":", 1)[1]
+        print(f"      Engineer 3D mode: {topic}")
+        from scripts.engineer_script_gen import generate_engineer_script
+        script = generate_engineer_script(topic, video_type)
+        company = topic
+
     elif company.startswith("FLAGSHIP:"):
         # One long full-knowledge episode: topic | part 1 | part 2 | ...
         # A Short from the same spec explains one part and points at the long video.
@@ -343,24 +367,38 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             print(f"      [!] Infographic generation failed (non-fatal): {e}")
 
     # Opening hook: one short spoken line that grabs the viewer in the first
-    # 2 seconds. It shares the first scene's image with opposite camera motion.
+    # 2 seconds. It is merged into scene 1's narration so the same picture is
+    # not shown twice in a row.
     hook_text = ""
-    hook_audio_path = None
-    hook_duration, hook_words = 0.0, []
     if video_type == "short":
         hook_text = str(script.get("hook") or "").strip()
-        if hook_text:
-            hook_audio_path = os.path.join(tmp_dir, "hook_audio.mp3")
-            print("      Generating opening hook voiceover...")
-            hook_duration, hook_words = generate_voiceover(hook_text, hook_audio_path)
-            print(f"      hook audio duration: {hook_duration:.2f}s: {hook_text}")
 
     print("[2/4] Generating voiceover + images per scene...")
-    use_pexels_video = os.getenv("USE_PEXELS_VIDEO", "true").lower() == "true" and content_format in ("invention_history", "how_it_works")
+    use_pexels_video = os.getenv("USE_PEXELS_VIDEO", "true").lower() == "true" and content_format in ("invention_history", "how_it_works") and video_type != "short"
     
     scene_data = []
     for i, scene in enumerate(script["scenes"]):
         scene.setdefault("narration", f"Here is an interesting fact about {company}.")
+        if i == 0 and hook_text:
+            # Merge the hook into scene 1 so the same picture is not shown twice.
+            # Use a comma so the spoken sentence flows as one thought.
+            hook_clean = hook_text.rstrip(".,;:!? ")
+            narration = scene["narration"].strip()
+            if narration:
+                first_word = narration.split()[0].strip(".,;:!?")
+                common = {"a", "an", "the", "in", "on", "at", "to", "of", "for", "with", "by",
+                          "from", "into", "over", "under", "after", "before", "between", "through",
+                          "during", "without", "and", "but", "or", "so", "if", "when", "while",
+                          "as", "this", "that", "these", "those", "it", "its", "he", "she", "they",
+                          "we", "you", "i", "all", "any", "both", "each", "few", "more", "most",
+                          "other", "some", "such", "no", "nor", "not", "only", "own", "same",
+                          "than", "too", "very", "can", "will", "just", "should", "now", "also",
+                          "then", "once", "here", "there", "where", "how", "what", "which", "who",
+                          "whom", "whose", "why"}
+                is_acronym = len(first_word) >= 2 and first_word[:2].isupper()
+                if first_word.lower() in common and not is_acronym:
+                    narration = narration[0].lower() + narration[1:]
+            scene["narration"] = f"{hook_clean}, {narration}"
         scene.setdefault("image_prompt", f"cartoon illustration of {company}, bright colors")
         scene.setdefault("on_screen_text", "")
         audio_path = os.path.join(tmp_dir, f"audio_{i}.mp3")
@@ -383,9 +421,25 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             image_path_2 = image_path
             print(f"      [OK] Generated portrait image of inventor for Scene 1")
         else:
-            use_pexels = content_format == "invention_history"
-            generate_image(scene["image_prompt"], image_path, size, seed=video_seed + i, specific_object=company, allow_pexels=use_pexels)
-            image_path_2 = image_path  # the video builder never used a 2nd image; it only doubled the requests
+            if content_format == "mapstory":
+                from scripts.map_story import render_map_frame
+                ms = render_map_frame(
+                    size=size,
+                    highlight=scene.get("highlight", company),
+                    label=scene.get("label"),
+                    mood=scene.get("mood", "angry"),
+                    pointer_to=scene.get("pointer_to"),
+                    zoom=1.0 + (i % 3) * 0.05,
+                    pan=((i % 2) * 0.1 - 0.05, 0),
+                )
+                ms.save(image_path)
+                image_path_2 = image_path
+                print(f"      [OK] Rendered map frame for scene {i+1}")
+            else:
+                use_pexels = content_format == "invention_history" and video_type != "short"
+                img_specific = None if content_format == "engineer_3d" else company
+                generate_image(scene["image_prompt"], image_path, size, seed=video_seed + i, specific_object=img_specific, allow_pexels=use_pexels)
+                image_path_2 = image_path  # the video builder never used a 2nd image; it only doubled the requests
         # Real stock video (B-roll) from Pexels when a matching clip exists.
         scene_video_path = None
         if use_pexels_video and i != 0:
@@ -402,28 +456,7 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             "duration": duration,
             "has_punchline": scene.get("has_punchline", False),
         })
-        if i == 0 and hook_text and hook_audio_path:
-            # Use a separate image for the hook so the same picture is not
-            # shown twice in a row (hook + first scene).
-            hook_image_path = os.path.join(tmp_dir, "hook_image.png")
-            try:
-                generate_image(scene["image_prompt"], hook_image_path, size,
-                               seed=video_seed + 777, specific_object=company,
-                               allow_pexels=False)
-            except Exception as _he:
-                print(f"      [!] Hook image failed, reusing scene image: {_he}")
-                hook_image_path = image_path
-            scene_data.append({
-                "image_path": hook_image_path,
-                "image_path_2": hook_image_path,
-                "video_path": None,
-                "audio_path": hook_audio_path,
-                "words": hook_words,
-                "duration": hook_duration,
-                "has_punchline": False,
-            })
-            # Hook plays first, then entry 1.
-            scene_data[-2], scene_data[-1] = scene_data[-1], scene_data[-2]
+        # Hook merged into scene 1's narration above; no separate hook scene.
 
     # Buzzfy comment sticker ("reply sticker"): show the viewer comment at the
     # top of the opening hook scene and the first story scene.
@@ -527,35 +560,36 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
         if est > 59.5:
             print(f"      [!] WARNING: Short is about {est:.1f}s, near or over the 60s limit")
 
-    # Two presenter characters: one shows/explains the image, one listens.
-    char_speaker_path = os.path.join(tmp_dir, "char_speaker.png")
-    char_listener_path = os.path.join(tmp_dir, "char_listener.png")
-    try:
-        generate_image("cartoon illustration of a friendly presenter character pointing at a screen, full body, plain white background, no text, no logo", char_speaker_path, size, seed=video_seed + 1, allow_pexels=False)
-        generate_image("cartoon illustration of a curious listener character, full body, plain white background, no text, no logo", char_listener_path, size, seed=video_seed + 2, allow_pexels=False)
-        # Make white background transparent.
-        from PIL import Image as _PILImage
-        for p in (char_speaker_path, char_listener_path):
-            im = _PILImage.open(p).convert("RGBA")
-            px = im.load()
-            for y in range(im.height):
-                for x in range(im.width):
-                    r, g, b, a = px[x, y]
-                    # Remove near-white (and light gray) backgrounds.
-                    if r > 180 and g > 180 and b > 180 and (max(r, g, b) - min(r, g, b)) < 40:
-                        px[x, y] = (r, g, b, 0)
-            im.save(p)
-    except Exception as _ce:
-        print(f"      [!] Character images failed: {_ce}")
-        char_speaker_path = None
-        char_listener_path = None
-    for _sd in scene_data:
-        _sd["char_speaker_path"] = char_speaker_path
-        _sd["char_listener_path"] = char_listener_path
+    # Separate talking character overlay (GeoGlobeTales-style presenter) for Shorts.
+    character_path = None
+    if video_type == "short" and content_format != "mapstory":
+        try:
+            char_raw = os.path.join(tmp_dir, "character_raw.png")
+            char_path = os.path.join(tmp_dir, "character.png")
+            from scripts.image_gen import generate_narrator
+            generate_narrator(char_raw, size=(500, 800))
+            # Chroma-key the green background to transparent.
+            from PIL import Image as _I
+            _img = _I.open(char_raw).convert("RGBA")
+            _data = _img.getdata()
+            _new = []
+            for _item in _data:
+                _r, _g, _b, _a = _item
+                if _g > 140 and _r < 110 and _b < 110:
+                    _new.append((0, 0, 0, 0))
+                else:
+                    _new.append(_item)
+            _img.putdata(_new)
+            _img.save(char_path, "PNG")
+            character_path = char_path
+            print("      [OK] Talking character overlay prepared")
+        except Exception as _e:
+            print(f"      [!] Character overlay failed (non-fatal): {_e}")
+            character_path = None
 
     print("[3/4] Assembling final video...")
     final_path = os.path.join(OUTPUT_DIR, f"{safe_name}_{video_type}.mp4")
-    build_video(scene_data, size, final_path, tmp_dir)
+    build_video(scene_data, size, final_path, tmp_dir, character_path=character_path)
     print(f"[4/4] Done. Final video: {final_path}")
 
     hashtags_list = script.get("hashtags", [])
@@ -591,8 +625,37 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     thumbnail_guard_result = None
     thumbnail_watermark_removed = False
     try:
-        from scripts.image_gen import generate_thumbnail
-        thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
+        if content_format == "mapstory":
+            from scripts.map_story import render_map_thumbnail
+            ms_thumb = render_map_thumbnail(
+                size=(1280, 720),
+                title=script["title_variants"][0],
+                highlight=script["scenes"][0].get("highlight", company),
+                label=script["scenes"][0].get("label"),
+                mood=script["scenes"][0].get("mood", "angry"),
+            )
+            ms_thumb.save(thumbnail_path)
+            thumbnail_guard_result = {"ok": True}
+            thumbnail_watermark_removed = True
+            print(f"      [OK] Map thumbnail generated: {thumbnail_path}")
+        elif content_format == "mythology":
+            from scripts.myth_story import render_myth_thumbnail
+            ms_thumb = render_myth_thumbnail(
+                size=(1280, 720),
+                title=script.get("thumbnail_text") or script["title_variants"][0],
+                subtitle="What the original text says",
+            )
+            ms_thumb.save(thumbnail_path)
+            thumbnail_guard_result = {"ok": True}
+            thumbnail_watermark_removed = True
+            print(f"      [OK] Myth thumbnail generated: {thumbnail_path}")
+        elif content_format == "engineer_3d":
+            from scripts.image_gen import generate_thumbnail
+            thumb_text = script.get("thumbnail_text") or "HOW IT WORKS"
+            thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=f"{thumb_text.lower()} - {company}", allow_pexels=False, text=thumb_text, style="3d")
+        else:
+            from scripts.image_gen import generate_thumbnail
+            thumbnail_guard_result = generate_thumbnail(script["title_variants"][0], thumbnail_path, specific_object=thumb_subject, allow_pexels=False, text=script.get("thumbnail_text"))
         if thumbnail_path and os.path.exists(thumbnail_path):
             from scripts.thumbnail_guard import detect_watermark
             thumbnail_watermark_removed = detect_watermark(thumbnail_path) is None

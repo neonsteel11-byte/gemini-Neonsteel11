@@ -158,17 +158,17 @@ def generate_invention_script(invention, inventor, facts, info, video_type="shor
     prompt = f"""Write an educational short-video script about {invention}, invented by {inventor}.
 Length: {length}.
 Structure: 1) In the very first sentence, name {invention} and say plainly what it is and who invented it 2) How it was invented by accident: who, when, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) What it could be used for in the future. End with one plain factual closing sentence.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must describe a satellite-map view with a personified cartoon character (the invention or place with eyes, a mouth and arms) standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt must show exactly what that scene's narration says.
 Facts to include (inventor): {facts or "(none available)"}
 Facts to include (invention): {info or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less.
+Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title a curiosity question or surprise, and add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why {invention} Exists 🛠️🤯 The Mistake That Made It'.
 Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["curiosity title that talks straight to the viewer about their own daily use of {invention}, max 60 characters. Example shape: 'You Use {invention} Every Day and Never Knew It Was a Mistake' -- write new wording, never copy this example verbatim", "short catchy title about the surprising mistake that created {invention}, max 60 characters", "title built on the most surprising hidden fact from THIS story, max 60 characters"],
+  "title_variants": ["emoji curiosity title in the GeoGlobeTales style, e.g. 'Why {invention} Exists 🛠️🤯 The Mistake Behind It', max 60 characters", "short catchy title with 2-3 emojis about the surprising mistake that created {invention}, max 60 characters", "title with emojis built on the most surprising hidden fact from THIS story, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line that makes the viewer stop scrolling: name the invention and its surprise in 6-9 words, no greeting, no question",
@@ -218,7 +218,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("thumbnail_text", "DID YOU KNOW?")
             data.setdefault("hook", f"{invention} started as a total mistake.")
             data.setdefault("company", invention)
-            data.setdefault("hashtags", ["#shorts", "#facts"])
+            data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#geography", "#maps"])
             data.setdefault("seo_tags", [invention, "history"])
             _clean_title_variants(data, [
                 f"You Use {invention} Every Day and Never Knew Its Wild Origin",
@@ -316,16 +316,16 @@ def generate_money_story_script(topic, facts, video_type="short"):
     prompt = f"""Write an educational short-video script telling the true story of: {topic}.
 Length: {length}.
 Structure: 1) In the very first sentence, say plainly what happened, where and when 2) How the events unfolded step by step, with names, dates and numbers 3) The outcome and its consequences, stated directly 4) Why it still matters today. End with one plain factual closing sentence.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the specific invention, person or place, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must describe a satellite-map view with a personified cartoon character (the invention or place with eyes, a mouth and arms) standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt must show exactly what that scene's narration says.
 Facts to include: {facts or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer (e.g. 'You Never Knew This War Happened').
+Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer. Add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why This War Happened ⚔️🤯 The Mistake Behind It'.
 Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["curiosity title about THIS story, max 65 characters, names the strange event or its twist (new wording)", "short title built on a surprising fact from THIS story, max 65 characters", "title built on a contradiction or surprise from THIS story, max 65 characters"],
+  "title_variants": ["emoji curiosity title in the GeoGlobeTales style with 2-4 emojis, e.g. 'Why This Happened ⚔️🤯 The Twist Behind It', max 65 characters", "short title with emojis built on a surprising fact from THIS story, max 65 characters", "title with emojis built on a contradiction or surprise from THIS story, max 65 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line that makes the viewer stop scrolling: name the strange event and its twist in 6-9 words, no greeting, no question",
@@ -370,7 +370,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("thumbnail_text", "TRUE STORY")
             data.setdefault("hook", f"The true story of {topic}.")
             data.setdefault("company", topic)
-            data.setdefault("hashtags", ["#shorts", "#facts", "#truestory"])
+            data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#truestory", "#maps"])
             data.setdefault("seo_tags", ["history", "facts", "true story"])
             _clean_title_variants(data, [f"You Never Knew This War Happened: {topic}"[:80], f"The Wild True Story of {topic}"[:80], "A Small Mistake, A Very Strange Conflict"])
             print(f"      [OK] Story script generated: {len(data['scenes'])} scenes")
@@ -459,16 +459,16 @@ def _generate_short_story_script(topic, force_subject=None):
 Recently explained examples (never pick these again, or a very close one): {avoid_subjects}
 {fresh_line}Length: 90-110 words, 5 scenes (about 40 seconds spoken: 5 scenes of 18-22 words each).
 Structure: 1) In the very first sentence, name the ONE item and say plainly what it is, who made it and when 2) How it was made by accident: who, where, and what went wrong or was noticed 3) How it works or what it is made of, in simple words 4) How it is used today, with real examples and numbers 5) One plain factual closing sentence about why it matters.
-Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must show exactly what that scene's narration says, naming the ONE item or person, as one concrete visual.
+Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must describe a satellite-map view with a personified cartoon character (the ONE item with eyes, a mouth and arms) standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt must show exactly what that scene's narration says.
 Accuracy rule: use ONLY real dates, names and numbers. If you are not sure of a detail, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title curious and talk to the viewer.
+Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title curious and talk to the viewer. Add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why {item} Exists 🛠️🤯 The Mistake Behind It'.
 Hook rules: the hook must work in the first 2 seconds. Name the ONE item and its surprise in 6-9 words. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
   "subject": "name of the ONE item you chose",
-  "title_variants": ["curiosity title that names the ONE item and talks to the viewer, max 60 characters", "short catchy title about the mistake that created the ONE item, max 60 characters", "title built on the most surprising hidden fact from THIS story, max 60 characters"],
+  "title_variants": ["emoji curiosity title in the GeoGlobeTales style with 2-4 emojis, e.g. 'Why {item} Exists 🛠️🤯 The Mistake Behind It', max 60 characters", "short catchy title with emojis about the mistake that created the ONE item, max 60 characters", "title with emojis built on the most surprising hidden fact from THIS story, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "spoken opening line, 6-9 words, names the ONE item and its surprise, no greeting, no question",
@@ -526,16 +526,16 @@ Include exactly {num_scenes} scenes. Every scene MUST include narration, image_p
                     })
                     _pi += 1
                 subject_titles = [
-                    f"{subject}: The Accidental Invention"[:60],
-                    f"The Mistake That Gave Us {subject}"[:60],
-                    f"How {subject} Was Invented by Accident"[:60],
+                    f"Why {subject} Exists 🛠️🤯 The Mistake Behind It"[:60],
+                    f"{subject}: The Accidental Invention 🤯"[:60],
+                    f"How {subject} Was Invented by Accident 🛠️"[:60],
                 ]
                 data.setdefault("title_variants", subject_titles)
                 data.setdefault("description", f"The true story of {subject} and the accident that created it.")
                 data.setdefault("thumbnail_text", "BY ACCIDENT")
                 data.setdefault("hook", f"{subject} started as a total accident.")
                 data.setdefault("company", topic)
-                data.setdefault("hashtags", ["#shorts", "#facts", "#listicle"])
+                data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#listicle", "#maps"])
                 data.setdefault("seo_tags", [subject, topic, "facts"])
                 _clean_title_variants(data, subject_titles)
                 print(f"      [OK] Single-story script generated: {subject} ({len(data['scenes'])} scenes)")
@@ -595,7 +595,7 @@ entry (their portrait or the specific object) for a cartoon illustration.
 Return ONLY valid JSON in EXACTLY this structure:
 {{
   "hook": "spoken opening line, 6-9 words, names the topic and its payoff, no greeting, no question, no 'in this video'",
-  "title_variants": ["title using a number and talking to the viewer, max 60 characters", "title using curiosity gap, max 60 characters", "title using contradiction, max 60 characters"],
+  "title_variants": ["emoji curiosity title with a number and 2-4 emojis, max 60 characters", "title using curiosity gap with emojis, max 60 characters", "title using contradiction with emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],
@@ -632,7 +632,7 @@ Include exactly {num_entries} scenes, one per entry, each with a DIFFERENT real 
                 data.setdefault("thumbnail_text", "DID YOU KNOW?")
                 data.setdefault("hook", f"{num_entries} things with origins nobody expects.")
                 data.setdefault("company", topic)
-                data.setdefault("hashtags", ["#shorts", "#facts", "#listicle"])
+                data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#listicle", "#maps"])
                 data.setdefault("seo_tags", [topic, "facts", "list"])
                 _clean_title_variants(data, [
                     f"{num_entries} Things You Never Knew About {topic}",
@@ -854,7 +854,7 @@ Write:
    and do NOT use the word 'subscribe' anywhere: a separate closing card asks once after this scene.
 
 {style_rules}
-Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
+Image rule: each image_prompt describes a satellite-map view with a personified cartoon character standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt shows exactly what its scene says.
 Recent titles already used (never repeat or closely copy these): {avoid}
 Title rules: write all numbers as digits. Keep each title at 65 characters or less. Make it curious and specific to THIS video and talk to the viewer.
 Hook rules: the spoken hook works in the first 2 seconds. 6-9 words. No greeting, no question.
@@ -929,7 +929,7 @@ Real facts for this part (use ONLY dates, names, places and numbers that appear 
 {_facts_for_part(part, facts)}
 
 {style_rules}
-Image rule: each image_prompt shows exactly what its scene says, with the real objects, people and places named. Realistic detailed illustration.
+Image rule: each image_prompt describes a satellite-map view with a personified cartoon character standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt shows exactly what its scene says.
 
 Return ONLY valid JSON with EXACTLY this shape:
 {{

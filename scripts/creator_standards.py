@@ -132,6 +132,9 @@ def audit_manifest():
         manifest = json.load(f)
     bad = []
     for e in manifest[-20:]:
+        # Legacy entries predate the new fields; skip them.
+        if "duration_seconds" not in e:
+            continue
         vt = e.get("video_type") or "short"
         ok, problems = check_upload(e, vt)
         if not ok:

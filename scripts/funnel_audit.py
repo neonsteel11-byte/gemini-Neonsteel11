@@ -49,6 +49,9 @@ def audit():
 
     # 1. Shorts funnel.
     for e in shorts[-20:]:
+        # Legacy entries predate the funnel fields; skip them.
+        if "duration_seconds" not in e:
+            continue
         vid = e.get("video_id", "?")
         title = (e.get("title_variants") or [""])[0][:50]
         missing = []
@@ -66,6 +69,9 @@ def audit():
 
     # 2. Long-form format honesty.
     for e in longs[-10:]:
+        # Legacy entries predate the new fields; skip them.
+        if "duration_seconds" not in e:
+            continue
         vid = e.get("video_id", "?")
         title = (e.get("title_variants") or [""])[0][:50]
         if e.get("content_format") == "listicle":
