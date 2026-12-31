@@ -5449,7 +5449,7 @@
     "held_for_thumbnail": false,
     "content_format": "invention_history",
     "thumb_ok": true,
-    "comment_ok": false,
+    "comment_ok": true,
     "playlist_ok": false,
     "end_screen_ok": true,
     "text_drawn": true,

@@ -1,9 +1,21 @@
-Recent videos (last 14 days) with a missing thumbnail or first comment: 2. Dry run: False
-
-  NzKx0WOjbYU 'The 1839 Honey War: Bloodless Border Clash Explained' | thumbnail: ok | first comment: missing
-    -> first comment posted.
+Recent videos (last 14 days) with a missing thumbnail or first comment: 6. Dry run: False
 
   KeU0P8TFajM 'Why a honey tax sparked a war in 1839' | thumbnail: ok | first comment: missing
     FAILED first comment: <HttpError 404 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The specified video couldn't be found. Check the value of the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.videoId</a></code> property to ensure it is correct. This error also occurs if the post identified by the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.postId</a></code> property can't be found.". Details: "[{'message': 'The specified video couldn\'t be found. Check the value of the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.videoId</a></code> property to ensure it is correct. This error also occurs if the post identified by the <code><a href="/youtube/data/reference/rest/v3/commentThreads#CommentThread.FIELDS.snippet">snippet.postId</a></code> property can\'t be found.', 'domain': 'youtube.commentThread', 'reason': 'videoNotFound', 'location': 'body.snippet.videoId', 'locationType': 'other'}]">
 
-Done. Fixed 0 thumbnail(s) and 1 first comment(s), published 0 held video(s), failed 1. Still missing: 1. Dry run: False
+  ZKgZHKsAr6Y 'Chewing Gum’s Surprising Role in Future Medicine' | thumbnail: ok | first comment: missing
+    -> first comment posted.
+
+  OaR3LupLpHw 'Why Thor’s Hammer Mjölnir Stands Out 🤯⚡️' | thumbnail: ok | first comment: missing
+    FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+
+  o42YU7p9Zks 'Greenland’s Danish Rule 🇩🇰🤯 From 1721 to Today 🌨️' | thumbnail: ok | first comment: missing
+    FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+
+  tCzqvwuNbxo 'Why bridges don’t touch pillars 🤯🏗️ – The hidden bearing sec' | thumbnail: ok | first comment: missing
+    FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+
+  UpRvzi_cIZc 'Why How do suspension bridges carry so much weight?? 🌉🤯 The ' | thumbnail: ok | first comment: missing
+    FAILED first comment: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+
+Done. Fixed 0 thumbnail(s) and 1 first comment(s), published 0 held video(s), failed 5. Still missing: 5. Dry run: False
