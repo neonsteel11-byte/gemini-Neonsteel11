@@ -40,7 +40,7 @@ jobs:
             TOPIC=$(python -c "import json,random; print(random.choice(json.load(open('myth_topics.json'))))")
             echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
           fi
-          echo "Selected: $(cat <<< ${{ steps.pick_topic.outputs.topic }})"
+          echo "Selected: ${{ steps.pick_topic.outputs.topic }}"
 
       - name: Produce and upload myth Short
         env:
