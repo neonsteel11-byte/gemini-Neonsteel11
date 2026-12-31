@@ -1,0 +1,93 @@
+name: Engineer 3D Long-Form
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Engineering topic (e.g. 'How do suspension bridges carry so much weight?')"
+        required: false
+        default: ""
+      privacy:
+        description: "Upload privacy"
+        required: false
+        default: "public"
+  schedule:
+    # Thursday at 12:00 UTC - one 8-10 minute 3D engineering explainer each week
+    - cron: '0 12 * * 4'
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
+      - run: sudo sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' /etc/ImageMagick-6/policy.xml || true
+
+      - run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Pick topic
+        id: pick_topic
+        run: |
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            echo "topic=${{ github.event.inputs.topic }}" >> "$GITHUB_OUTPUT"
+          else
+            TOPIC=$(python -c "import json,random; print(random.choice(json.load(open('engineer_long_topics.json'))))")
+            echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Selected: $(cat <<< ${{ steps.pick_topic.outputs.topic }})"
+
+      - name: Produce and upload engineer Long-Form Video
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}
+          GEMINI_IMAGE_MODE: "false"
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          USE_PEXELS: "false"
+          USE_PEXELS_VIDEO: "false"
+          USE_REPLICATE: "true"
+          COMPANY: ENGINEER:${{ steps.pick_topic.outputs.topic }}
+          PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
+        run: |
+          set -o pipefail
+          echo "Producing Engineer 3D Long-Form Video: $COMPANY"
+          RC=0
+          python -u engineer.py "${{ steps.pick_topic.outputs.topic }}" --type long --upload --privacy "$PRIVACY" 2>&1 | tee run_full.log || RC=$?
+          mkdir -p diagnostics
+          grep -v "ElevenLabs\|unable to read font" run_full.log | tail -n 700 > diagnostics/last_engineer_long.txt || true
+          exit $RC
+
+      - name: Upload captions as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineer-longform-captions-${{ github.run_id }}
+          path: output/*_caption.txt
+          retention-days: 14
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in diagnostics/last_engineer_long.txt video_manifest.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --staged --quiet || git commit -m "Log engineer Long-Form upload"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
