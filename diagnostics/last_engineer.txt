@@ -1,81 +1,81 @@
-[1/4] Generating script for 'ENGINEER:Why don't bridges touch their pillars?' (short)...
-      Engineer 3D mode: Why don't bridges touch their pillars?
+[1/4] Generating script for 'ENGINEER:Why do tunnels have a curved roof?' (short)...
+      Engineer 3D mode: Why do tunnels have a curved roof?
       Calling Groq API for engineer story...
       [OK] Engineer script generated: 5 scenes
-      Title: Why bridges don’t touch pillars 🤯🏗️ – The hidden bearing secret
-      Visual seed: 30758
+      Title: Gotthard Tunnel’s 4 m Arch Handles Alpine Pressure
+      Visual seed: 315464
       Scenes: 5
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 30 word timings captured
-      scene 1 audio duration: 11.11s
+      Voice: Edge TTS, 27 word timings captured
+      scene 1 audio duration: 9.62s
       scene 1: generating images...
       [!] Cloudflare image API is not set (CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN) - skipped
       [!] HF_API_TOKEN is not set - Hugging Face is being skipped
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/image_0.png
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/image_0.png
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 2 audio duration: 10.32s
+      Voice: Edge TTS, 22 word timings captured
+      scene 2 audio duration: 8.98s
       scene 2: generating images...
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/image_1.png
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 23 word timings captured
-      scene 3 audio duration: 8.88s
+      Voice: Edge TTS, 22 word timings captured
+      scene 3 audio duration: 9.05s
       scene 3: generating images...
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/image_2.png
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 21 word timings captured
-      scene 4 audio duration: 8.35s
+      scene 4 audio duration: 9.10s
       scene 4: generating images...
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/image_3.png
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 23 word timings captured
-      scene 5 audio duration: 8.98s
+      Voice: Edge TTS, 24 word timings captured
+      scene 5 audio duration: 8.93s
       scene 5: generating images...
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/image_4.png
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
-      End-screen card: odqMGsiLfFk ('7 Real Wars That Started Over Almost Nothing')
+      Voice: Edge TTS, 14 word timings captured
+      End-screen card: 9zXYUEH6Qwc ('Penicillin 1928: Mold, Mess, Miracle')
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1361).
 [3/4] Assembling final video...
-      [OK] Scene 6: captions hidden (starts at 49.64s, 5.27s long)
+      [OK] Scene 6: captions hidden (starts at 47.68s, 5.54s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 52.51s
-      [CHECK] Actual rendered file duration (ffprobe): 52.541667s
-[4/4] Done. Final video: output/ENGINEER_Why_don_t_bridges_touch_their_pillars__short.mp4
-      Platform-specific captions saved: output/ENGINEER_Why_don_t_bridges_touch_their_pillars__short_captions.txt
+      Expected final duration before render: 50.82s
+      [CHECK] Actual rendered file duration (ffprobe): 50.833333s
+[4/4] Done. Final video: output/ENGINEER_Why_do_tunnels_have_a_curved_roof__short.mp4
+      Platform-specific captions saved: output/ENGINEER_Why_do_tunnels_have_a_curved_roof__short_captions.txt
       Pollinations attempt 1/3...
-      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/thumbnail.png
-      [OK] Removed bottom-right watermark: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/thumbnail.png
-      [OK] Title text drawn: BRIDGE SECRETS
-      [OK] Thumbnail generated: output/tmp_ENGINEER_Why_don_t_bridges_touch_their_pillars__short/thumbnail.png
-      [OK] Thumbnail copy saved: output/ENGINEER_Why_don_t_bridges_touch_their_pillars__short_thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=tCzqvwuNbxo
-      [OK] Thumbnail set for tCzqvwuNbxo
+      [OK] Pollinations image saved: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/thumbnail.png
+      [OK] Title text drawn: CURVED ROOF
+      [OK] Thumbnail generated: output/tmp_ENGINEER_Why_do_tunnels_have_a_curved_roof__short/thumbnail.png
+      [OK] Thumbnail copy saved: output/ENGINEER_Why_do_tunnels_have_a_curved_roof__short_thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=M4E1Z3-5bo8
+      [OK] Thumbnail set for M4E1Z3-5bo8
       [OK] Thumbnail check: live thumbnail matches ours (diff 0.1)
-      [!] First comment failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
-      [OK] Added tCzqvwuNbxo to playlist 'Accidental Inventions'
+      [OK] Published M4E1Z3-5bo8 as public after the thumbnail check.
+      [OK] First comment posted for M4E1Z3-5bo8
+      [OK] Added M4E1Z3-5bo8 to playlist 'Accidental Inventions'
       Logged to video_manifest.json for performance tracking.
