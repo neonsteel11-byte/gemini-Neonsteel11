@@ -15,9 +15,10 @@ This module copies that loop for YouTube Shorts:
   report - print the ranking, so the run log is the growth report
 
 YouTube has no "trial" posts for Shorts, so each variant is a normal public
-Short. Each one is a new render, not a re-upload of the same file. One variant
-per day at most, to stay inside the YouTube API quota and to keep the channel
-from looking like spam.
+Short. Each one is a new render, not a re-upload of the same file. The
+workflow runs twice a day (13:00 and 19:00 UTC), and this loop makes one
+variant per run, so up to 2 variants a day. The quota cost is small: about
+205 units per Short out of 10,000 a day, and 1 of the 100 upload calls.
 
 Run:  python -m scripts.buzzfy --dry-run   (read stats, print the plan)
       python -m scripts.buzzfy             (check 1/3/7-day stats, post one variant)
@@ -41,7 +42,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MAX_AGE_DAYS = 730           # Buzzfy looks at the last 24 months of posts
 MIN_AGE_DAYS = 3             # let a new Short collect views before it is a parent
 MIN_PARENT_VIEWS = int(os.getenv("BUZZFY_MIN_VIEWS", "20"))
-MAX_PER_DAY = int(os.getenv("BUZZFY_MAX_PER_DAY", "1"))
+MAX_PER_DAY = int(os.getenv("BUZZFY_MAX_PER_DAY", "2"))
 MAX_GENERATION = 2           # a winner is re-edited once; no endless loop
 MAX_VARIANTS_PER_PARENT = 3
 CHECK_DAYS = (1, 3, 7)
