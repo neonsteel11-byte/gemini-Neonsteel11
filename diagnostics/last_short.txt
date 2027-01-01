@@ -1,73 +1,76 @@
-[1/4] Generating script for 'LISTICLE:How Christmas Trees Get Their Perfect Shape' (short)...
-      Listicle mode: How Christmas Trees Get Their Perfect Shape
-      Calling Groq API for single-story short (attempt 1/2)...
-      [OK] Single-story script generated: Wilhelm Lorenz's artificial Christmas tree (5 scenes)
-      Title: How a broken wire created the perfect fake tree
-      Visual seed: 118956
+[1/4] Generating script for 'INVENTION:Bubble Gum:Walter Diemer' (short)...
+      Invention mode: Bubble Gum by Walter Diemer
+      Calling Groq API...
+      [DEBUG] Groq HTTP status: 200
+      [OK] Script generated: 5 scenes
+      [!] No real photo of Walter Diemer - will use cartoon portrait
+      Title: Bubble Gum Invented by Walter Diemer in 1928 at Fleer
+      Visual seed: 966062
       Scenes: 5
 [2/4] Generating voiceover + images per scene...
       scene 1/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 22 word timings captured
-      scene 1 audio duration: 10.30s
+      Voice: Edge TTS, 24 word timings captured
+      scene 1 audio duration: 10.78s
       scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/image_0.png
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/image_0.png
+      [OK] Generated portrait image of inventor for Scene 1
       scene 2/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 2 audio duration: 6.22s
+      Voice: Edge TTS, 19 word timings captured
+      scene 2 audio duration: 6.89s
       scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/image_1.png
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/image_1.png
       scene 3/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 3 audio duration: 7.85s
+      Voice: Edge TTS, 18 word timings captured
+      scene 3 audio duration: 6.10s
       scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/image_2.png
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/image_2.png
       scene 4/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 19 word timings captured
-      scene 4 audio duration: 9.07s
+      Voice: Edge TTS, 23 word timings captured
+      scene 4 audio duration: 7.70s
       scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/image_3.png
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/image_3.png
       scene 5/5: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 5 audio duration: 7.20s
+      Voice: Edge TTS, 20 word timings captured
+      scene 5 audio duration: 9.31s
       scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/image_4.png
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/image_4.png
       Generating subscribe call-to-action scene (with end screen)...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 14 word timings captured
-      End-screen card: XJSguwbH8HA ('8 Accidental Inventions You’ll Never Guess')
+      End-screen card: 9zXYUEH6Qwc ('Penicillin 1928: Mold, Mess, Miracle')
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1361).
 [3/4] Assembling final video...
-      [OK] Scene 6: captions hidden (starts at 42.64s, 5.54s long)
+      [OK] Scene 6: captions hidden (starts at 42.78s, 5.54s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 45.78s
-      [CHECK] Actual rendered file duration (ffprobe): 45.791667s
-[4/4] Done. Final video: output/LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short.mp4
-      Platform-specific captions saved: output/LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short_captions.txt
-      [OK] Cloudflare FLUX image saved: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/thumbnail.png
-      [OK] Title text drawn: ACCIDENTAL TREE
-      [OK] Thumbnail generated: output/tmp_LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short/thumbnail.png
-      [OK] Thumbnail copy saved: output/LISTICLE_How_Christmas_Trees_Get_Their_Perfect_Shape_short_thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=wFUWMew9zKY
-      [OK] Thumbnail set for wFUWMew9zKY
+      Expected final duration before render: 45.92s
+      [CHECK] Actual rendered file duration (ffprobe): 45.958333s
+[4/4] Done. Final video: output/INVENTION_Bubble_Gum_Walter_Diemer_short.mp4
+      Platform-specific captions saved: output/INVENTION_Bubble_Gum_Walter_Diemer_short_captions.txt
+      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/thumbnail.png
+      [OK] Title text drawn: BUBBLE GUM FACT
+      [OK] Thumbnail generated: output/tmp_INVENTION_Bubble_Gum_Walter_Diemer_short/thumbnail.png
+      [OK] Thumbnail copy saved: output/INVENTION_Bubble_Gum_Walter_Diemer_short_thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=Zv9V2JabX9o
+      [OK] Thumbnail set for Zv9V2JabX9o
       [OK] Thumbnail check: live thumbnail matches ours (diff 0.2)
-      [OK] Published wFUWMew9zKY as public after the thumbnail check.
-      [OK] First comment posted for wFUWMew9zKY
-      [OK] Added wFUWMew9zKY to playlist 'Accidental Inventions'
+      [OK] Published Zv9V2JabX9o as public after the thumbnail check.
+      [!] First comment failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
+      [OK] Added Zv9V2JabX9o to playlist 'Food Mistakes'
       Logged to video_manifest.json for performance tracking.
