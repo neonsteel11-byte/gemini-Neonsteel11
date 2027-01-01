@@ -2,8 +2,11 @@ name: Shorts Automation
 on:
   workflow_dispatch:
   schedule:
-    # Mon, Wed, Fri at 12:00 UTC - three Shorts from this week's story
-    - cron: '0 12 * * 1,3,5'
+    # Three fresh Shorts a day: 06:00, 11:00 and 16:00 UTC. Each run picks a
+    # new topic from scripts/pick_company.py (all-time no-repeat).
+    - cron: '0 6 * * *'
+    - cron: '0 11 * * *'
+    - cron: '0 16 * * *'
 
 jobs:
   build-and-run:
@@ -29,7 +32,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          COMPANY=$(python scripts/weekly_story.py short)
+          COMPANY=$(python scripts/pick_company.py short)
           echo "company=$COMPANY" >> "$GITHUB_OUTPUT"
           echo "Selected: $COMPANY"
       
