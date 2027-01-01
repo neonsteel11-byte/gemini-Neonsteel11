@@ -1,12 +1,14 @@
       Buzzfy loop for Accidental Genius Shorts (dry run: True)
+      Daily cap: 2
+      y3CunzHbz9A (gen 1) day 3: 9 views, 0 likes, 1 comments
       Next variant: parent D2Y4ebPUbC8 'How the Modern Umbrella Was Born' -> generation 1
       Topic arg: INVENTION:Umbrella:Samuel Fox
-      Sticker: "Did they really invent umbrellas for rain?"
+      Sticker: "Who invented the first modern umbrella?"
       [dry run] Would render and upload this Short now. No upload made.
       ---- Buzzfy report ----
       Parents in pool: 59 | Variants: 4
       FImYds4jDUE |   841 views | pace 52.17/7d | done | The Mistake That Turned Into Slinky | g1:pending(2v d3)
-      mBPv5QVLgrc |   636 views | pace 49.58/7d | done | The Mistake That Turned Into Super Glue | g1:pending(7v d1)
+      mBPv5QVLgrc |   636 views | pace 49.58/7d | done | The Mistake That Turned Into Super Glue | g1:pending(9v d3)
       VSGwD8xq6OY |   347 views | pace 30.83/7d | done | The Mistake That Turned Into Chewing Gum | g1:pending(12v d1)
       T_t3kHqYpyQ |   271 views | pace 69.3/7d | done | How Tea Bags Started as an Accident | g1:pending
       D2Y4ebPUbC8 |   261 views | pace 18.12/7d | next g1 | How the Modern Umbrella Was Born
@@ -14,7 +16,7 @@
       Oc6u6GfNRfA |   235 views | pace 31.78/7d | next g1 | The Mistake That Turned Into Potato Chips
       PExmHk7zDuk |   213 views | pace 13.1/7d | next g1 | You Use This Every Day and Never Knew Its Prison O
       variant sa-2sDFqmTo | gen 1 | of FImYds4jDUE | pending | d1=2 d3=2
-      variant y3CunzHbz9A | gen 1 | of mBPv5QVLgrc | pending | d1=7
+      variant y3CunzHbz9A | gen 1 | of mBPv5QVLgrc | pending | d1=7 d3=9
       variant ZKgZHKsAr6Y | gen 1 | of VSGwD8xq6OY | pending | d1=12
       variant dcNKhqDiWhw | gen 1 | of T_t3kHqYpyQ | pending | no checks yet
       Dry run: no state saved, nothing uploaded.
