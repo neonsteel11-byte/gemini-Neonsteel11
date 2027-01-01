@@ -11,7 +11,8 @@ on:
         required: false
         default: "public"
   schedule:
-    - cron: '0 12 * * 2'
+    # Daily at 08:00 UTC, to get 6 Shorts a day in total.
+    - cron: '0 8 * * *'
 
 jobs:
   build-and-run:
@@ -37,7 +38,7 @@ jobs:
           if [ -n "${{ github.event.inputs.topic }}" ]; then
             echo "topic=${{ github.event.inputs.topic }}" >> "$GITHUB_OUTPUT"
           else
-            TOPIC=$(python -c "import json,random; print(random.choice(json.load(open('mapstory_topics.json'))))")
+            TOPIC=$(python scripts/pick_topic.py mapstory_topics.json)
             echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
           fi
           echo "Selected: ${{ steps.pick_topic.outputs.topic }}"
