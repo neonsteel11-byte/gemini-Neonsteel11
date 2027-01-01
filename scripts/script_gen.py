@@ -186,55 +186,70 @@ Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 
 Every scene MUST include narration, image_prompt, and on_screen_text. Do not skip any field. Do not include the words "scene 1" or scene numbers anywhere in narration text."""
 
-    try:
-        print(f"      Calling Groq API...")
-        resp = _post_with_retry(GROQ_URL,
-            headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
-            json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
-                  "temperature": 0.9, "response_format": {"type": "json_object"}},
-            timeout=90)
+    note = ""
+    for attempt in range(3 if video_type == "long" else 1):
+        try:
+            print(f"      Calling Groq API...")
+            resp = _post_with_retry(GROQ_URL,
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt + note}],
+                      "temperature": 0.9, "response_format": {"type": "json_object"}},
+                timeout=90)
 
-        resp_data = resp.json()
-        print(f"      [DEBUG] Groq HTTP status: {resp.status_code}")
-        if "choices" not in resp_data or len(resp_data.get("choices", [])) == 0:
-            print(f"      [DEBUG] Groq response missing choices. Full response: {str(resp_data)[:500]}")
-        if "choices" in resp_data and len(resp_data["choices"]) > 0:
-            data = json.loads(resp_data["choices"][0]["message"]["content"])
-            data.setdefault("scenes", [])
+            resp_data = resp.json()
+            print(f"      [DEBUG] Groq HTTP status: {resp.status_code}")
+            if "choices" not in resp_data or len(resp_data.get("choices", [])) == 0:
+                print(f"      [DEBUG] Groq response missing choices. Full response: {str(resp_data)[:500]}")
+            if "choices" in resp_data and len(resp_data["choices"]) > 0:
+                data = json.loads(resp_data["choices"][0]["message"]["content"])
+                data.setdefault("scenes", [])
 
-            for idx, scene in enumerate(data["scenes"]):
-                scene.setdefault("narration", f"Here is another important fact about {invention}.")
-                scene.setdefault("image_prompt", f"cartoon illustration of {invention}, bright colors")
-                scene.setdefault("on_screen_text", "")
+                for idx, scene in enumerate(data["scenes"]):
+                    scene.setdefault("narration", f"Here is another important fact about {invention}.")
+                    scene.setdefault("image_prompt", f"cartoon illustration of {invention}, bright colors")
+                    scene.setdefault("on_screen_text", "")
 
-            while len(data["scenes"]) < min_scenes:
-                data["scenes"].append({
-                    "narration": f"The impact of {invention} on modern life is undeniable and massive.",
-                    "image_prompt": f"cartoon showing {invention} being used worldwide",
-                    "on_screen_text": "Global Impact"
-                })
+                while len(data["scenes"]) < min_scenes:
+                    data["scenes"].append({
+                        "narration": f"The impact of {invention} on modern life is undeniable and massive.",
+                        "image_prompt": f"cartoon showing {invention} being used worldwide",
+                        "on_screen_text": "Global Impact"
+                    })
 
-            data.setdefault("title_variants", [
-                f"The ${invention} Mistake That Changed Everything",
-                f"Why {invention} Almost Never Existed",
-                f"{inventor} Was Trying to Fix Something Else"
-            ])
-            data.setdefault("description", f"Discover the hidden history of {invention}.")
-            data.setdefault("thumbnail_text", "DID YOU KNOW?")
-            data.setdefault("hook", f"{invention} started as a total mistake.")
-            data.setdefault("company", invention)
-            data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#geography", "#maps"])
-            data.setdefault("seo_tags", [invention, "history"])
-            _clean_title_variants(data, [
-                f"How a Mistake Gave Us {invention}",
-                f"The Accidental Mistake That Gave Us {invention}",
-                f"{invention} Was an Accident -- Here Is the Real Story",
-            ])
+                if video_type == "long":
+                    # A real long-form video needs about 1,000 words (5+ minutes).
+                    # Without this check the model wrote ~30 words per scene and
+                    # a 3-minute video went out as "long-form".
+                    _words = [len(str(sc.get("narration") or "").split()) for sc in data["scenes"]]
+                    _total = sum(_words)
+                    if _total < 1000 or min(_words) < 55:
+                        note = (f"\n\nYour last reply was rejected: it had {_total} words in total, and at least "
+                                "one scene had fewer than 55 words. Write 15-18 scenes with 80-110 words of "
+                                "narration in EACH scene. Every scene needs real facts and full sentences.")
+                        print(f"      [!] Long script rejected: {_total} words, shortest scene {min(_words)}; asking again.")
+                        continue
 
-            print(f"      [OK] Script generated: {len(data['scenes'])} scenes")
-            return data
-    except Exception as e:
-        print(f"      [!] API Error: {e}")
+                data.setdefault("title_variants", [
+                    f"The ${invention} Mistake That Changed Everything",
+                    f"Why {invention} Almost Never Existed",
+                    f"{inventor} Was Trying to Fix Something Else"
+                ])
+                data.setdefault("description", f"Discover the hidden history of {invention}.")
+                data.setdefault("thumbnail_text", "DID YOU KNOW?")
+                data.setdefault("hook", f"{invention} started as a total mistake.")
+                data.setdefault("company", invention)
+                data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#geography", "#maps"])
+                data.setdefault("seo_tags", [invention, "history"])
+                _clean_title_variants(data, [
+                    f"How a Mistake Gave Us {invention}",
+                    f"The Accidental Mistake That Gave Us {invention}",
+                    f"{invention} Was an Accident -- Here Is the Real Story",
+                ])
+
+                print(f"      [OK] Script generated: {len(data['scenes'])} scenes")
+                return data
+        except Exception as e:
+            print(f"      [!] API Error: {e}")
 
     print("      [!] Using dynamic fallback...")
 
@@ -370,6 +385,13 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
                     "image_prompt": f"realistic detailed illustration related to {topic}",
                     "on_screen_text": "Still Relevant Today"
                 })
+            if video_type == "long":
+                # A real long-form video needs about 1,000 words (5+ minutes).
+                _words = [len(str(sc.get("narration") or "").split()) for sc in data["scenes"]]
+                _total = sum(_words)
+                if _total < 1000 or min(_words) < 55:
+                    raise RuntimeError(f"Long story script is too short ({_total} words, shortest scene "
+                                       f"{min(_words)}); refusing to publish it as long-form")
             data.setdefault("title_variants", [f"The Wild True Story Behind This"])
             data.setdefault("description", f"The surprising true story: {topic}.")
             data.setdefault("thumbnail_text", "TRUE STORY")
