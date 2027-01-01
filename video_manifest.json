@@ -5735,5 +5735,41 @@
     "duration_seconds": 176.712,
     "funnel_link_ok": false,
     "thumbnail_text": "PENICILLIN DISCOVERY"
+  },
+  {
+    "video_id": "82vklJiO5V4",
+    "company": "Why Kaliningrad belongs to Russia",
+    "video_type": "short",
+    "uploaded_at": "2027-01-01T16:21:44.315209+00:00",
+    "title_variants": [
+      "Kaliningrad's 1945 annexation explained",
+      "Kaliningrad belongs to Russia since 1945",
+      "Kaliningrad is Russia's only Baltic exclave"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts",
+      "#maps",
+      "#geography"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "mapstory",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": false,
+    "watermark_removed": true,
+    "thumb_subject": "Why Kaliningrad belongs to Russia",
+    "hook": "Kaliningrad's Russian roots date back to 1945",
+    "duration_seconds": 56.08800000000001,
+    "funnel_link_ok": true,
+    "thumbnail_text": "RUSSIAN CLAIM",
+    "funnel_video_id": "9zXYUEH6Qwc"
   }
 ]
