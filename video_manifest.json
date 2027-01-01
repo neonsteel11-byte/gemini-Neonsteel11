@@ -5249,8 +5249,8 @@
       "#facts",
       "#allages"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "unlisted",
     "requested_privacy": "public",
     "auto_published": false,
@@ -5280,8 +5280,8 @@
       "#facts",
       "#allages"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "public",
     "auto_published": false,
@@ -5307,8 +5307,8 @@
       "#shorts",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "unlisted",
     "requested_privacy": "public",
     "auto_published": false,
@@ -5337,8 +5337,8 @@
       "#shorts",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 1,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "public",
     "auto_published": false,
