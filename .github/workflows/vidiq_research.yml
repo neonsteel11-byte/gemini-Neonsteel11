@@ -4,6 +4,9 @@ name: vidIQ Keyword Research
 # VIDIQ_API_KEY secret. Each keyword costs about 5 vidIQ credits, so the
 # weekly run asks for 3 keywords (about 65 credits a month, Free plan: 150).
 on:
+  schedule:
+    # Weekly on Monday at 07:00 UTC.
+    - cron: '0 7 * * 1'
   workflow_dispatch:
     inputs:
       keywords:
