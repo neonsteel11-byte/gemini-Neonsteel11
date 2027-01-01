@@ -449,6 +449,7 @@ def report(state):
 def main():
     dry = ("--dry-run" in sys.argv) or os.getenv("DRY_RUN", "0").lower() in ("1", "true", "yes")
     print(f"      Buzzfy loop for Accidental Genius Shorts (dry run: {dry})")
+    print(f"      Daily cap: {MAX_PER_DAY}")
     if not os.path.exists(MANIFEST_PATH):
         print("      No manifest found -- nothing to do.")
         return
