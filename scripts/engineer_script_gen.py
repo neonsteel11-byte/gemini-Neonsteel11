@@ -175,37 +175,55 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
     min_scenes = 15 if long_mode else 5
     max_scenes = 18 if long_mode else 5
     default_prompt = (f"3D render of {topic}, Blender style, isometric view, soft studio lighting")
-    try:
-        print("      Calling Groq API for engineer story...")
-        resp = _post_with_retry(GROQ_URL,
-            headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
-            json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}],
-                  "temperature": 0.8, "response_format": {"type": "json_object"}},
-            timeout=90)
-        resp_data = resp.json()
-        if "choices" in resp_data and len(resp_data["choices"]) > 0:
-            data = json.loads(resp_data["choices"][0]["message"]["content"])
-            data.setdefault("scenes", [])
-            for idx, sc in enumerate(data["scenes"]):
-                sc.setdefault("narration", f"Here is a fact about {topic}.")
-                sc.setdefault("image_prompt", default_prompt)
-                sc.setdefault("on_screen_text", "")
-            while len(data["scenes"]) < min_scenes:
-                data["scenes"].append({"narration": f"The story of {topic} keeps teaching us today.",
-                                      "image_prompt": default_prompt,
-                                      "on_screen_text": "The lesson"})
-            data["scenes"] = data["scenes"][:max_scenes]
-            data.setdefault("title_variants", [f"{str(topic).strip().rstrip('?.! ')}: How It Works"])
-            data.setdefault("description", f"How {topic} really works, in 3D.")
-            data.setdefault("thumbnail_text", "HOW IT WORKS")
-            data.setdefault("hook", f"{topic} has a hidden reason.")
-            data.setdefault("company", topic)
-            data.setdefault("hashtags", ["#shorts", "#engineering", "#facts", "#3d", "#accidentalgenius"])
-            data.setdefault("seo_tags", [topic, "engineering", "facts"])
-            print(f"      [OK] Engineer script generated: {len(data['scenes'])} scenes")
-            return data
-    except Exception as e:
-        print(f"      [!] Engineer API Error: {e}")
+    note = ""
+    for attempt in range(3 if long_mode else 1):
+        try:
+            print(f"      Calling Groq API for engineer story{' (attempt %d/3)' % (attempt + 1) if long_mode else ''}...")
+            resp = _post_with_retry(GROQ_URL,
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt + note}],
+                      "temperature": 0.8, "response_format": {"type": "json_object"}},
+                timeout=90)
+            resp_data = resp.json()
+            if "choices" in resp_data and len(resp_data["choices"]) > 0:
+                data = json.loads(resp_data["choices"][0]["message"]["content"])
+                data.setdefault("scenes", [])
+                for idx, sc in enumerate(data["scenes"]):
+                    sc.setdefault("narration", f"Here is a fact about {topic}.")
+                    sc.setdefault("image_prompt", default_prompt)
+                    sc.setdefault("on_screen_text", "")
+                while len(data["scenes"]) < min_scenes:
+                    data["scenes"].append({"narration": f"The story of {topic} keeps teaching us today.",
+                                          "image_prompt": default_prompt,
+                                          "on_screen_text": "The lesson"})
+                data["scenes"] = data["scenes"][:max_scenes]
+                if long_mode:
+                    # A real long-form video needs about 1,000 words (5+ minutes).
+                    # The old check only counted scenes, so a 150-second video
+                    # went out as "long-form" with about 30 words per scene.
+                    words = [len(str(sc.get("narration") or "").split()) for sc in data["scenes"]]
+                    total = sum(words)
+                    if total < 1000 or min(words) < 55:
+                        note = (f"\n\nYour last reply was rejected: it had {total} words in total, and at least "
+                                "one scene had fewer than 55 words. Write 15-18 scenes with 70-100 words of "
+                                "narration in EACH scene. Every scene needs a real fact and full sentences.")
+                        print(f"      [!] Engineer long script rejected: {total} words, shortest scene {min(words)}; asking again.")
+                        continue
+                data.setdefault("title_variants", [f"{str(topic).strip().rstrip('?.! ')}: How It Works"])
+                data.setdefault("description", f"How {topic} really works, in 3D.")
+                data.setdefault("thumbnail_text", "HOW IT WORKS")
+                data.setdefault("hook", f"{topic} has a hidden reason.")
+                data.setdefault("company", topic)
+                data.setdefault("hashtags", ["#shorts", "#engineering", "#facts", "#3d", "#accidentalgenius"])
+                data.setdefault("seo_tags", [topic, "engineering", "facts"])
+                print(f"      [OK] Engineer script generated: {len(data['scenes'])} scenes")
+                return data
+        except Exception as e:
+            print(f"      [!] Engineer API Error: {e}")
+
+    if long_mode:
+        # Do not upload a 2-minute video as long-form. Stop instead.
+        raise RuntimeError("Engineer long script failed the length check (need 1000+ words); no video uploaded.")
 
     print("      [!] Using fallback engineer story...")
     safe_topic = str(topic or "").strip() or "this idea"

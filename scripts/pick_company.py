@@ -103,6 +103,16 @@ TOPICS = [
     "LISTICLE:Ancient Technologies That Still Amaze Scientists",
     "LISTICLE:Happy Accidents That Changed Science",
     "LISTICLE:Simple Drawings That Made History",
+    # Mass-appeal topics: world-famous everyday things with a big surprise.
+    # Viewers already know and use these, so the story is easy to click.
+    "INVENTION:Ice Cream Cone:Ernest Hamwi",
+    "INVENTION:Bubble Gum:Walter Diemer",
+    "INVENTION:Kevlar:Stephanie Kwolek",
+    "INVENTION:Radar:Robert Watson-Watt",
+    "INVENTION:Gorilla Glass:Corning Scientists",
+    "INVENTION:Inkjet Printer:Ichiro Endo",
+    "LISTICLE:Everyday Foods That Were Invented by Accident",
+    "LISTICLE:Things That Only Exist Because of a Mistake",
 ]
 
 # Long-form gets its OWN dedicated pool of unique, narrative-driven historical
@@ -155,6 +165,33 @@ LONGFORM_TOPICS = [
     "LISTICLE:Forgotten Inventors Who Changed the World",
     "LISTICLE:Cheap Designs That Made Millions",
     "LISTICLE:Ancient Technologies That Still Amaze Scientists",
+    # Long-form uses the same famous mistake-origin stories that give the
+    # Shorts their best views, expanded into one full deep-dive episode.
+    "INVENTION:Ice Cream Cone:Ernest Hamwi",
+    "INVENTION:Bubble Gum:Walter Diemer",
+    "INVENTION:Kevlar:Stephanie Kwolek",
+    "INVENTION:Radar:Robert Watson-Watt",
+    "INVENTION:Gorilla Glass:Corning Scientists",
+    "INVENTION:Inkjet Printer:Ichiro Endo",
+]
+
+# Long-form picks these famous accidental-invention deep dives first. They use
+# the same theme that gives the Shorts their best views.
+LONG_PRIORITY = [
+    "INVENTION:Ice Cream Cone:Ernest Hamwi",
+    "INVENTION:Bubble Gum:Walter Diemer",
+    "INVENTION:Kevlar:Stephanie Kwolek",
+    "INVENTION:Radar:Robert Watson-Watt",
+    "INVENTION:Gorilla Glass:Corning Scientists",
+    "INVENTION:Inkjet Printer:Ichiro Endo",
+    "INVENTION:Penicillin:Alexander Fleming",
+    "INVENTION:X-Rays:Wilhelm Roentgen",
+    "INVENTION:Stainless Steel:Harry Brearley",
+    "INVENTION:Matches:John Walker",
+    "INVENTION:Toothbrush:William Addis",
+    "INVENTION:Paper Clip:Johan Vaaler",
+    "INVENTION:Rubber Band:Stephen Perry",
+    "INVENTION:Safety Glass:Edouard Benedictus",
 ]
 
 
@@ -292,13 +329,15 @@ def _brainstorm_new_topic(video_type, used_names):
     if not GROQ_API_KEY:
         return None
     if video_type == "long":
-        ask = ("a bizarre, little-known true historical WAR or conflict (in the style of The Great Emu War, "
-               "The Cod Wars, The Pig War), OR a famous machine, tool or everyday object that was invented by "
-               "accident in a country other than the USA. The case must be real and well documented. "
+        ask = ("a famous everyday object that was invented completely by accident (something used in millions "
+               "of homes today), with a real, well-documented inventor, OR a famous true story with a big, "
+               "simple surprise. Famous and well known beats obscure. The case must be real. "
                "Return ONLY the event name, OR: Object Name | Inventor Full Name")
     else:
-        ask = ("a famous everyday object that was invented completely by accident, with a real, well-documented "
-               "inventor. The case must be real, with dates and facts that are easy to check. "
+        ask = ("a world-famous everyday object that was invented completely by accident (something viewers "
+               "already know and use, like chewing gum or bubble wrap), with a real, well-documented "
+               "inventor and one big simple surprise. No obscure or rarely used objects. The case must be "
+               "real, with dates and facts that are easy to check. "
                "Return ONLY: Object Name | Inventor Full Name")
     prompt = (f"Suggest ONE topic for a YouTube video about {ask}\n"
               f"Do not suggest any of these already-used topics: {', '.join(sorted(used_names)) or 'none yet'}.\n"
@@ -340,7 +379,9 @@ def pick_company(video_type="short"):
             return hot
 
     if video_type == "long":
-        pool = LONGFORM_TOPICS
+        # Prefer the famous mistake-origin deep dives. Wars stay as a backup.
+        priority = [t for t in LONG_PRIORITY if _norm(_short_name(t)) not in alltime_used]
+        pool = priority or LONGFORM_TOPICS
     else:
         # Shorts are mistake-origin stories only: accidental inventions
         # (INVENTION) and accident/error listicles (LISTICLE). HOWITWORKS has
