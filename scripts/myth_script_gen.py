@@ -55,11 +55,11 @@ def _fallback_titles(topic):
     base = t.rstrip("?.! ").strip() or "this myth"
     if _is_question(t):
         q = f"{base}?"
-        variants = [f"{q} 👑🤯", f"{q} 🤯", q]
+        variants = [q, f"{base}: What the Text Really Says"]
     else:
-        variants = [f"{base}: What It Really Means 👑🤯",
-                    f"What Does {base} Really Mean? 👑🤯",
-                    f"{base} 👑🤯 The Real Meaning"]
+        variants = [f"{base}: What It Really Means",
+                    f"What Does {base} Really Mean?",
+                    f"{base}: The Real Meaning"]
     out = []
     for v in variants:
         v = _trim_title(v)
@@ -188,7 +188,7 @@ Structure:
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
-  "title_variants": ["emoji curiosity title with 2-4 emojis, max 60 characters", "short title with emojis, max 60 characters", "title with emojis, max 60 characters"],
+  "title_variants": ["plain specific title naming the subject and what the text says, no emojis, max 60 characters", "plain title with a real detail from THIS story, no emojis, max 60 characters", "plain title with the main lesson from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line, 6-9 words, no greeting, no question",
@@ -208,7 +208,7 @@ Rules:
   bold serif title lettering, small taped icons. No modern objects. No text beyond the title.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Add 2-4 emojis.
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the subject and the real meaning. No emojis.
 Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
 
     try:

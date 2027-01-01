@@ -339,7 +339,13 @@ def pick_company(video_type="short"):
             _save_alltime_used(alltime_used, video_type)
             return hot
 
-    pool = LONGFORM_TOPICS if video_type == "long" else TOPICS
+    if video_type == "long":
+        pool = LONGFORM_TOPICS
+    else:
+        # Shorts are mistake-origin stories only: accidental inventions
+        # (INVENTION) and accident/error listicles (LISTICLE). HOWITWORKS has
+        # no mistake story, so it stays out of the Shorts pool.
+        pool = [t for t in TOPICS if not t.startswith("HOWITWORKS:")]
     available = [t for t in pool if _norm(_short_name(t)) not in alltime_used]
 
     if not available:

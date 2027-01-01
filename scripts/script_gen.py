@@ -1,6 +1,6 @@
 import json, os, re, sys, time, requests
 from config import GROQ_API_KEY, GROQ_MODEL
-from scripts.title_rules import MAX_TITLE_LEN, has_spelled_number, is_specific_title, norm_title
+from scripts.title_rules import MAX_TITLE_LEN, has_emoji, has_spelled_number, is_specific_title, is_template_title, norm_title
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MANIFEST_PATH = "video_manifest.json"
@@ -59,6 +59,9 @@ def _clean_title_variants(data, fallbacks):
         if not n or n in seen or n in existing:
             continue
         if has_spelled_number(t) or len(t) > MAX_TITLE_LEN:
+            continue
+        # Plain titles only: no emojis and no repeated 'You Use X Every Day' template.
+        if has_emoji(t) or is_template_title(t):
             continue
         # Drop empty titles like 'You Use This Every Day and Never Knew This'
         # when a specific title exists.
@@ -165,12 +168,12 @@ Facts to include (inventor): {facts or "(none available)"}
 Facts to include (invention): {info or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title a curiosity question or surprise, and add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why {invention} Exists 🛠️🤯 The Mistake That Made It'.
+Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title plain and specific: name the object and the real result or the mistake behind it, with a year, number or detail from THIS story. No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'. Examples: "A Teen's Mistake Created the Electric Guitar Pickup", "How a Mistake Made the World Better".
 Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["emoji curiosity title in the GeoGlobeTales style, e.g. 'Why {invention} Exists 🛠️🤯 The Mistake Behind It', max 60 characters", "short catchy title with 2-3 emojis about the surprising mistake that created {invention}, max 60 characters", "title with emojis built on the most surprising hidden fact from THIS story, max 60 characters"],
+  "title_variants": ["plain specific title that names {invention} and the mistake that created it, no emojis, max 60 characters", "plain title with a year, number or result from THIS story, no emojis, max 60 characters", "plain title built on the most surprising hidden fact from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line that makes the viewer stop scrolling: name the invention and its surprise in 6-9 words, no greeting, no question",
@@ -223,7 +226,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
             data.setdefault("hashtags", ["#shorts", "#facts", "#didyouknow", "#history", "#accidentalgenius", "#geography", "#maps"])
             data.setdefault("seo_tags", [invention, "history"])
             _clean_title_variants(data, [
-                f"You Use {invention} Every Day and Never Knew Its Wild Origin",
+                f"How a Mistake Gave Us {invention}",
                 f"The Accidental Mistake That Gave Us {invention}",
                 f"{invention} Was an Accident -- Here Is the Real Story",
             ])
@@ -289,7 +292,7 @@ Every scene MUST include narration, image_prompt, and on_screen_text. Do not ski
         _fi += 1
 
     return {
-        "title_variants": [f"You Use {invention} Every Day and Never Knew This", f"The Mistake That Turned Into {invention}", f"{invention}: The Billion-Dollar Accident"],
+        "title_variants": [f"How a Mistake Gave Us {invention}", f"The Mistake That Turned Into {invention}", f"{invention}: The Billion-Dollar Accident"],
         "description": f"Discover the hidden history of {invention} and how {inventor} created it by accident.",
         "thumbnail_text": "BY MISTAKE!",
         "company": invention,
@@ -322,12 +325,12 @@ Style: You are a clear, calm explainer. State facts directly and never hold info
 Facts to include: {facts or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title curious and specific to THIS story, and talk to the viewer. Add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why This War Happened ⚔️🤯 The Mistake Behind It'.
+Title rules: write all numbers as digits (never 'Hundred', 'Thousand', 'Million' as words). Keep each title at 65 characters or less. Make the title plain and specific to THIS story, and talk to the viewer: name the people, place and result. No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'.
 Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["emoji curiosity title in the GeoGlobeTales style with 2-4 emojis, e.g. 'Why This Happened ⚔️🤯 The Twist Behind It', max 65 characters", "short title with emojis built on a surprising fact from THIS story, max 65 characters", "title with emojis built on a contradiction or surprise from THIS story, max 65 characters"],
+  "title_variants": ["plain specific title that names the event and its result, no emojis, max 65 characters", "plain title built on a surprising fact from THIS story, no emojis, max 65 characters", "plain title built on a contradiction or surprise from THIS story, no emojis, max 65 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line that makes the viewer stop scrolling: name the strange event and its twist in 6-9 words, no greeting, no question",
@@ -464,13 +467,13 @@ Structure: 1) In the very first sentence, name the ONE item and say plainly what
 Style: You are a clear, calm explainer. State facts directly and never hold information back. NEVER tease or build suspense: no cliffhangers, no 'you won't believe', 'wait for it', 'nobody knew', 'most people don't know' or 'the twist', and do not end on a question. Every sentence must contain a concrete fact (a name, date, place, number, or how-it-works detail). Write like a warm, friendly human talking to a friend: use contractions, a light conversational tone, and an occasional small 'haha' or 'heh' only when something is genuinely funny. Keep it all-ages. Image rule: each image_prompt must describe a satellite-map view with a personified cartoon character (the ONE item with eyes, a mouth and arms) standing on the map, like a GeoGlobeTales Short: one big map, one big character, high contrast, no text, no watermark. Each image_prompt must show exactly what that scene's narration says.
 Accuracy rule: use ONLY real dates, names and numbers. If you are not sure of a detail, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title curious and talk to the viewer. Add 2-4 emojis (a topic emoji plus a surprise emoji like 🤯) with a short subtitle phrase, in the GeoGlobeTales style, e.g. 'Why {item} Exists 🛠️🤯 The Mistake Behind It'.
+Title rules: every title must name the ONE item. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title plain and specific: name the item and the mistake or result from THIS story, with a year, number or detail. No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'.
 Hook rules: the hook must work in the first 2 seconds. Name the ONE item and its surprise in 6-9 words. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
   "subject": "name of the ONE item you chose",
-  "title_variants": ["emoji curiosity title in the GeoGlobeTales style with 2-4 emojis, e.g. 'Why {item} Exists 🛠️🤯 The Mistake Behind It', max 60 characters", "short catchy title with emojis about the mistake that created the ONE item, max 60 characters", "title with emojis built on the most surprising hidden fact from THIS story, max 60 characters"],
+  "title_variants": ["plain specific title that names the ONE item and the mistake that created it, no emojis, max 60 characters", "plain title with a year, number or result from THIS story, no emojis, max 60 characters", "plain title built on the most surprising hidden fact from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "spoken opening line, 6-9 words, names the ONE item and its surprise, no greeting, no question",
@@ -528,9 +531,9 @@ Include exactly {num_scenes} scenes. Every scene MUST include narration, image_p
                     })
                     _pi += 1
                 subject_titles = [
-                    f"Why {subject} Exists 🛠️🤯 The Mistake Behind It"[:60],
-                    f"{subject}: The Accidental Invention 🤯"[:60],
-                    f"How {subject} Was Invented by Accident 🛠️"[:60],
+                    f"{subject}: The Accidental Invention"[:60],
+                    f"How {subject} Was Invented by Accident"[:60],
+                    f"The Mistake That Created {subject}"[:60],
                 ]
                 data.setdefault("title_variants", subject_titles)
                 data.setdefault("description", f"The true story of {subject} and the accident that created it.")
@@ -597,7 +600,7 @@ entry (their portrait or the specific object) for a cartoon illustration.
 Return ONLY valid JSON in EXACTLY this structure:
 {{
   "hook": "spoken opening line, 6-9 words, names the topic and its payoff, no greeting, no question, no 'in this video'",
-  "title_variants": ["emoji curiosity title with a number and 2-4 emojis, max 60 characters", "title using curiosity gap with emojis, max 60 characters", "title using contradiction with emojis, max 60 characters"],
+  "title_variants": ["plain specific title with a number, no emojis, max 60 characters", "plain title with a concrete detail from THIS topic, no emojis, max 60 characters", "plain title with a contradiction or surprise from THIS topic, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "short punchy thumbnail text",
   "hashtags": ["#shorts", "#facts"],

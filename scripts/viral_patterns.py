@@ -28,8 +28,6 @@ import re
 # (name, regex, example) -- the shapes that produced the outliers.
 PATTERNS = [
     ("this_is_what", r"^this is what .+ looked like", "This is what a baby stroller looked like in the 1920s"),
-    ("emoji_curiosity", r"why .+ [\U0001F1E0-\U0001F1FF\U0001F300-\U0001F9FF]", "Why Denmark Owns Greenland 🇩🇰🤯 World’s Largest Island 🇬🇱"),
-    ("emoji_curiosity2", r"[\U0001F1E0-\U0001F1FF].*[\U0001F300-\U0001F9FF]", "Why a honey tax sparked a war in 1839 🍯🤯"),
     ("this_is_a", r"^this is (a|an|the) ", "This is a Soviet-era garage key"),
     ("pov", r"^pov:", "POV: Scientists and Their Greatest Inventions"),
     ("how_x_gets", r"^how .+ (get|gets|got) ", "How Christmas Trees Get Their Perfect Shape"),
@@ -60,10 +58,10 @@ def pattern_hints():
         "- 'Ten ceramic bells at a Chilean winery are lowered into water'  (a number + a place + an action)",
         "- 'The Unusual Design of Soviet Keys'  (an unusual design)",
         "- 'Ancient Technology Makes These Water Bells Sing'  (ancient tech)",
-        "- 'Why Denmark Owns Greenland 🇩🇰🤯 World’s Largest Island 🇬🇱'  (question + flag emoji + surprise emoji + subtitle + flag emoji)",
-        "- 'Why a honey tax sparked a war in 1839 🍯🤯'  (question + topic emoji + surprise emoji)",
+        "- 'Why Denmark owns Greenland: the world's largest island'  (question + place + result)",
+        "- 'Why a honey tax sparked a war in 1839'  (question + object + year)",
         "Prefer a concrete object, a number, a price, a year, or a place over an abstract curiosity gap.",
-        "For Shorts, add 2-4 emojis (flags or topic emojis plus a surprise emoji like 🤯) and a short subtitle after them, like the GeoGlobeTales style.",
+        "Write plain titles with NO emojis and NO repeated template like 'You Use X Every Day'. Name the object and the result.",
     ]
     return "\n".join(lines)
 
@@ -78,13 +76,6 @@ def score_title(title):
             break
     # Reward concrete details (a year or a number) even when no outlier shape matches.
     if re.search(r"\b\d{4}\b", t) or re.search(r"\b\d+\b", t):
-        score += 1
-    # Reward emoji curiosity titles (GeoGlobeTales style).
-    import unicodedata
-    emoji_count = sum(1 for ch in (title or "") if unicodedata.category(ch).startswith("So"))
-    if emoji_count >= 2:
-        score += 2
-    if "why" in t and emoji_count >= 1:
         score += 1
     for w in WEAK_WORDS:
         if w in t:

@@ -380,6 +380,17 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     video_seed = random.randint(1, 999999)
     script.setdefault('title_variants', [f"{script.get('company', company)} #shorts"])
     try:
+        from scripts.title_rules import strip_emoji
+        _plain = []
+        for _t in script.get('title_variants', []):
+            _p = strip_emoji(_t)
+            if _p and _p not in _plain:
+                _plain.append(_p)
+        if _plain:
+            script['title_variants'] = _plain
+    except Exception:
+        pass
+    try:
         from scripts.viral_patterns import best_title
         _best = best_title(script.get('title_variants', []))
         if _best and _best != script['title_variants'][0]:

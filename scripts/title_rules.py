@@ -5,6 +5,7 @@ Bad titles spell out large numbers: "Four Hundred Fifty Thousand Hours...",
 Digits with a unit are fine: "$4 Billion", "2 Million", "10,000", "150".
 """
 import re
+import unicodedata
 
 MAX_TITLE_LEN = 85
 
@@ -132,6 +133,30 @@ invention inventions create created creating people someone something anyone
 everything nothing give gives gave take takes took look looks want wants need
 needs ever still even back found find way ways almost failed
 """.split())
+
+
+_TEMPLATE_RE = re.compile(
+    r"\byou\s+(use|wear|touch|see|eat|hold)\b.*\b(every\s*day|everyday|daily)\b", re.I)
+
+
+def has_emoji(title):
+    """True when the title has an emoji or symbol character."""
+    return any(unicodedata.category(ch) in ("So", "Sk") for ch in str(title or ""))
+
+
+def strip_emoji(title):
+    """Remove emoji characters and tidy the spaces left behind."""
+    keep = []
+    for ch in str(title or ""):
+        if unicodedata.category(ch) in ("So", "Sk") or ch in "\u200d\ufe0f\u20e3":
+            continue
+        keep.append(ch)
+    return re.sub(r"\s+", " ", "".join(keep)).strip()
+
+
+def is_template_title(title):
+    """True for the repeated 'You Use X Every Day' title template."""
+    return bool(_TEMPLATE_RE.search(str(title or "")))
 
 
 def is_specific_title(title):

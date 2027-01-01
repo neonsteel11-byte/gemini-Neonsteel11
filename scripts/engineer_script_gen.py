@@ -147,7 +147,7 @@ Structure:
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
-  "title_variants": ["emoji curiosity title with 2-4 emojis, max 60 characters", "short title with emojis, max 60 characters", "title with emojis, max 60 characters"],
+  "title_variants": ["plain specific title naming the structure or machine and the reason, no emojis, max 60 characters", "plain title with a real number or part from THIS story, no emojis, max 60 characters", "plain title with the main surprise from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line, 6-9 words, no greeting, no question",
@@ -169,7 +169,7 @@ Rules:
   simple background, no text, no logos. Show the real parts named in the narration.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Add 2-4 emojis.
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the structure or machine and the real reason. No emojis.
 Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
 
     min_scenes = 15 if long_mode else 5
@@ -195,7 +195,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
                                       "image_prompt": default_prompt,
                                       "on_screen_text": "The lesson"})
             data["scenes"] = data["scenes"][:max_scenes]
-            data.setdefault("title_variants", [f"Why {topic}? 🌉🤯 The 3D Answer"])
+            data.setdefault("title_variants", [f"{str(topic).strip().rstrip('?.! ')}: How It Works"])
             data.setdefault("description", f"How {topic} really works, in 3D.")
             data.setdefault("thumbnail_text", "HOW IT WORKS")
             data.setdefault("hook", f"{topic} has a hidden reason.")
@@ -233,9 +233,9 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
     if long_mode:
         hashtags = ["#engineering", "#facts", "#3d", "#accidentalgenius"]
     return {
-        "title_variants": [f"Why {safe_topic}? 🌉🤯 The 3D Answer",
-                           f"{safe_topic} 🌉🤯 How It Really Works",
-                           f"What {safe_topic} Really Means 🌉🤯"],
+        "title_variants": [f"{safe_topic.rstrip('?.! ')}: How It Works",
+                           f"{safe_topic.rstrip('?.! ')}: The Simple Answer",
+                           f"The Reason Behind {safe_topic.rstrip('?.! ')}"],
         "description": f"How {safe_topic} really works, in 3D.",
         "thumbnail_text": "HOW IT WORKS",
         "hook": f"{safe_topic} has a hidden reason.",

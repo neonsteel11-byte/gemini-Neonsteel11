@@ -89,7 +89,7 @@ Scene 1 must hook in the first 2 seconds.
 
 Return ONLY valid JSON in EXACTLY this structure:
 {{
-  "title_variants": ["emoji curiosity title with 2-4 emojis, max 60 characters", "short title with emojis, max 60 characters", "title with emojis, max 60 characters"],
+  "title_variants": ["plain specific title naming the place and the result, no emojis, max 60 characters", "plain title with a year or number from THIS story, no emojis, max 60 characters", "plain title with a surprising fact from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
   "hook": "short spoken opening line, 6-9 words, no greeting, no question",
@@ -110,7 +110,7 @@ Rules:
 - All ages. No kid signals.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Add 2-4 emojis (topic emoji + surprise emoji like 🤯) with a short subtitle phrase, GeoGlobeTales style, e.g. 'Why Denmark Owns Greenland 🇩🇰🤯 World's Largest Island 🇬🇱'.
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the country and the real result, with a year or number from THIS story. No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'.
 Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
 
     try:
@@ -137,7 +137,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
                                       "pointer_to": None, "narration": "Denmark still owns Greenland today.",
                                       "on_screen_text": "Denmark", "image_prompt": "map of Denmark"})
             data["scenes"] = data["scenes"][:6]
-            data.setdefault("title_variants", [f"Why {topic} 🌍🤯 The Map Story"])
+            data.setdefault("title_variants", [f"{topic}: The Map Story"])
             data.setdefault("description", f"The map story: {topic}.")
             data.setdefault("thumbnail_text", "THE MAP STORY")
             data.setdefault("hook", f"The map tells a strange story.")
@@ -171,7 +171,7 @@ Hook rules: works in first 2 seconds. No greetings, no 'in this video', no quest
          "image_prompt": "map of Denmark"},
     ]
     return {
-        "title_variants": [f"Why Denmark Owns Greenland 🇩🇰🤯 World's Largest Island 🇬🇱"],
+        "title_variants": ["Denmark Owns Greenland: The World's Largest Island"],
         "description": f"The map story: {topic}.",
         "thumbnail_text": "WHY DENMARK?",
         "hook": "Denmark owns the world's largest island.",
