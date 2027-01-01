@@ -2,10 +2,10 @@ name: Shorts Automation
 on:
   workflow_dispatch:
   schedule:
-    # Three fresh Shorts a day: 06:00, 11:00 and 16:00 UTC. Each run picks a
-    # new topic from scripts/pick_company.py (all-time no-repeat).
+    # Two fresh Shorts a day: 06:00 and 16:00 UTC. Each run picks a new topic
+    # from scripts/pick_company.py (all-time no-repeat). With Map-Story 08:00,
+    # Myth 09:00, Engineer 10:00 and Buzzfy 13:00, the channel gets 6 a day.
     - cron: '0 6 * * *'
-    - cron: '0 11 * * *'
     - cron: '0 16 * * *'
 
 jobs:
