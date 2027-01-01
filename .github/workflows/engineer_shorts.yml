@@ -11,9 +11,9 @@ on:
         required: false
         default: "public"
   schedule:
-    # Sunday 12:00 UTC, so it does not land at the same minute as the Thursday
-    # long-form engineer video.
-    - cron: '0 12 * * 0'
+    # Daily at 10:00 UTC, to get 6 Shorts a day in total. It does not land at
+    # the same minute as the Thursday long-form engineer video.
+    - cron: '0 10 * * *'
 
 jobs:
   build-and-run:
@@ -39,7 +39,7 @@ jobs:
           if [ -n "${{ github.event.inputs.topic }}" ]; then
             echo "topic=${{ github.event.inputs.topic }}" >> "$GITHUB_OUTPUT"
           else
-            TOPIC=$(python -c "import json,random; print(random.choice(json.load(open('engineer_topics.json'))))")
+            TOPIC=$(python scripts/pick_topic.py engineer_topics.json)
             echo "topic=$TOPIC" >> "$GITHUB_OUTPUT"
           fi
           echo "Selected: ${{ steps.pick_topic.outputs.topic }}"
