@@ -5667,5 +5667,40 @@
     "variant_of": "T_t3kHqYpyQ",
     "buzzfy_generation": 1,
     "sticker": "\"What is it? I use it daily!\""
+  },
+  {
+    "video_id": "wFUWMew9zKY",
+    "company": "How Christmas Trees Get Their Perfect Shape",
+    "video_type": "short",
+    "uploaded_at": "2027-01-01T15:20:51.293040+00:00",
+    "title_variants": [
+      "How a broken wire created the perfect fake tree",
+      "Artificial Christmas tree's accidental wire design, 1930s",
+      "1930s artificial tree invented by mistake by Lorenz"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "listicle",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": true,
+    "thumb_subject": "How Christmas Trees Get Their Perfect Shape",
+    "hook": "Wilhelm Lorenz's accidental wire tree changed Christmas forever",
+    "duration_seconds": 43.76800000000001,
+    "funnel_link_ok": true,
+    "thumbnail_text": "ACCIDENTAL TREE",
+    "funnel_video_id": "XJSguwbH8HA",
+    "subject": "Wilhelm Lorenz's artificial Christmas tree"
   }
 ]
