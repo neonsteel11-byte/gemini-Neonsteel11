@@ -5841,5 +5841,42 @@
     "funnel_link_ok": true,
     "thumbnail_text": "CURVED ROOF",
     "funnel_video_id": "9zXYUEH6Qwc"
+  },
+  {
+    "video_id": "ffcwfXKlodo",
+    "company": "Umbrella",
+    "video_type": "short",
+    "uploaded_at": "2027-01-01T20:45:32.181710+00:00",
+    "title_variants": [
+      "Umbrella\u2019s Accidental Birth by Samuel Fox",
+      "Umbrella invented by Samuel Fox in the 19th century",
+      "How a broken rib led to the Paragon umbrella frame"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "invention_history",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": true,
+    "thumb_subject": "Samuel Fox holding or next to Umbrella",
+    "hook": "Umbrella was born by accident, thanks to Fox",
+    "duration_seconds": 41.704,
+    "funnel_link_ok": true,
+    "thumbnail_text": "UMBRELLA FACTS",
+    "funnel_video_id": "9zXYUEH6Qwc",
+    "variant_of": "D2Y4ebPUbC8",
+    "buzzfy_generation": 1,
+    "sticker": "\"When did they first add the metal frame?\""
   }
 ]

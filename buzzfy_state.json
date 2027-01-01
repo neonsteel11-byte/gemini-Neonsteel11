@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T20:32:23.935792+00:00",
+  "updated_at": "2027-01-01T20:45:32.192234+00:00",
   "parents": {
     "Ng-bpipYiEw": {
       "title": "The Zipper's Shocking Origin",
@@ -172,7 +172,7 @@
       "queue_generation": 1
     },
     "D2Y4ebPUbC8": {
-      "title": "You Use This Every Day And Never Knew Its Origin",
+      "title": "How the Modern Umbrella Was Born",
       "topic_arg": "INVENTION:Umbrella:Samuel Fox",
       "subject": "",
       "content_format": "invention_history",
@@ -180,8 +180,10 @@
       "views": 261,
       "baseline_7d": 18.12,
       "added_at": "2026-12-28T18:14:15.182139+00:00",
-      "variants": [],
-      "queue_generation": 1
+      "variants": [
+        "ffcwfXKlodo"
+      ],
+      "queue_generation": null
     },
     "Wb6H63jUCZ0": {
       "title": "The Mistake That Turned Into Popsicle",
@@ -356,7 +358,7 @@
       "queue_generation": 1
     },
     "iHxSisaMhxE": {
-      "title": "You Use This Everyday and Never Knew Its Crazy History",
+      "title": "How a Mistake Became Bubble Wrap",
       "topic_arg": "INVENTION:Bubble Wrap:Alfred Fielding and Marc Chavannes",
       "subject": "",
       "content_format": "invention_history",
@@ -572,7 +574,7 @@
       "queue_generation": 1
     },
     "T_t3kHqYpyQ": {
-      "title": "You Use This Every Day and Never Knew This",
+      "title": "How Tea Bags Started as an Accident",
       "topic_arg": "INVENTION:Tea Bags:Thomas Sullivan",
       "subject": "",
       "content_format": "invention_history",
@@ -699,9 +701,21 @@
       "subject": "Nike Air Force 1",
       "content_format": "listicle",
       "published_at": "2026-12-26T20:05:22+00:00",
-      "views": 96,
+      "views": 97,
       "baseline_7d": 94.0,
       "added_at": "2026-12-29T20:37:50.280799+00:00",
+      "variants": [],
+      "queue_generation": 1
+    },
+    "wUkykqnhXZU": {
+      "title": "Teen's mistake created the electric guitar pickup",
+      "topic_arg": "LISTICLE:Everyday Things That Were Invented by Teenagers",
+      "subject": "electric guitar pickup",
+      "content_format": "listicle",
+      "published_at": "2026-12-28T22:22:46+00:00",
+      "views": 96,
+      "baseline_7d": 96.0,
+      "added_at": "2027-01-01T20:40:35.999053+00:00",
       "variants": [],
       "queue_generation": 1
     }
@@ -744,6 +758,12 @@
           "likes": 0,
           "comments": 1,
           "at": "2026-12-30T20:02:49.158221+00:00"
+        },
+        "3": {
+          "views": 9,
+          "likes": 0,
+          "comments": 1,
+          "at": "2027-01-01T20:40:36.002300+00:00"
         }
       },
       "result": null,
@@ -774,9 +794,27 @@
       "created_at": "2026-12-31T20:32:23.935404+00:00",
       "published_at": "2026-12-31T20:32:23.935404+00:00",
       "sticker": "\"What is it? I use it daily!\"",
-      "checks": {},
+      "checks": {
+        "1": {
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "at": "2027-01-01T20:40:36.002300+00:00"
+        }
+      },
       "result": null,
       "video_url": "https://youtube.com/shorts/dcNKhqDiWhw"
+    },
+    "ffcwfXKlodo": {
+      "parent": "D2Y4ebPUbC8",
+      "generation": 1,
+      "title": "Umbrella\u2019s Accidental Birth by Samuel Fox",
+      "created_at": "2027-01-01T20:45:32.191979+00:00",
+      "published_at": "2027-01-01T20:45:32.191979+00:00",
+      "sticker": "\"When did they first add the metal frame?\"",
+      "checks": {},
+      "result": null,
+      "video_url": "https://youtube.com/shorts/ffcwfXKlodo"
     }
   }
 }
