@@ -1,115 +1,15 @@
-      Buzzfy loop for Accidental Genius Shorts (dry run: False)
-      sa-2sDFqmTo (gen 1) day 3: 2 views, 0 likes, 1 comments
-      ZKgZHKsAr6Y (gen 1) day 1: 12 views, 0 likes, 1 comments
-      Next variant: parent T_t3kHqYpyQ 'You Use This Every Day and Never Knew This' -> generation 1
-      Topic arg: INVENTION:Tea Bags:Thomas Sullivan
-      Sticker: "What is it? I use it daily!"
-[1/4] Generating script for 'INVENTION:Tea Bags:Thomas Sullivan' (short)...
-      Invention mode: Tea Bags by Thomas Sullivan
-      [WARNING] Wikipedia lookup failed for 'Tea Bags' (404), no real image available.
-      Calling Groq API...
-      [DEBUG] Groq HTTP status: 200
-      [OK] Script generated: 5 scenes
-      [!] No real photo of Thomas Sullivan - will use cartoon portrait
-      Title: Why Tea Bags Exist 🛠️🤯 The Accidental Invention
-      Visual seed: 811740
-      Scenes: 5
-[2/4] Generating voiceover + images per scene...
-      scene 1/5: generating voiceover...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 31 word timings captured
-      scene 1 audio duration: 12.48s
-      scene 1: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_0.png
-      [OK] Generated portrait image of inventor for Scene 1
-      scene 2/5: generating voiceover...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 2 audio duration: 7.80s
-      scene 2: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_1.png
-      scene 3/5: generating voiceover...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 3 audio duration: 7.34s
-      scene 3: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_2.png
-      scene 4/5: generating voiceover...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 21 word timings captured
-      scene 4 audio duration: 9.38s
-      scene 4: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_3.png
-      scene 5/5: generating voiceover...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 20 word timings captured
-      scene 5 audio duration: 8.35s
-      scene 5: generating images...
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/image_4.png
-      [Buzzfy] Variant of T_t3kHqYpyQ (generation 1); sticker: "What is it? I use it daily!"
-      Generating subscribe call-to-action scene (with end screen)...
-      Processing audio file generation...
-      Attempting ElevenLabs (premium voice)...
-      [WARNING] ElevenLabs API returned 400: {"detail":{"type":"authentication_error","code":"invalid_api_key","message":"API key ID used as API 
-      ElevenLabs failed or out of credits. Falling back to Edge TTS...
-      Attempting Edge TTS (free fallback, try 1/3)...
-      [OK] Edge TTS generation successful
-      Voice: Edge TTS, 12 word timings captured
-      End-screen card: odqMGsiLfFk ('7 Real Wars That Started Over Almost Nothing')
-      [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1361).
-[3/4] Assembling final video...
-      [OK] Comment sticker drawn on scene 1
-      [OK] Comment sticker drawn on scene 2
-      [OK] Scene 6: captions hidden (starts at 47.35s, 4.12s long)
-      [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 49.07s
-      [CHECK] Actual rendered file duration (ffprobe): 49.083333s
-[4/4] Done. Final video: output/INVENTION_Tea_Bags_Thomas_Sullivan_short.mp4
-      Platform-specific captions saved: output/INVENTION_Tea_Bags_Thomas_Sullivan_short_captions.txt
-      [OK] Cloudflare FLUX image saved: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/thumbnail.png
-      [OK] Title text drawn: TEA BAG HISTORY
-      [OK] Thumbnail generated: output/tmp_INVENTION_Tea_Bags_Thomas_Sullivan_short/thumbnail.png
-      [OK] Thumbnail copy saved: output/INVENTION_Tea_Bags_Thomas_Sullivan_short_thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=dcNKhqDiWhw
-      [OK] Thumbnail set for dcNKhqDiWhw
-      [OK] Thumbnail check: live thumbnail matches ours (diff 0.2)
-      [OK] Published dcNKhqDiWhw as public after the thumbnail check.
-      [!] First comment failed (non-fatal): <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&alt=json returned "The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.". Details: "[{'message': 'The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.', 'domain': 'youtube.commentThread', 'reason': 'forbidden', 'location': 'body', 'locationType': 'other'}]">
-      [OK] Added dcNKhqDiWhw to playlist 'Food Mistakes'
-      Logged to video_manifest.json for performance tracking.
-      Posted variant dcNKhqDiWhw (gen 1) of T_t3kHqYpyQ: Why Tea Bags Exist 🛠️🤯 The Accidental Invention
+      Buzzfy loop for Accidental Genius Shorts (dry run: True)
+      Next variant: parent D2Y4ebPUbC8 'How the Modern Umbrella Was Born' -> generation 1
+      Topic arg: INVENTION:Umbrella:Samuel Fox
+      Sticker: "Did they really invent umbrellas for rain?"
+      [dry run] Would render and upload this Short now. No upload made.
       ---- Buzzfy report ----
-      Parents in pool: 58 | Variants: 4
+      Parents in pool: 59 | Variants: 4
       FImYds4jDUE |   841 views | pace 52.17/7d | done | The Mistake That Turned Into Slinky | g1:pending(2v d3)
       mBPv5QVLgrc |   636 views | pace 49.58/7d | done | The Mistake That Turned Into Super Glue | g1:pending(7v d1)
       VSGwD8xq6OY |   347 views | pace 30.83/7d | done | The Mistake That Turned Into Chewing Gum | g1:pending(12v d1)
-      T_t3kHqYpyQ |   271 views | pace 69.3/7d | done | You Use This Every Day and Never Knew This | g1:pending
-      D2Y4ebPUbC8 |   261 views | pace 18.12/7d | next g1 | You Use This Every Day And Never Knew Its Origin
+      T_t3kHqYpyQ |   271 views | pace 69.3/7d | done | How Tea Bags Started as an Accident | g1:pending
+      D2Y4ebPUbC8 |   261 views | pace 18.12/7d | next g1 | How the Modern Umbrella Was Born
       Ng-bpipYiEw |   244 views | pace 10.3/7d | next g1 | The Zipper's Shocking Origin
       Oc6u6GfNRfA |   235 views | pace 31.78/7d | next g1 | The Mistake That Turned Into Potato Chips
       PExmHk7zDuk |   213 views | pace 13.1/7d | next g1 | You Use This Every Day and Never Knew Its Prison O
@@ -117,4 +17,4 @@ Uploaded successfully: https://youtube.com/watch?v=dcNKhqDiWhw
       variant y3CunzHbz9A | gen 1 | of mBPv5QVLgrc | pending | d1=7
       variant ZKgZHKsAr6Y | gen 1 | of VSGwD8xq6OY | pending | d1=12
       variant dcNKhqDiWhw | gen 1 | of T_t3kHqYpyQ | pending | no checks yet
-      State saved to buzzfy_state.json
+      Dry run: no state saved, nothing uploaded.
