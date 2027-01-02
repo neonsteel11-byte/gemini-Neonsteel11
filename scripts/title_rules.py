@@ -170,3 +170,31 @@ def is_specific_title(title):
     if not words:
         return False
     return any(w not in _FILLER_WORDS for w in words)
+
+
+_DOUBLE_QUESTION = re.compile(r"\b(?:why|what|how|when|where|who)\s+(?:why|what|how|when|where|who)\b", re.I)
+_REPEATED_PUNCT = re.compile(r"([?!])\1+")
+_LEAD_DOUBLE_QUESTION = re.compile(r"^(?:why|what)\s+(?=(?:how|why|what|when|where|who)\b)", re.I)
+
+
+def has_bad_grammar(title):
+    """True for robot titles like 'Why How do suspension bridges ...??'.
+    Two question words in a row or repeated question marks are bad grammar."""
+    t = str(title or "")
+    return bool(_DOUBLE_QUESTION.search(t)) or bool(_REPEATED_PUNCT.search(t))
+
+
+def clean_title(title):
+    """Repair the common bad shapes: remove emoji, collapse '??' to '?', and
+    drop a leading 'Why' or 'What' when a second question word follows it."""
+    s = strip_emoji(title)
+    s = _REPEATED_PUNCT.sub(r"\1", s)
+    s = _LEAD_DOUBLE_QUESTION.sub("", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def is_clean_title(title):
+    """Hard gate before upload: no emoji, no bad grammar, no template,
+    and specific enough to tell the viewer what the video is about."""
+    t = str(title or "").strip()
+    return bool(t) and not has_emoji(t) and not has_bad_grammar(t) and not is_template_title(t) and is_specific_title(t)

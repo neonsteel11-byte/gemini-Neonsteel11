@@ -380,14 +380,21 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
     video_seed = random.randint(1, 999999)
     script.setdefault('title_variants', [f"{script.get('company', company)} #shorts"])
     try:
-        from scripts.title_rules import strip_emoji
+        from scripts.title_rules import clean_title, is_clean_title
         _plain = []
         for _t in script.get('title_variants', []):
-            _p = strip_emoji(_t)
-            if _p and _p not in _plain:
+            _p = clean_title(_t)
+            if _p and is_clean_title(_p) and _p not in _plain:
                 _plain.append(_p)
-        if _plain:
-            script['title_variants'] = _plain
+            elif _p:
+                print(f"      [!] Title rejected: {_t!r}")
+        if not _plain:
+            _fb = clean_title(script.get('company') or company)
+            if _fb and is_clean_title(_fb):
+                _plain = [_fb]
+        if not _plain:
+            _plain = ["How this machine works, in 3D"]
+        script['title_variants'] = _plain
     except Exception:
         pass
     try:

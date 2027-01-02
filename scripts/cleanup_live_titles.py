@@ -13,7 +13,7 @@ import os
 import sys
 
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
-from scripts.title_rules import norm_title
+from scripts.title_rules import is_clean_title, norm_title
 
 MANIFEST_PATH = "video_manifest.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
@@ -50,6 +50,9 @@ TITLE_FIXES = {
                     "Play-Doh Started as a Wallpaper Cleaner"),
     "R4Ui25LMp1I": ("You Use This Every Day and Never Knew Its Origin",
                     "Paper Towels Started as a Factory Mistake"),
+    # Engineer long-form fallback title: emoji and 'Why How do ...??'.
+    "UpRvzi_cIZc": ("Why How do suspension bridges carry so much weight?? 🌉🤯 The 3D Answer",
+                    "How do suspension bridges carry so much weight? The 3D Answer"),
 }
 
 # Same-day Honey War copies: keep NzKx0WOjbYU, unlist the other three.
@@ -136,8 +139,8 @@ def main():
         if current == new_title:
             print(f"  {vid}: already has the new title.")
             continue
-        if not _is_generic(current):
-            print(f"  {vid}: live title is not generic, left alone: {current!r}")
+        if not (_is_generic(current) or not is_clean_title(current)):
+            print(f"  {vid}: live title is clean, left alone: {current!r}")
             continue
         print(f"  {vid}: {current!r} -> {new_title!r}")
         if DRY_RUN:
