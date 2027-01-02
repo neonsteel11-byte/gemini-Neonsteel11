@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.youtube_upload import (_get_credentials, check_thumbnail_file, verify_live_thumbnail,
                                     set_video_privacy, wait_for_processed)
+from scripts.publish_gap import (MIN_SHORT_GAP_MINUTES, minutes_since_last_short,
+                                 short_gap_ok)
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -280,13 +282,26 @@ def main():
         # thumbnail is confirmed (now, or when it was already fixed earlier).
         if e.get("thumb_ok") and e.get("privacy") == "private" and \
                 e.get("requested_privacy") in ("public", "unlisted") and \
-                not e.get("auto_published") and \
-                not (e.get("video_type") == "short" and published_shorts >= MAX_SHORTS_PER_RUN):
+                not e.get("auto_published"):
+            is_short = e.get("video_type") == "short"
+            short_ok = True
+            if is_short:
+                if published_shorts >= MAX_SHORTS_PER_RUN:
+                    short_ok = False
+                    print("    -> short held: one Short per run limit reached, waiting for next run.")
+                elif not short_gap_ok(manifest):
+                    short_ok = False
+                    age = minutes_since_last_short(manifest)
+                    print(f"    -> short held: last Short went public {age:.0f} min ago, "
+                          f"minimum gap is {MIN_SHORT_GAP_MINUTES:.0f} min, waiting for next run.")
+            if not short_ok:
+                continue
             try:
                 if _publish_held(youtube, e, vid):
                     published += 1
-                    if e.get("video_type") == "short":
+                    if is_short:
                         published_shorts += 1
+                        e["published_at"] = datetime.now(timezone.utc).isoformat()
                     _save_manifest(manifest)
                     print(f"    -> published as {e.get('privacy')} after the thumbnail check.")
             except HttpError as ex:

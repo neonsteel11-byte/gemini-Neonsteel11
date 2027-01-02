@@ -6,7 +6,9 @@ requiring manual intervention every run.
 At most MAX_SHORTS_PER_RUN Shorts are published per run (default 1).
 Shorts that go public at the same time have almost the same publish time,
 and YouTube can then swap their order in the Shorts list. One Short per
-run (the job runs every 2 hours) keeps a gap between Shorts.
+run (the job runs every 2 hours) keeps a gap between Shorts, and
+MIN_SHORT_GAP_MINUTES (shared with fix_missing_extras) blocks a Short if
+another Short went public too recently.
 """
 import json
 import os
@@ -18,6 +20,8 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+from scripts.publish_gap import (MIN_SHORT_GAP_MINUTES, minutes_since_last_short,
+                                 short_gap_ok)
 
 MANIFEST_PATH = "video_manifest.json"
 PUBLISH_DELAY_HOURS = float(os.getenv("PUBLISH_DELAY_HOURS", "2"))
@@ -63,10 +67,17 @@ def main():
             print(f"      {entry['video_id']}: held -- thumbnail not checked yet, skipping.")
             continue
         # Publish only one Short per run so Shorts do not share a publish time.
-        if entry.get("video_type") == "short" and published_shorts >= MAX_SHORTS_PER_RUN:
-            print(f"      {entry['video_id']}: short -- already published "
-                  f"{published_shorts} short(s) this run, waiting for next run.")
-            continue
+        if entry.get("video_type") == "short":
+            if published_shorts >= MAX_SHORTS_PER_RUN:
+                print(f"      {entry['video_id']}: short -- already published "
+                      f"{published_shorts} short(s) this run, waiting for next run.")
+                continue
+            if not short_gap_ok(manifest, now):
+                age = minutes_since_last_short(manifest, now)
+                print(f"      {entry['video_id']}: short -- last Short went public "
+                      f"{age:.0f} min ago, minimum gap is {MIN_SHORT_GAP_MINUTES:.0f} min, "
+                      f"waiting for next run.")
+                continue
 
         uploaded_at = datetime.fromisoformat(entry["uploaded_at"])
         age_hours = (now - uploaded_at).total_seconds() / 3600
@@ -89,6 +100,7 @@ def main():
             changed = True
             if entry.get("video_type") == "short":
                 published_shorts += 1
+                entry["published_at"] = now.isoformat()
             print(f"      {video_id}: published to PUBLIC after {age_hours:.1f}h review window.")
         except HttpError as e:
             if "quotaExceeded" in str(e):

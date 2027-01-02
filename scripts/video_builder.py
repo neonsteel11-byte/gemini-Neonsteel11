@@ -331,19 +331,8 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
             print(f"      [OK] Scene {idx+1}: captions hidden (starts at {elapsed:.2f}s, {dur:.2f}s long)")
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
                                     hide=hide)
-        sticker = scene.get("sticker")
-        if sticker:
-            try:
-                sticker_path = os.path.join(tmp_dir, f"sticker_{idx}.png")
-                if _render_sticker_overlay(sticker, size, sticker_path):
-                    st = (ImageClip(sticker_path, transparent=True)
-                          .set_start(0.25)
-                          .set_duration(max(0.3, clip.duration - 0.25))
-                          .set_position(("center", "center")))
-                    clip = CompositeVideoClip([clip, st]).set_duration(clip.duration)
-                    print(f"      [OK] Comment sticker drawn on scene {idx+1}")
-            except Exception as e:
-                print(f"      [!] Comment sticker failed (non-fatal): {e}", file=sys.stderr)
+        # The viewer-comment bubble sticker was removed at the user's request.
+        # scene.get("sticker") stays in the data for the first comment text only.
         # Talking character overlay (GeoGlobeTales-style presenter) with mouth
         # and arm movement synced to the narration word timings.
         if character_path and os.path.exists(character_path) and not bool(scene.get("hide_captions")):
