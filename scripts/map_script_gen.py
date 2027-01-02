@@ -92,7 +92,7 @@ Return ONLY valid JSON in EXACTLY this structure:
   "title_variants": ["plain specific title naming the place and the result, no emojis, max 60 characters", "plain title with a year or number from THIS story, no emojis, max 60 characters", "plain title with a surprising fact from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
-  "hook": "short spoken opening line, 6-9 words, no greeting, no question",
+  "hook": "short spoken opening line, 6-9 words, names the place and a year or fact, no greeting, no question",
   "hashtags": ["#shorts", "#facts", "#maps", "#geography"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [
@@ -110,8 +110,8 @@ Rules:
 - All ages. No kid signals.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the country and the real result, with a year or number from THIS story. No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'.
-Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the place and the real result, with a year or number from THIS story. The first title must be in this shape: place + year + simple result (for example "Kaliningrad's 1945 annexation explained"). No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'.
+Hook rules: works in first 2 seconds. Name the place and a year or fact in the first line. No greetings, no 'in this video', no question."""
 
     try:
         print("      Calling Groq API for map story...")

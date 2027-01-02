@@ -168,15 +168,15 @@ Facts to include (inventor): {facts or "(none available)"}
 Facts to include (invention): {info or "(none available)"}
 Accuracy rule: use ONLY dates, names and numbers that appear in the facts above. If a detail is missing, leave it out. Never invent a year or a number.
 Recent titles already used (never repeat or closely copy these): {avoid}
-Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title plain and specific: name the object and the mistake behind it or the real result, with a year, number or detail from THIS story. The first title must tell the mistake or the surprise. Never build a title on future uses, medicine or a 'role' (no 'Future' in a title). No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'. Examples: "A Teen's Mistake Created the Electric Guitar Pickup", "The Burr Mistake That Created Velcro".
-Hook rules: the hook must work in the first 2 seconds. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
+Title rules: every title must name {invention}. Write all numbers as digits (1938, 150, $4B), never as words like 'One Hundred Fifty' or 'Four Billion'. Keep each title at 60 characters or less. Make the title plain and specific: name the object and the mistake behind it or the real result, with a year, number or detail from THIS story. The first title must tell the mistake or the surprise. Never put the inventor's name in the first title: lead with the object, a year and the result (for example "Kaliningrad's 1945 annexation explained"). Never build a title on future uses, medicine or a 'role' (no 'Future' in a title). No emojis. Do not start a title with 'You Use', 'You Wear' or 'You Touch' ... 'Every Day'. Examples: "A Teen's Mistake Created the Electric Guitar Pickup", "The Burr Mistake That Created Velcro".
+Hook rules: the hook must work in the first 2 seconds. Name the invention and a real year or place in the first line; do not just say it was born by accident. No greetings ('Hey guys', 'Welcome back'), no 'in this video', no question.
 
 Return ONLY valid JSON in EXACTLY this structure, with no missing fields:
 {{
-  "title_variants": ["plain specific title that names {invention} and the mistake that created it, no emojis, max 60 characters", "plain title with a year, number or result from THIS story, no emojis, max 60 characters", "plain title built on the most surprising hidden fact from THIS story, no emojis, max 60 characters"],
+  "title_variants": ["plain specific title that names {invention} and the mistake that created it, with the year, no inventor name, no emojis, max 60 characters", "plain title with a year, number or result from THIS story, no emojis, max 60 characters", "plain title built on the most surprising hidden fact from THIS story, no emojis, max 60 characters"],
   "description": "short video description",
   "thumbnail_text": "2-4 words for the thumbnail, ALL CAPS",
-  "hook": "short spoken opening line that makes the viewer stop scrolling: name the invention and its surprise in 6-9 words, no greeting, no question",
+  "hook": "short spoken opening line that makes the viewer stop scrolling: name the invention and its surprise with a real year or place in 6-9 words, no greeting, no question",
   "hashtags": ["#shorts", "#facts"],
   "seo_tags": ["tag1", "tag2"],
   "scenes": [

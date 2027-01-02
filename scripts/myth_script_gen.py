@@ -208,8 +208,8 @@ Rules:
   bold serif title lettering, small taped icons. No modern objects. No text beyond the title.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the subject and the real meaning. No emojis.
-Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the subject and a concrete detail from the story, with a year, place or number. Do not start a title with an instruction like 'Read', 'Think', 'Look' or 'Learn'. No emojis.
+Hook rules: works in first 2 seconds. Name the subject and a concrete detail or surprise in the first line. No greetings, no 'in this video', no question."""
 
     try:
         print("      Calling Groq API for myth story...")

@@ -169,8 +169,8 @@ Rules:
   simple background, no text, no logos. Show the real parts named in the narration.
 - Recent titles already used (never repeat): {avoid}
 
-Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name the structure or machine and the real reason. No emojis.
-Hook rules: works in first 2 seconds. No greetings, no 'in this video', no question."""
+Title rules: write all numbers as digits. Keep each title at 60 chars or less. Make the title plain and specific: name a familiar structure or machine and the real result, with a year or number from THIS story. The first title must be place or object + year or number + result (for example "Kaliningrad's 1945 annexation explained"). Do not start a title with 'Read', 'Think', 'Look' or 'Learn'. No emojis.
+Hook rules: works in first 2 seconds. Name the structure or machine and a surprising fact with a number in the first line. No greetings, no 'in this video', no question."""
 
     min_scenes = 15 if long_mode else 5
     max_scenes = 18 if long_mode else 5

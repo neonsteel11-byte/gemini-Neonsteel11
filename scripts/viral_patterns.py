@@ -60,7 +60,9 @@ def pattern_hints():
         "- 'Ancient Technology Makes These Water Bells Sing'  (ancient tech)",
         "- 'Why Denmark owns Greenland: the world's largest island'  (question + place + result)",
         "- 'Why a honey tax sparked a war in 1839'  (question + object + year)",
+        "- \"Kaliningrad's 1945 annexation explained\"  (place + year + simple result)",
         "Prefer a concrete object, a number, a price, a year, or a place over an abstract curiosity gap.",
+        "The first title must name the place or object and the result, with a year or number from the story. Do not lead the first title with an unknown inventor's name. Do not start a title with an instruction like 'Read', 'Think', 'Look' or 'Learn'.",
         "Write plain titles with NO emojis and NO repeated template like 'You Use X Every Day'. Name the object and the result.",
     ]
     return "\n".join(lines)
