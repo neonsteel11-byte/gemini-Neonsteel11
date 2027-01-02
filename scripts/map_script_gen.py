@@ -81,7 +81,7 @@ def generate_map_story_script(topic, video_type="short"):
     avoid = "; ".join(_existing_titles()[:20]) or "none yet"
     prompt = f"""Write a map-story Short script about: {topic}.
 This is a vertical 1080x1920 animated world map video in the GeoGlobeTales style.
-Length: 90-110 words, 6 scenes (about 45-60 seconds spoken: 6 scenes of 15-20 words each).
+Length: 75-90 words, 5 scenes (about 40-50 seconds spoken: 5 scenes of 15-18 words each. Keep the whole video under 58 seconds).
 
 For EACH scene pick ONE country to highlight bright red, give it a cartoon face (mood: angry, shocked, or smug),
 a white label box with the country name in bold caps, and optionally a pointer line to a country it argues with.
@@ -104,7 +104,7 @@ Rules:
 - highlight must be a real country name that exists on a world map.
 - mood must be one of: angry, shocked, smug.
 - pointer_to is a country name the highlighted country argues with, or null.
-- 6 scenes, each with a different highlighted country where possible.
+- 5 scenes, each with a different highlighted country where possible.
 - Every sentence must contain a concrete fact (name, date, number).
 - Write like a warm human: contractions, light tone, occasional 'haha'/'heh'.
 - All ages. No kid signals.
@@ -132,11 +132,11 @@ Hook rules: works in first 2 seconds. Name the place and a year or fact in the f
                 sc.setdefault("narration", f"Here is a fact about {sc.get('highlight')}.")
                 sc.setdefault("on_screen_text", sc.get("highlight", "")[:24])
                 sc.setdefault("image_prompt", f"map of {sc.get('highlight')}")
-            while len(data["scenes"]) < 6:
+            while len(data["scenes"]) < 5:
                 data["scenes"].append({"highlight": "Denmark", "label": "DENMARK", "mood": "angry",
                                       "pointer_to": None, "narration": "Denmark still owns Greenland today.",
                                       "on_screen_text": "Denmark", "image_prompt": "map of Denmark"})
-            data["scenes"] = data["scenes"][:6]
+            data["scenes"] = data["scenes"][:5]
             data.setdefault("title_variants", [f"{topic}: The Map Story"])
             data.setdefault("description", f"The map story: {topic}.")
             data.setdefault("thumbnail_text", "THE MAP STORY")
@@ -163,9 +163,6 @@ Hook rules: works in first 2 seconds. Name the place and a year or fact in the f
         {"highlight": "Iceland", "label": "ICELAND", "mood": "shocked", "pointer_to": "Denmark",
          "narration": "Iceland sits nearby but never owned Greenland.", "on_screen_text": "Iceland nearby",
          "image_prompt": "map of Iceland"},
-        {"highlight": "United Kingdom", "label": "UK", "mood": "angry", "pointer_to": "Denmark",
-         "narration": "Britain once tried to buy or claim Greenland too.", "on_screen_text": "Britain tried",
-         "image_prompt": "map of UK"},
         {"highlight": "Denmark", "label": "DENMARK", "mood": "smug", "pointer_to": "Greenland",
          "narration": "In the end Denmark kept Greenland, and still does today.", "on_screen_text": "Denmark kept it",
          "image_prompt": "map of Denmark"},
