@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:45:32.192234+00:00",
+  "updated_at": "2027-01-02T00:36:26.219467+00:00",
   "parents": {
     "Ng-bpipYiEw": {
       "title": "The Zipper's Shocking Origin",
@@ -10,8 +10,10 @@
       "views": 244,
       "baseline_7d": 10.3,
       "added_at": "2026-12-28T18:14:15.182139+00:00",
-      "variants": [],
-      "queue_generation": 1
+      "variants": [
+        "mf3OdRy9dMo"
+      ],
+      "queue_generation": null
     },
     "R-cojh2IZZ0": {
       "title": "Fleming's Find",
@@ -815,6 +817,17 @@
       "checks": {},
       "result": null,
       "video_url": "https://youtube.com/shorts/ffcwfXKlodo"
+    },
+    "mf3OdRy9dMo": {
+      "parent": "Ng-bpipYiEw",
+      "generation": 1,
+      "title": "Zipper Mistake: 1892 Clasp Locker Teeth Got Stuck",
+      "created_at": "2027-01-02T00:36:26.219155+00:00",
+      "published_at": "2027-01-02T00:36:26.219155+00:00",
+      "sticker": "\"Did you know zippered lightning existed?\"",
+      "checks": {},
+      "result": null,
+      "video_url": "https://youtube.com/shorts/mf3OdRy9dMo"
     }
   }
 }
