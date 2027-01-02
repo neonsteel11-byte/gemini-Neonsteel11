@@ -9,6 +9,7 @@ and the daily fix job sets a thumbnail and publishes it.
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from io import BytesIO
 
 import requests
@@ -17,6 +18,8 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+from scripts.publish_gap import (MIN_SHORT_GAP_MINUTES, minutes_since_last_short,
+                                 short_gap_ok)
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 TOKEN_URI = "https://oauth2.googleapis.com/token"
@@ -179,7 +182,7 @@ def add_video_to_playlist(youtube, video_id: str, title: str) -> bool:
     return True
 
 
-def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None, result: dict = None, playlist_title: str = None):
+def upload_video(video_path: str, title: str, description: str, tags: list, is_short: bool, privacy_status: str = "public", thumbnail_path: str = None, first_comment: str = None, result: dict = None, playlist_title: str = None, gap_manifest: list = None):
     # result (optional dict) receives thumb_ok / comment_ok / playlist_ok, so the
     # caller can save which extras failed and need a retry (video_manifest.json).
     if result is None:
@@ -190,6 +193,7 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
     result["requested_privacy"] = privacy_status
     result["final_privacy"] = "private"
     result["held_for_thumbnail"] = False
+    result["held_for_gap"] = False
     if not os.path.exists(video_path):
         print(f"FATAL: video file {video_path} does not exist, cannot upload.", file=sys.stderr)
         sys.exit(1)
@@ -260,13 +264,23 @@ def upload_video(video_path: str, title: str, description: str, tags: list, is_s
     # video (HTTP 403), so the comment must be posted after publishing.
     if privacy_status != "private":
         if result.get("thumb_ok"):
-            try:
-                set_video_privacy(youtube, video_id, privacy_status)
-                result["final_privacy"] = privacy_status
-                print(f"      [OK] Published {video_id} as {privacy_status} after the thumbnail check.")
-            except Exception as e:
-                result["held_for_thumbnail"] = True
-                print(f"      [!] Could not publish {video_id}; kept PRIVATE: {e}")
+            # Minimum gap between public Shorts: if another Short went public
+            # too recently, keep this one private. fix_missing_extras or
+            # auto_publish will publish it later, when the gap is clear.
+            if is_short and gap_manifest is not None and not short_gap_ok(gap_manifest):
+                age = minutes_since_last_short(gap_manifest)
+                result["held_for_gap"] = True
+                print(f"      [!] {video_id} kept PRIVATE: last Short went public "
+                      f"{age:.0f} min ago, minimum gap is {MIN_SHORT_GAP_MINUTES:.0f} min.")
+            else:
+                try:
+                    set_video_privacy(youtube, video_id, privacy_status)
+                    result["final_privacy"] = privacy_status
+                    result["published_at"] = datetime.now(timezone.utc).isoformat()
+                    print(f"      [OK] Published {video_id} as {privacy_status} after the thumbnail check.")
+                except Exception as e:
+                    result["held_for_thumbnail"] = True
+                    print(f"      [!] Could not publish {video_id}; kept PRIVATE: {e}")
         else:
             result["held_for_thumbnail"] = True
             print(f"      [!] {video_id} kept PRIVATE: the thumbnail check did not pass.")

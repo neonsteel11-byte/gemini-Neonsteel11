@@ -219,16 +219,12 @@ def _make_video_clip(path, size, dur):
 
 def _map_pan_clip(img_path, size, dur, idx):
     """GeoGlobeTales-style map scene: a slow horizontal pan across the
-    satellite map plus a gentle vertical bob (the personified character
-    'breathing' / talking) and a slight zoom. This gives the map and the
-    character a sense of movement instead of a still photo."""
-    import math
+    satellite map and a slight zoom. The old vertical bob was removed at the
+    user's request: it made the whole video look like it jumped up and down."""
     width, height = size
     zoom_span = 0.10
     zoom_in = (idx % 2 == 0)
     pan_right = ((idx // 2) % 2 == 0)
-    bob_amp = height * 0.012  # vertical bob amplitude
-    bob_freq = 2.6            # bobs per second (talking rhythm)
 
     def progress(t):
         return min(1.0, max(0.0, t / max(dur, 0.01)))
@@ -244,9 +240,8 @@ def _map_pan_clip(img_path, size, dur, idx):
         extra_h = height * (z - 1.0)
         drift = p if pan_right else 1.0 - p
         x = -extra_w * drift
-        # Vertical bob: sine wave so the character appears to talk/breathe.
-        bob = -bob_amp * math.sin(2 * math.pi * bob_freq * t)
-        y = -extra_h * 0.5 + bob
+        # Keep the frame vertically centered: no vertical movement.
+        y = -extra_h * 0.5
         return (x, y)
 
     base = ImageClip(img_path).set_duration(dur)

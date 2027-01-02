@@ -797,10 +797,14 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
             first_comment=first_comment,
             result=upload_result,
             playlist_title=playlist_for(title),
+            gap_manifest=_load_manifest(),
         )
         if upload_result.get("held_for_thumbnail"):
             print("      [!] Upload kept PRIVATE: the thumbnail was not checked. "
                   "fix_missing_extras will set it and publish when checked.")
+        if upload_result.get("held_for_gap"):
+            print("      [!] Upload kept PRIVATE: another Short went public too recently. "
+                  "auto_publish will publish it when the gap is clear.")
         if video_type == "long" and content_format != "engineer_3d":
             # Engineer 3D long videos are a separate series, so they must not
             # replace the weekly story that Shorts point to.
@@ -836,6 +840,8 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
                                  - 0.4 * max(0, len(scene_data) - 1)),
             "funnel_link_ok": bool(funnel_long_id) if video_type == "short" else False,
         }
+        if upload_result.get("published_at"):
+            manifest_entry["published_at"] = upload_result["published_at"]
         if script.get("thumbnail_text"):
             manifest_entry["thumbnail_text"] = script["thumbnail_text"]
         if video_type == "short" and funnel_long_id:
