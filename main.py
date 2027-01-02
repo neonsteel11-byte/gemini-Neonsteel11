@@ -46,29 +46,26 @@ def _story_key(text):
 
 def _recent_duplicate(company, video_type, hours=24.0, title=None):
     """Return the manifest entry when the same story was already uploaded
-    recently as the same video type. A story counts as the same when the
-    normalized name matches or the first title matches. Buzzfy variants are
-    never counted, and ALLOW_DUPLICATE_UPLOAD=1 turns the check off."""
+    at any time, as a Short or a long video, including Buzzfy variants and
+    videos that were later deleted. A story counts as the same when the
+    normalized name matches or the first title matches.
+    ALLOW_DUPLICATE_UPLOAD=1 turns the check off."""
     if os.getenv("ALLOW_DUPLICATE_UPLOAD", "").lower() in ("1", "true", "yes"):
         return None
-    key = _story_key(company)
+    from scripts.topic_history import story_keys
+    want = story_keys(company)
     title_key = _story_key(title)
-    if not key and not title_key:
+    if title_key:
+        want.add(title_key)
+    if not want:
         return None
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=float(hours))
     for entry in reversed(_load_manifest()):
-        if entry.get("variant_of") or entry.get("video_type") != video_type:
-            continue
-        same_name = bool(key) and _story_key(entry.get("company")) == key
+        keys = story_keys(entry.get("company"))
         entry_title = (entry.get("title_variants") or [""])[0]
-        same_title = bool(title_key) and _story_key(entry_title) == title_key
-        if not same_name and not same_title:
-            continue
-        try:
-            at = datetime.fromisoformat(str(entry.get("uploaded_at") or ""))
-        except Exception:
-            continue
-        if at > cutoff:
+        entry_title_key = _story_key(entry_title)
+        if entry_title_key:
+            keys.add(entry_title_key)
+        if keys & want:
             return entry
     return None
 
@@ -411,14 +408,13 @@ def run(company: str, video_type: str, upload: bool, privacy: str):
 
     # Uploading the same story again within a day splits views and looks like
     # spam to YouTube. Skip the upload when that story already went up.
-    if upload and not variant_of:
-        _dup_hours = float(os.getenv("DUPLICATE_WINDOW_HOURS", "24"))
-        _dup = _recent_duplicate(company, video_type, _dup_hours,
+    if upload:
+        _dup = _recent_duplicate(company, video_type,
                                 title=(script.get("title_variants") or [""])[0])
         if _dup:
             print(f"      [!] Duplicate upload skipped: '{company}' ({video_type}) was already "
                   f"uploaded at {_dup.get('uploaded_at')} as {_dup.get('video_id')}. "
-                  f"Uploading the same story again splits views. "
+                  f"The channel does not repeat a topic. "
                   f"Set ALLOW_DUPLICATE_UPLOAD=1 to override.")
             shutil.rmtree(tmp_dir, ignore_errors=True)
             return

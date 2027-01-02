@@ -1,11 +1,11 @@
-"""Pick the least recently used topic from a topic list.
+"""Pick a topic that was never uploaded before.
 
 Usage: python scripts/pick_topic.py myth_topics.json
 
-The myth, engineer and map-story workflows used to pick a random topic.
-With a daily Short the same topic can be picked two days in a row and then
-the duplicate guard skips the upload. This picks a topic that was never
-used, or the one that was used longest ago.
+A topic counts as used when any video with that story is in the manifest
+(Short or long, including deleted videos). If no unused topic is left, the
+script prints nothing and exits with code 1, so the workflow stops instead
+of repeating a topic.
 """
 import json
 import os
@@ -14,34 +14,24 @@ import sys
 
 MANIFEST_PATH = "video_manifest.json"
 
+try:
+    from scripts.topic_history import story_keys, used_companies
+except ImportError:
+    from topic_history import story_keys, used_companies
+
 
 def _norm(s):
     return " ".join(str(s or "").lower().split())
 
 
-def last_used(manifest):
-    """Last short upload time (ISO string) for each topic name."""
-    seen = {}
-    for entry in manifest:
-        if entry.get("video_type") != "short":
-            continue
-        key = _norm(entry.get("company"))
-        at = str(entry.get("uploaded_at") or "")
-        if key and at > seen.get(key, ""):
-            seen[key] = at
-    return seen
-
-
 def pick(topics, manifest):
     if not topics:
         return ""
-    seen = last_used(manifest)
-    unused = [t for t in topics if _norm(t) not in seen]
+    used = used_companies(manifest)
+    unused = [t for t in topics if not (story_keys(t) & used)]
     if unused:
         return random.choice(unused)
-    oldest = min(seen.get(_norm(t), "") for t in topics)
-    tied = [t for t in topics if seen.get(_norm(t), "") == oldest]
-    return random.choice(tied)
+    return ""
 
 
 def main():
@@ -57,7 +47,14 @@ def main():
                 manifest = json.load(f)
         except Exception:
             manifest = []
-    print(pick(topics, manifest))
+    if not isinstance(manifest, list):
+        manifest = []
+    chosen = pick(topics, manifest)
+    if not chosen:
+        print("Every topic in this list was already uploaded. No repeat will be made.",
+              file=sys.stderr)
+        sys.exit(1)
+    print(chosen)
 
 
 if __name__ == "__main__":
