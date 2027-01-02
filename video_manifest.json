@@ -4531,7 +4531,7 @@
     "uploaded_at": "2026-12-20T23:03:08.278986+00:00",
     "title_variants": [
       "How a 1991 Lab Mistake Created a $10 Billion Sweetener",
-      "You Use This Sweetener Every Day and Never Knew Its Origin",
+      "Splenda Is 600 Times Sweeter Than Sugar and Came From a Mistake",
       "The Secret Lab Accident That Gave Us Sucralose"
     ],
     "hashtags": [
@@ -4542,7 +4542,9 @@
     "optimized": true,
     "privacy": "public",
     "auto_published": false,
-    "content_format": "invention_history"
+    "content_format": "invention_history",
+    "title_fixed": true,
+    "title_fixed_from": "You Use This Sweetener Every Day and Never Knew Its Origin"
   },
   {
     "video_id": "cM7ydEXaitw",
@@ -4598,7 +4600,7 @@
       "How Your Hiking Jacket Stays Dry Because of One Engineer\u2019s Accident",
       "The Accidental Discovery That Gave the World a Breathable Waterproof Membrane",
       "450,000 Hours of Testing Made Gore\u2011Tex Possible",
-      "You Use Gore\u2011Tex Daily\u2014450,000 Hours of Testing"
+      "Gore-Tex Came From One Fast Pull in 1969"
     ],
     "hashtags": [
       "#shorts",
@@ -4610,7 +4612,7 @@
     "auto_published": false,
     "content_format": "invention_history",
     "title_fixed": true,
-    "title_fixed_from": "450,000 Hours of Testing Made Gore\u2011Tex Possible",
+    "title_fixed_from": "You Use Gore\u2011Tex Daily\u2014450,000 Hours of Testing",
     "title_fixed_at": "2026-12-23T20:11:40.493914+00:00",
     "title_fixed_fallback": false
   },
@@ -4677,7 +4679,7 @@
       "How Super Glue Helps Your Everyday Repairs",
       "The Accidental Discovery That Made Super Glue a Global Staple",
       "852 Seconds of Super Glue History",
-      "You Use Super Glue Daily and Never Knew Its 1942 Origin"
+      "A Glue That Ruined Camera Lenses Became Super Glue"
     ],
     "hashtags": [
       "#shorts",
@@ -4689,7 +4691,7 @@
     "auto_published": false,
     "content_format": "invention_history",
     "title_fixed": true,
-    "title_fixed_from": "852 Seconds of Super Glue History",
+    "title_fixed_from": "You Use Super Glue Daily and Never Knew Its 1942 Origin",
     "title_fixed_at": "2026-12-23T20:11:40.493914+00:00",
     "title_fixed_fallback": false
   },
@@ -4702,7 +4704,7 @@
       "Six Million Seeds: How a Single Burr Inspired a Global Fastening Revolution",
       "From Swiss Hikes to Space Suits: The Unexpected Journey of Velcro",
       "A Tiny Hook That Changed Everything: The Contradiction Behind Velcro\u2019s Simple Design",
-      "You Use Velcro Every Day and Never Knew Its Burr Origin"
+      "A Burr on a Dog's Fur Led to Velcro in 1955"
     ],
     "hashtags": [
       "#shorts",
@@ -4714,7 +4716,7 @@
     "auto_published": false,
     "content_format": "how_it_works",
     "title_fixed": true,
-    "title_fixed_from": "Six Million Seeds: How a Single Burr Inspired a Global Fastening Revolution",
+    "title_fixed_from": "You Use Velcro Every Day and Never Knew Its Burr Origin",
     "title_fixed_at": "2026-12-23T20:11:40.493914+00:00",
     "title_fixed_fallback": false
   },
@@ -4727,7 +4729,7 @@
       "One Hundred Fifty Years of Vaseline",
       "How Vaseline Improves Your Everyday Routine",
       "The Accidental Discovery That Became a Global Skin Saver",
-      "You Use Vaseline Daily and Never Knew Its Origin"
+      "Oil Pump Waste Became Vaseline in 1870"
     ],
     "hashtags": [
       "#shorts",
@@ -4739,7 +4741,7 @@
     "auto_published": false,
     "content_format": "invention_history",
     "title_fixed": true,
-    "title_fixed_from": "One Hundred Fifty Years of Vaseline",
+    "title_fixed_from": "You Use Vaseline Daily and Never Knew Its Origin",
     "title_fixed_at": "2026-12-23T20:06:16.649368+00:00"
   },
   {
