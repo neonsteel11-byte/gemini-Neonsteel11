@@ -26,11 +26,9 @@ on:
       max_per_day:
         description: "Max new variant Shorts per day"
         default: "2"
-  schedule:
-    # Two runs a day: 13:00 and 19:00 UTC. The scripts/buzzfy.py loop makes
-    # one variant per run and stops after 2 variants in a UTC day.
-    - cron: "0 13 * * *"
-    - cron: "0 19 * * *"
+  # Schedule is OFF: Buzzfy re-edits topics that are already uploaded, and the
+  # channel no longer repeats a topic (main.py blocks a repeat upload).
+  # Run it by hand only if you change that rule.
 
 jobs:
   buzzfy:
