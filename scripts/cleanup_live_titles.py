@@ -67,8 +67,8 @@ TITLE_FIXES = {
                     "Oil Pump Waste Became Vaseline in 1870"),
     "axGxpOcDQc4": ("You Use Velcro Every Day and Never Knew Its Burr Origin",
                     "A Burr on a Dog's Fur Led to Velcro in 1955"),
-    "be8b6pGbRZc": ("You Use Super Glue Daily and Never Knew Its 1942 Origin",
-                    "A Glue That Ruined Camera Lenses Became Super Glue"),
+    "be8b6pGbRZc": ("A Glue That Ruined Camera Lenses Became Super Glue",
+                    "A Glue That Ruined Lab Lenses Became Super Glue"),
     "7xB7ZVWvSd0": ("You Use Gore‑Tex Daily—450,000 Hours of Testing",
                     "Gore-Tex Came From One Fast Pull in 1969"),
     "wB5gvXaY06E": ("You Use This Sweetener Every Day and Never Knew Its Origin",
@@ -159,7 +159,7 @@ def main():
         if current == new_title:
             print(f"  {vid}: already has the new title.")
             continue
-        if not (_is_generic(current) or not is_clean_title(current)):
+        if not (current == old_title or _is_generic(current) or not is_clean_title(current)):
             print(f"  {vid}: live title is clean, left alone: {current!r}")
             continue
         print(f"  {vid}: {current!r} -> {new_title!r}")
