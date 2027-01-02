@@ -62,6 +62,17 @@ TITLE_FIXES = {
                     "Greenland's Danish Rule: From 1721 to Today"),
     "OaR3LupLpHw": ("Why Thor’s Hammer Mjölnir Stands Out 🤯⚡️ #shorts #accidentalgenius",
                     "Why Thor's Hammer Mjolnir Stands Out"),
+    # Old Shorts with the 'You Use ...' template wording.
+    "zDTIFKBan0g": ("You Use Vaseline Daily and Never Knew Its Origin",
+                    "Oil Pump Waste Became Vaseline in 1870"),
+    "axGxpOcDQc4": ("You Use Velcro Every Day and Never Knew Its Burr Origin",
+                    "A Burr on a Dog's Fur Led to Velcro in 1955"),
+    "be8b6pGbRZc": ("You Use Super Glue Daily and Never Knew Its 1942 Origin",
+                    "A Glue That Ruined Camera Lenses Became Super Glue"),
+    "7xB7ZVWvSd0": ("You Use Gore‑Tex Daily—450,000 Hours of Testing",
+                    "Gore-Tex Came From One Fast Pull in 1969"),
+    "wB5gvXaY06E": ("You Use This Sweetener Every Day and Never Knew Its Origin",
+                    "Splenda Is 600 Times Sweeter Than Sugar and Came From a Mistake"),
 }
 
 # Same-day Honey War copies: keep NzKx0WOjbYU, unlist the other three.
