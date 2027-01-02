@@ -53,6 +53,15 @@ TITLE_FIXES = {
     # Engineer long-form fallback title: emoji and 'Why How do ...??'.
     "UpRvzi_cIZc": ("Why How do suspension bridges carry so much weight?? 🌉🤯 The 3D Answer",
                     "How do suspension bridges carry so much weight? The 3D Answer"),
+    # Live Shorts with emoji in the title.
+    "dcNKhqDiWhw": ("Why Tea Bags Exist 🛠️🤯 The Accidental Invention #shorts #accidentalgenius",
+                    "Why Tea Bags Exist: The Accidental Invention"),
+    "tCzqvwuNbxo": ("Why bridges don’t touch pillars 🤯🏗️ – The hidden bearing secret #shorts #accidentalgenius",
+                    "Why bridges don't touch pillars: The hidden bearing secret"),
+    "o42YU7p9Zks": ("Greenland’s Danish Rule 🇩🇰🤯 From 1721 to Today 🌨️ #shorts #accidentalgenius",
+                    "Greenland's Danish Rule: From 1721 to Today"),
+    "OaR3LupLpHw": ("Why Thor’s Hammer Mjölnir Stands Out 🤯⚡️ #shorts #accidentalgenius",
+                    "Why Thor's Hammer Mjolnir Stands Out"),
 }
 
 # Same-day Honey War copies: keep NzKx0WOjbYU, unlist the other three.
