@@ -6001,5 +6001,40 @@
     "funnel_link_ok": true,
     "thumbnail_text": "ALASKA BUY",
     "funnel_video_id": "9zXYUEH6Qwc"
+  },
+  {
+    "video_id": "1XGt1vmskN8",
+    "company": "Ice Cream Cone",
+    "video_type": "short",
+    "uploaded_at": "2027-01-02T12:54:23.858655+00:00",
+    "title_variants": [
+      "Ice Cream Cone\u2019s 1904 Mistake Leads to Modern Snack",
+      "Ice Cream Cone Accident Created the Waffle\u2011Style Treat in 1904",
+      "How a Stood\u2011Up Wafer Became the Iconic Ice Cream Cone"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "invention_history",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": true,
+    "watermark_removed": true,
+    "thumb_subject": "Ernest Hamwi holding or next to Ice Cream Cone",
+    "hook": "Ice Cream Cone 1904 accident changed dessert forever",
+    "duration_seconds": 51.36,
+    "funnel_link_ok": true,
+    "published_at": "2027-01-02T12:54:23.036472+00:00",
+    "thumbnail_text": "ICE CREAM CONE",
+    "funnel_video_id": "9zXYUEH6Qwc"
   }
 ]
