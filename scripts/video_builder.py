@@ -218,17 +218,16 @@ def _make_video_clip(path, size, dur):
 
 
 def _map_pan_clip(img_path, size, dur, idx):
-    """GeoGlobeTales-style map scene: a slow horizontal pan across the
-    satellite map plus a gentle vertical bob (the personified character
-    'breathing' / talking) and a slight zoom. This gives the map and the
-    character a sense of movement instead of a still photo."""
-    import math
+    """Map scene: a slow HORIZONTAL pan across the map plus a slight zoom.
+
+    No vertical motion at all: the frame is locked to the vertical centre
+    (y = -extra_h * 0.5) for the whole scene, so the map never bobs, drifts
+    or cranes up and down. Only x (pan) and zoom change over time.
+    """
     width, height = size
     zoom_span = 0.10
     zoom_in = (idx % 2 == 0)
     pan_right = ((idx // 2) % 2 == 0)
-    bob_amp = height * 0.012  # vertical bob amplitude
-    bob_freq = 2.6            # bobs per second (talking rhythm)
 
     def progress(t):
         return min(1.0, max(0.0, t / max(dur, 0.01)))
@@ -244,9 +243,8 @@ def _map_pan_clip(img_path, size, dur, idx):
         extra_h = height * (z - 1.0)
         drift = p if pan_right else 1.0 - p
         x = -extra_w * drift
-        # Vertical bob: sine wave so the character appears to talk/breathe.
-        bob = -bob_amp * math.sin(2 * math.pi * bob_freq * t)
-        y = -extra_h * 0.5 + bob
+        # Vertically locked: no bob, no crane, no drift.
+        y = -extra_h * 0.5
         return (x, y)
 
     base = ImageClip(img_path).set_duration(dur)
@@ -361,9 +359,8 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
                             base += 6.0 * (1.0 - dt / 0.18)
                     return base
                 def _y(t):
-                    import math
-                    bob = -size[1] * 0.010 * math.sin(2 * math.pi * 2.4 * t)
-                    return size[1] - char_h - int(size[1] * 0.04) + bob
+                    # Vertically locked: the character overlay never bobs.
+                    return size[1] - char_h - int(size[1] * 0.04)
                 animated = (char_clip
                             .resize(lambda t: _scale(t))
                             .rotate(lambda t: _rot(t))
