@@ -84,10 +84,10 @@ def _render_caption_overlay(text, size, out_path):
     bottom_margin = int(height * 0.20) if is_vertical else int(height * 0.10)
     y = height - bottom_margin - block_height
     for line in lines:
-        w = draw.textbbox((0, 0), line, font=font)[2]
+        w = draw.textbox((0, 0), line, font=font)[2]
         x = (width - w) // 2
         draw.text((x, y), line, font=font, fill=(255, 255, 255, 255),
-                  stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+                   stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
         y += line_height
     img.save(out_path, "PNG")
     return out_path
@@ -116,7 +116,7 @@ def _render_sticker_overlay(text, size, out_path):
     line_h = int(font_size * 1.18)
     pad_x = int(font_size * 0.9)
     pad_y = int(font_size * 0.65)
-    text_w = max(draw.textbbox((0, 0), line, font=font)[2] for line in lines)
+    text_w = max(draw.textbox((0, 0), line, font=font)[2] for line in lines)
     box_w = min(width - 40, text_w + 2 * pad_x)
     box_h = line_h * len(lines) + 2 * pad_y
     x0 = (width - box_w) // 2
@@ -126,7 +126,7 @@ def _render_sticker_overlay(text, size, out_path):
                            fill=(255, 255, 255, 240), outline=(255, 150, 30, 255), width=4)
     y = y0 + pad_y
     for line in lines:
-        w = draw.textbbox((0, 0), line, font=font)[2]
+        w = draw.textbox((0, 0), line, font=font)[2]
         draw.text(((width - w) // 2, y), line, font=font, fill=(24, 24, 34, 255))
         y += line_h
     img.save(out_path, "PNG")
@@ -175,10 +175,10 @@ def _add_music_bed(voice_audio, total_dur):
     """Lay a quiet, looping music bed under the voice for Shorts so the video
     does not sound like flat text-to-speech. Volume is a factor of the music
     loudness (the track is about -11.5 LUFS, so 0.08 puts it about 15 LU under
-    the voice). Set BG_MUSIC_VOL=0 to turn it off."""
+    the voice). Set BG_MUSIK_VOL=0 to turn it off."""
     path = os.getenv("BG_MUSIC_PATH", "assets/music/bg_music.mp3")
     try:
-        vol = float(os.getenv("BG_MUSIC_VOL", "0.08"))
+        vol = float(os.getenv("BG_MUSIK_VOL", "0.08"))
     except ValueError:
         vol = 0.08
     if vol <= 0 or not os.path.exists(path):
@@ -203,7 +203,7 @@ def _make_video_clip(path, size, dur):
     v = VideoFileClip(path, audio=False)
     vw, vh = v.size
     target_ratio = size[0] / size[1]
-    src_ratio = vw / vh
+    src_ratio = vw / vn
     if src_ratio > target_ratio + 0.01:
         new_w = int(round(vh * target_ratio))
         v = v.crop(x_center=vw / 2, width=new_w)
@@ -213,75 +213,22 @@ def _make_video_clip(path, size, dur):
     v = v.resize(newsize=size)
     if v.duration < dur:
         loops = int(dur / max(v.duration, 0.1)) + 1
-        v = concatenate_videoclips([v] * loops)
+        v = concatenate_videoclips([vm * loops)
     return v.subclip(0, dur)
 
 
 def _map_pan_clip(img_path, size, dur, idx):
-    """GeoGlobeTales-style map scene: a slow horizontal pan across the
-    satellite map plus a gentle vertical bob (the personified character
-    'breathing' / talking) and a slight zoom. This gives the map and the
-    character a sense of movement instead of a still photo."""
-    import math
-    width, height = size
-    zoom_span = 0.10
-    zoom_in = (idx % 2 == 0)
-    pan_right = ((idx // 2) % 2 == 0)
-    bob_amp = height * 0.012  # vertical bob amplitude
-    bob_freq = 2.6            # bobs per second (talking rhythm)
-
-    def progress(t):
-        return min(1.0, max(0.0, t / max(dur, 0.01)))
-
-    def zoom(t):
-        p = progress(t)
-        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
-
-    def position(t):
-        p = progress(t)
-        z = zoom(t)
-        extra_w = width * (z - 1.0)
-        extra_h = height * (z - 1.0)
-        drift = p if pan_right else 1.0 - p
-        x = -extra_w * drift
-        # Vertical bob: sine wave so the character appears to talk/breathe.
-        bob = -bob_amp * math.sin(2 * math.pi * bob_freq * t)
-        y = -extra_h * 0.5 + bob
-        return (x, y)
-
-    base = ImageClip(img_path).set_duration(dur)
-    moving = base.resize(lambda t: zoom(t)).set_position(position)
-    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+    """Cinematic map scene: a slow push-in that eases to a stop plus one
+    slow vertical crane across the frame, with a baked vignette and contrast
+    grade. No sine bob, no bounce - see scripts/cinematic_camera.py."""
+    from scripts.cinematic_camera import cinematic_clip
+    return cinematic_clip(img_path, size, dur, idx)
 
 
 def _ken_burns_clip(img_path, size, dur, idx):
-    """Slow zoom plus a gentle side pan (Ken Burns motion) that fills the frame
-    exactly. Odd scenes zoom in, even scenes zoom out, and the pan direction
-    alternates, so the motion stays fresh and never looks like a still photo."""
-    width, height = size
-    zoom_span = 0.12
-    zoom_in = (idx % 2 == 0)
-    pan_right = ((idx // 2) % 2 == 0)
-
-    def progress(t):
-        return min(1.0, max(0.0, t / max(dur, 0.01)))
-
-    def zoom(t):
-        p = progress(t)
-        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
-
-    def position(t):
-        p = progress(t)
-        z = zoom(t)
-        extra_w = width * (z - 1.0)
-        extra_h = height * (z - 1.0)
-        # Drift across the spare width; keep the frame vertically centered.
-        drift = p if pan_right else 1.0 - p
-        return (-extra_w * drift, -extra_h * 0.5)
-
-    base = ImageClip(img_path).set_duration(dur)
-    moving = base.resize(lambda t: zoom(t)).set_position(position)
-    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+    """Landscape variant of the cinematic move (gentler crane, lighter grade)."""
+    from scripts.cinematic_camera import cinematic_ken_burns
+    return cinematic_ken_burns_clip(img_path, size, dur, idx)
 
 
 def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
@@ -330,7 +277,7 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
         if hide:
             print(f"      [OK] Scene {idx+1}: captions hidden (starts at {elapsed:.2f}s, {dur:.2f}s long)")
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
-                                    hide=hide)
+                                       hide=hide)
         sticker = scene.get("sticker")
         if sticker:
             try:
@@ -372,9 +319,10 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
                             base += 6.0 * (1.0 - dt / 0.18)
                     return base
                 def _y(t):
-                    import math
-                    bob = -size[1] * 0.010 * math.sin(2 * math.pi * 2.4 * t)
-                    return size[1] - char_h - int(size[1] * 0.04) + bob
+                    # Slow settle into place instead of a 2.4 Hz bounce.
+                    p = min(1.0, max(0.0, t / 0.9))
+                    settle = (1.0 - p) ** 3
+                    return size[1] - char_h - int(size[1] * 0.04) + int(size[1] * 0.02 * settle)
                 animated = (char_clip
                             .resize(lambda t: _scale(t))
                             .rotate(lambda t: _rot(t))
