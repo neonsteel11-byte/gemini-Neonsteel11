@@ -5498,15 +5498,16 @@
     "title_variants": [
       "Why Thor\u2019s Hammer Mj\u00f6lnir Stands Out \ud83e\udd2f\u26a1\ufe0f",
       "This is what Mj\u00f6lnir looked like in the 9th\u202fcentury \ud83d\udcdc\u2694\ufe0f",
-      "POV: Holding Thor\u2019s legendary hammer in ancient myth \ud83d\udee1\ufe0f\ud83e\udd14"
+      "POV: Holding Thor\u2019s legendary hammer in ancient myth \ud83d\udee1\ufe0f\ud83e\udd14",
+      "Why Thor's Hammer Mjolnir Stands Out"
     ],
     "hashtags": [
       "#shorts",
       "#mythology",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 3,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "private",
     "auto_published": true,
@@ -5523,7 +5524,9 @@
     "duration_seconds": 43.264,
     "funnel_link_ok": true,
     "thumbnail_text": "THOR'S HAMMER",
-    "funnel_video_id": "odqMGsiLfFk"
+    "funnel_video_id": "odqMGsiLfFk",
+    "title_fixed": true,
+    "title_fixed_from": "Why Thor\u2019s Hammer Mj\u00f6lnir Stands Out \ud83e\udd2f\u26a1\ufe0f #shorts #accidentalgenius"
   },
   {
     "video_id": "o42YU7p9Zks",
@@ -5533,7 +5536,8 @@
     "title_variants": [
       "Greenland\u2019s Danish Rule \ud83c\udde9\ud83c\uddf0\ud83e\udd2f From 1721 to Today \ud83c\udf28\ufe0f",
       "Why Denmark Owns Greenland \ud83c\udde9\ud83c\uddf0\ud83e\udd2f The Icy Claim Story \ud83c\udf0d",
-      "Denmark\u2019s 1721 Greenland Grab \ud83c\udde9\ud83c\uddf0\ud83e\udd2f Epic Arctic History"
+      "Denmark\u2019s 1721 Greenland Grab \ud83c\udde9\ud83c\uddf0\ud83e\udd2f Epic Arctic History",
+      "Greenland's Danish Rule: From 1721 to Today"
     ],
     "hashtags": [
       "#shorts",
@@ -5541,8 +5545,8 @@
       "#maps",
       "#geography"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 3,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "private",
     "auto_published": true,
@@ -5559,7 +5563,9 @@
     "duration_seconds": 54.432,
     "funnel_link_ok": true,
     "thumbnail_text": "DENMARK CLAIMS GREENLAND",
-    "funnel_video_id": "odqMGsiLfFk"
+    "funnel_video_id": "odqMGsiLfFk",
+    "title_fixed": true,
+    "title_fixed_from": "Greenland\u2019s Danish Rule \ud83c\udde9\ud83c\uddf0\ud83e\udd2f From 1721 to Today \ud83c\udf28\ufe0f #shorts #accidentalgenius"
   },
   {
     "video_id": "tCzqvwuNbxo",
@@ -5569,15 +5575,16 @@
     "title_variants": [
       "Why bridges don\u2019t touch pillars \ud83e\udd2f\ud83c\udfd7\ufe0f \u2013 The hidden bearing secret",
       "Bridges vs pillars: unseen bearings \ud83e\udd14\ud83d\udd27",
-      "The bridge trick: floating decks over piers \ud83e\udd2f\ud83d\udea7"
+      "The bridge trick: floating decks over piers \ud83e\udd2f\ud83d\udea7",
+      "Why bridges don't touch pillars: The hidden bearing secret"
     ],
     "hashtags": [
       "#shorts",
       "#engineering",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 3,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "private",
     "auto_published": true,
@@ -5594,7 +5601,9 @@
     "duration_seconds": 50.512,
     "funnel_link_ok": true,
     "thumbnail_text": "BRIDGE SECRETS",
-    "funnel_video_id": "odqMGsiLfFk"
+    "funnel_video_id": "odqMGsiLfFk",
+    "title_fixed": true,
+    "title_fixed_from": "Why bridges don\u2019t touch pillars \ud83e\udd2f\ud83c\udfd7\ufe0f \u2013 The hidden bearing secret #shorts #accidentalgenius"
   },
   {
     "video_id": "UpRvzi_cIZc",
@@ -5641,14 +5650,15 @@
     "title_variants": [
       "Why Tea Bags Exist \ud83d\udee0\ufe0f\ud83e\udd2f The Accidental Invention",
       "Tea Bags Surprise \ud83c\udf89\ud83e\udd2f Accidental 1908 Discovery",
-      "Tea Bags Future \ud83e\udd16\ud83e\udd2f Sensors Inside the Classic Bag"
+      "Tea Bags Future \ud83e\udd16\ud83e\udd2f Sensors Inside the Classic Bag",
+      "Why Tea Bags Exist: The Accidental Invention"
     ],
     "hashtags": [
       "#shorts",
       "#facts"
     ],
-    "variant_index": 0,
-    "optimized": false,
+    "variant_index": 3,
+    "optimized": true,
     "privacy": "public",
     "requested_privacy": "public",
     "auto_published": false,
@@ -5668,7 +5678,9 @@
     "funnel_video_id": "odqMGsiLfFk",
     "variant_of": "T_t3kHqYpyQ",
     "buzzfy_generation": 1,
-    "sticker": "\"What is it? I use it daily!\""
+    "sticker": "\"What is it? I use it daily!\"",
+    "title_fixed": true,
+    "title_fixed_from": "Why Tea Bags Exist \ud83d\udee0\ufe0f\ud83e\udd2f The Accidental Invention #shorts #accidentalgenius"
   },
   {
     "video_id": "wFUWMew9zKY",
