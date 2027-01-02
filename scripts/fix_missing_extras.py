@@ -32,6 +32,7 @@ from googleapiclient.http import MediaFileUpload
 
 DRY_RUN = os.getenv("DRY_RUN", "1").strip().lower() in ("1", "true", "yes")
 FIX_DAYS = int(os.getenv("FIX_DAYS", "14"))
+MAX_SHORTS_PER_RUN = max(1, int(os.getenv("MAX_SHORTS_PER_RUN", "1")))
 MANIFEST_PATH = "video_manifest.json"
 
 SHORT_COMMENT = "Which fact surprised you the most? Tell me below. Full story is on the channel. Subscribe."
@@ -170,6 +171,7 @@ def main():
     fixed_thumbs = 0
     fixed_comments = 0
     published = 0
+    published_shorts = 0
     failed = 0
     quota = False
     channel_id = None
@@ -278,10 +280,13 @@ def main():
         # thumbnail is confirmed (now, or when it was already fixed earlier).
         if e.get("thumb_ok") and e.get("privacy") == "private" and \
                 e.get("requested_privacy") in ("public", "unlisted") and \
-                not e.get("auto_published"):
+                not e.get("auto_published") and \
+                not (e.get("video_type") == "short" and published_shorts >= MAX_SHORTS_PER_RUN):
             try:
                 if _publish_held(youtube, e, vid):
                     published += 1
+                    if e.get("video_type") == "short":
+                        published_shorts += 1
                     _save_manifest(manifest)
                     print(f"    -> published as {e.get('privacy')} after the thumbnail check.")
             except HttpError as ex:

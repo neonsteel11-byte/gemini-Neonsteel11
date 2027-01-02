@@ -2,6 +2,11 @@
 Checks the manifest for private videos older than PUBLISH_DELAY_HOURS.
 If still private, flips them to public -- giving a review window without
 requiring manual intervention every run.
+
+At most MAX_SHORTS_PER_RUN Shorts are published per run (default 1).
+Shorts that go public at the same time have almost the same publish time,
+and YouTube can then swap their order in the Shorts list. One Short per
+run (the job runs every 2 hours) keeps a gap between Shorts.
 """
 import json
 import os
@@ -16,6 +21,7 @@ from config import YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
 MANIFEST_PATH = "video_manifest.json"
 PUBLISH_DELAY_HOURS = float(os.getenv("PUBLISH_DELAY_HOURS", "2"))
+MAX_SHORTS_PER_RUN = max(1, int(os.getenv("MAX_SHORTS_PER_RUN", "1")))
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 TOKEN_URI = "https://oauth2.googleapis.com/token"
@@ -41,6 +47,7 @@ def main():
     youtube = build("youtube", "v3", credentials=_get_credentials())
     now = datetime.now(timezone.utc)
     changed = False
+    published_shorts = 0
 
     for entry in manifest:
         # Treat missing "privacy" key as private too (covers videos uploaded
@@ -54,6 +61,11 @@ def main():
         # public on the review timer. fix_missing_extras publishes it instead.
         if entry.get("thumb_ok") is False:
             print(f"      {entry['video_id']}: held -- thumbnail not checked yet, skipping.")
+            continue
+        # Publish only one Short per run so Shorts do not share a publish time.
+        if entry.get("video_type") == "short" and published_shorts >= MAX_SHORTS_PER_RUN:
+            print(f"      {entry['video_id']}: short -- already published "
+                  f"{published_shorts} short(s) this run, waiting for next run.")
             continue
 
         uploaded_at = datetime.fromisoformat(entry["uploaded_at"])
@@ -75,6 +87,8 @@ def main():
             entry["auto_published"] = True
             entry["privacy"] = "public"
             changed = True
+            if entry.get("video_type") == "short":
+                published_shorts += 1
             print(f"      {video_id}: published to PUBLIC after {age_hours:.1f}h review window.")
         except HttpError as e:
             if "quotaExceeded" in str(e):
