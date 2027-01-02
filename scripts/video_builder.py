@@ -218,70 +218,17 @@ def _make_video_clip(path, size, dur):
 
 
 def _map_pan_clip(img_path, size, dur, idx):
-    """GeoGlobeTales-style map scene: a slow horizontal pan across the
-    satellite map plus a gentle vertical bob (the personified character
-    'breathing' / talking) and a slight zoom. This gives the map and the
-    character a sense of movement instead of a still photo."""
-    import math
-    width, height = size
-    zoom_span = 0.10
-    zoom_in = (idx % 2 == 0)
-    pan_right = ((idx // 2) % 2 == 0)
-    bob_amp = height * 0.012  # vertical bob amplitude
-    bob_freq = 2.6            # bobs per second (talking rhythm)
-
-    def progress(t):
-        return min(1.0, max(0.0, t / max(dur, 0.01)))
-
-    def zoom(t):
-        p = progress(t)
-        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
-
-    def position(t):
-        p = progress(t)
-        z = zoom(t)
-        extra_w = width * (z - 1.0)
-        extra_h = height * (z - 1.0)
-        drift = p if pan_right else 1.0 - p
-        x = -extra_w * drift
-        # Vertical bob: sine wave so the character appears to talk/breathe.
-        bob = -bob_amp * math.sin(2 * math.pi * bob_freq * t)
-        y = -extra_h * 0.5 + bob
-        return (x, y)
-
-    base = ImageClip(img_path).set_duration(dur)
-    moving = base.resize(lambda t: zoom(t)).set_position(position)
-    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+    """Cinematic map scene: a slow push-in that eases to a stop plus one
+    slow vertical crane across the frame, with a baked vignette and contrast
+    grade. No sine bob, no bounce - see scripts/cinematic_camera.py."""
+    from scripts.cinematic_camera import cinematic_clip
+    return cinematic_clip(img_path, size, dur, idx)
 
 
 def _ken_burns_clip(img_path, size, dur, idx):
-    """Slow zoom plus a gentle side pan (Ken Burns motion) that fills the frame
-    exactly. Odd scenes zoom in, even scenes zoom out, and the pan direction
-    alternates, so the motion stays fresh and never looks like a still photo."""
-    width, height = size
-    zoom_span = 0.12
-    zoom_in = (idx % 2 == 0)
-    pan_right = ((idx // 2) % 2 == 0)
-
-    def progress(t):
-        return min(1.0, max(0.0, t / max(dur, 0.01)))
-
-    def zoom(t):
-        p = progress(t)
-        return 1.0 + zoom_span * (p if zoom_in else 1.0 - p)
-
-    def position(t):
-        p = progress(t)
-        z = zoom(t)
-        extra_w = width * (z - 1.0)
-        extra_h = height * (z - 1.0)
-        # Drift across the spare width; keep the frame vertically centered.
-        drift = p if pan_right else 1.0 - p
-        return (-extra_w * drift, -extra_h * 0.5)
-
-    base = ImageClip(img_path).set_duration(dur)
-    moving = base.resize(lambda t: zoom(t)).set_position(position)
-    return CompositeVideoClip([moving], size=size, bg_color=(0, 0, 0)).set_duration(dur)
+    """Landscape variant of the cinematic move (gentler crane, lighter grade)."""
+    from scripts.cinematic_camera import cinematic_ken_burns
+    return cinematic_ken_burns(img_path, size, dur, idx)
 
 
 def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
@@ -372,9 +319,10 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
                             base += 6.0 * (1.0 - dt / 0.18)
                     return base
                 def _y(t):
-                    import math
-                    bob = -size[1] * 0.010 * math.sin(2 * math.pi * 2.4 * t)
-                    return size[1] - char_h - int(size[1] * 0.04) + bob
+                    # Slow settle into place instead of a 2.4 Hz bounce.
+                    p = min(1.0, max(0.0, t / 0.9))
+                    settle = (1.0 - p) ** 3
+                    return size[1] - char_h - int(size[1] * 0.04) + int(size[1] * 0.02 * settle)
                 animated = (char_clip
                             .resize(lambda t: _scale(t))
                             .rotate(lambda t: _rot(t))
