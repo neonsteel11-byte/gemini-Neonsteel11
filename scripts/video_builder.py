@@ -84,10 +84,10 @@ def _render_caption_overlay(text, size, out_path):
     bottom_margin = int(height * 0.20) if is_vertical else int(height * 0.10)
     y = height - bottom_margin - block_height
     for line in lines:
-        w = draw.textbox((0, 0), line, font=font)[2]
+        w = draw.textbbox((0, 0), line, font=font)[2]
         x = (width - w) // 2
         draw.text((x, y), line, font=font, fill=(255, 255, 255, 255),
-                   stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+                  stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
         y += line_height
     img.save(out_path, "PNG")
     return out_path
@@ -116,7 +116,7 @@ def _render_sticker_overlay(text, size, out_path):
     line_h = int(font_size * 1.18)
     pad_x = int(font_size * 0.9)
     pad_y = int(font_size * 0.65)
-    text_w = max(draw.textbox((0, 0), line, font=font)[2] for line in lines)
+    text_w = max(draw.textbbox((0, 0), line, font=font)[2] for line in lines)
     box_w = min(width - 40, text_w + 2 * pad_x)
     box_h = line_h * len(lines) + 2 * pad_y
     x0 = (width - box_w) // 2
@@ -126,7 +126,7 @@ def _render_sticker_overlay(text, size, out_path):
                            fill=(255, 255, 255, 240), outline=(255, 150, 30, 255), width=4)
     y = y0 + pad_y
     for line in lines:
-        w = draw.textbox((0, 0), line, font=font)[2]
+        w = draw.textbbox((0, 0), line, font=font)[2]
         draw.text(((width - w) // 2, y), line, font=font, fill=(24, 24, 34, 255))
         y += line_h
     img.save(out_path, "PNG")
@@ -175,10 +175,10 @@ def _add_music_bed(voice_audio, total_dur):
     """Lay a quiet, looping music bed under the voice for Shorts so the video
     does not sound like flat text-to-speech. Volume is a factor of the music
     loudness (the track is about -11.5 LUFS, so 0.08 puts it about 15 LU under
-    the voice). Set BG_MUSIK_VOL=0 to turn it off."""
+    the voice). Set BG_MUSIC_VOL=0 to turn it off."""
     path = os.getenv("BG_MUSIC_PATH", "assets/music/bg_music.mp3")
     try:
-        vol = float(os.getenv("BG_MUSIK_VOL", "0.08"))
+        vol = float(os.getenv("BG_MUSIC_VOL", "0.08"))
     except ValueError:
         vol = 0.08
     if vol <= 0 or not os.path.exists(path):
@@ -203,7 +203,7 @@ def _make_video_clip(path, size, dur):
     v = VideoFileClip(path, audio=False)
     vw, vh = v.size
     target_ratio = size[0] / size[1]
-    src_ratio = vw / vn
+    src_ratio = vw / vh
     if src_ratio > target_ratio + 0.01:
         new_w = int(round(vh * target_ratio))
         v = v.crop(x_center=vw / 2, width=new_w)
@@ -213,7 +213,7 @@ def _make_video_clip(path, size, dur):
     v = v.resize(newsize=size)
     if v.duration < dur:
         loops = int(dur / max(v.duration, 0.1)) + 1
-        v = concatenate_videoclips([vm * loops)
+        v = concatenate_videoclips([v] * loops)
     return v.subclip(0, dur)
 
 
@@ -228,7 +228,7 @@ def _map_pan_clip(img_path, size, dur, idx):
 def _ken_burns_clip(img_path, size, dur, idx):
     """Landscape variant of the cinematic move (gentler crane, lighter grade)."""
     from scripts.cinematic_camera import cinematic_ken_burns
-    return cinematic_ken_burns_clip(img_path, size, dur, idx)
+    return cinematic_ken_burns(img_path, size, dur, idx)
 
 
 def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
@@ -277,7 +277,7 @@ def build_video(scene_data, size, output_path, tmp_dir, character_path=None):
         if hide:
             print(f"      [OK] Scene {idx+1}: captions hidden (starts at {elapsed:.2f}s, {dur:.2f}s long)")
         clip = add_captions_to_clip(clip, words, size[0], size[1], overlay_dir=tmp_dir, key=str(idx),
-                                       hide=hide)
+                                    hide=hide)
         sticker = scene.get("sticker")
         if sticker:
             try:
