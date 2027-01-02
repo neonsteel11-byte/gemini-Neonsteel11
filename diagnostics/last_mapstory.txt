@@ -1,9 +1,9 @@
-[1/4] Generating script for 'MAPSTORY:Why Kaliningrad belongs to Russia' (short)...
-      Map-story mode: Why Kaliningrad belongs to Russia
+[1/4] Generating script for 'MAPSTORY:Why Alaska belongs to the USA' (short)...
+      Map-story mode: Why Alaska belongs to the USA
       Calling Groq API for map story...
       [OK] Map story script generated: 6 scenes
-      Title: Kaliningrad's 1945 annexation explained
-      Visual seed: 888923
+      Title: Alaska joined USA in 1867 for $7.2 million
+      Visual seed: 477650
       Scenes: 6
 [2/4] Generating voiceover + images per scene...
       scene 1/6: generating voiceover...
@@ -11,47 +11,47 @@
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
       Voice: Edge TTS, 24 word timings captured
-      scene 1 audio duration: 13.18s
+      scene 1 audio duration: 13.10s
       scene 1: generating images...
       [OK] Rendered map frame for scene 1
       scene 2/6: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 18 word timings captured
-      scene 2 audio duration: 7.82s
+      Voice: Edge TTS, 15 word timings captured
+      scene 2 audio duration: 7.87s
       scene 2: generating images...
       [OK] Rendered map frame for scene 2
       scene 3/6: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 3 audio duration: 8.30s
+      Voice: Edge TTS, 19 word timings captured
+      scene 3 audio duration: 9.07s
       scene 3: generating images...
       [OK] Rendered map frame for scene 3
       scene 4/6: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 16 word timings captured
-      scene 4 audio duration: 8.11s
+      Voice: Edge TTS, 17 word timings captured
+      scene 4 audio duration: 8.18s
       scene 4: generating images...
       [OK] Rendered map frame for scene 4
       scene 5/6: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 5 audio duration: 7.92s
+      Voice: Edge TTS, 18 word timings captured
+      scene 5 audio duration: 8.42s
       scene 5: generating images...
       [OK] Rendered map frame for scene 5
       scene 6/6: generating voiceover...
       Processing audio file generation...
       Attempting Edge TTS (free fallback, try 1/3)...
       [OK] Edge TTS generation successful
-      Voice: Edge TTS, 17 word timings captured
-      scene 6 audio duration: 8.28s
+      Voice: Edge TTS, 18 word timings captured
+      scene 6 audio duration: 7.70s
       scene 6: generating images...
       [OK] Rendered map frame for scene 6
       Generating subscribe call-to-action scene (with end screen)...
@@ -61,21 +61,21 @@
       Voice: Edge TTS, 12 word timings captured
       End-screen card: 9zXYUEH6Qwc ('Penicillin 1928: Mold, Mess, Miracle')
       [OK] Merged CTA/end screen image generated (card ends y=1170, caption starts y=1361).
-      [!] WARNING: Short is about 59.5s, near or over the 60s limit
+      [!] WARNING: Short is about 60.3s, near or over the 60s limit
 [3/4] Assembling final video...
-      [OK] Scene 7: captions hidden (starts at 56.01s, 5.27s long)
+      [OK] Scene 7: captions hidden (starts at 56.74s, 5.27s long)
       [OK] Music bed added (volume x0.08)
-      Expected final duration before render: 58.48s
-      [CHECK] Actual rendered file duration (ffprobe): 58.500000s
-[4/4] Done. Final video: output/MAPSTORY_Why_Kaliningrad_belongs_to_Russia_short.mp4
-      Platform-specific captions saved: output/MAPSTORY_Why_Kaliningrad_belongs_to_Russia_short_captions.txt
-      [OK] Map thumbnail generated: output/tmp_MAPSTORY_Why_Kaliningrad_belongs_to_Russia_short/thumbnail.png
-      [OK] Thumbnail generated: output/tmp_MAPSTORY_Why_Kaliningrad_belongs_to_Russia_short/thumbnail.png
-      [OK] Thumbnail copy saved: output/MAPSTORY_Why_Kaliningrad_belongs_to_Russia_short_thumbnail.png
-Uploaded successfully: https://youtube.com/watch?v=82vklJiO5V4
-      [OK] Thumbnail set for 82vklJiO5V4
+      Expected final duration before render: 59.21s
+      [CHECK] Actual rendered file duration (ffprobe): 59.250000s
+[4/4] Done. Final video: output/MAPSTORY_Why_Alaska_belongs_to_the_USA_short.mp4
+      Platform-specific captions saved: output/MAPSTORY_Why_Alaska_belongs_to_the_USA_short_captions.txt
+      [OK] Map thumbnail generated: output/tmp_MAPSTORY_Why_Alaska_belongs_to_the_USA_short/thumbnail.png
+      [OK] Thumbnail generated: output/tmp_MAPSTORY_Why_Alaska_belongs_to_the_USA_short/thumbnail.png
+      [OK] Thumbnail copy saved: output/MAPSTORY_Why_Alaska_belongs_to_the_USA_short_thumbnail.png
+Uploaded successfully: https://youtube.com/watch?v=zhnDffBcjQU
+      [OK] Thumbnail set for zhnDffBcjQU
       [OK] Thumbnail check: live thumbnail matches ours (diff 0.2)
-      [OK] Published 82vklJiO5V4 as public after the thumbnail check.
-      [OK] First comment posted for 82vklJiO5V4
-      [OK] Added 82vklJiO5V4 to playlist 'Accidental Inventions'
+      [OK] Published zhnDffBcjQU as public after the thumbnail check.
+      [OK] First comment posted for zhnDffBcjQU
+      [OK] Added zhnDffBcjQU to playlist 'Accidental Inventions'
       Logged to video_manifest.json for performance tracking.

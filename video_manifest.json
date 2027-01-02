@@ -5949,5 +5949,41 @@
     "variant_of": "Ng-bpipYiEw",
     "buzzfy_generation": 1,
     "sticker": "\"Did you know zippered lightning existed?\""
+  },
+  {
+    "video_id": "zhnDffBcjQU",
+    "company": "Why Alaska belongs to the USA",
+    "video_type": "short",
+    "uploaded_at": "2027-01-02T07:00:01.906767+00:00",
+    "title_variants": [
+      "Alaska joined USA in 1867 for $7.2 million",
+      "Alaska's 1867 purchase explained",
+      "Alaska cost less than a modern smartphone in 1867"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#facts",
+      "#maps",
+      "#geography"
+    ],
+    "variant_index": 0,
+    "optimized": false,
+    "privacy": "public",
+    "requested_privacy": "public",
+    "auto_published": false,
+    "held_for_thumbnail": false,
+    "content_format": "mapstory",
+    "thumb_ok": true,
+    "comment_ok": true,
+    "playlist_ok": true,
+    "end_screen_ok": true,
+    "text_drawn": false,
+    "watermark_removed": true,
+    "thumb_subject": "Why Alaska belongs to the USA",
+    "hook": "Alaska 1867: the purchase that reshaped America",
+    "duration_seconds": 56.832,
+    "funnel_link_ok": true,
+    "thumbnail_text": "ALASKA BUY",
+    "funnel_video_id": "9zXYUEH6Qwc"
   }
 ]
